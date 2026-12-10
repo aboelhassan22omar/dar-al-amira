@@ -1,0 +1,550 @@
+{
+  "slug": "khimar-malaysian-set",
+  "sku": "KH-MY-SET",
+  "category": "khimar",
+  "nameAr": "الطقم الماليزي شريطة",
+  "nameEn": "Malaysian ribbon khimar and niqab set",
+  "shortDescription": "طقم ماليزي شريطة: خمار ونقاب من الشيفون الخليجي المستورد، بـ29 لون.",
+  "description": "الطقم الماليزي شريطة: خمار ونقاب بنفس اللون، طقم كامل جاهز تلبسيه على طول.\n\nالخامة شيفون خليجي مستورد، والخمار مقاسه متر ونص في متر ونص.\n\nمتاح بـ29 لون تختاري منهم اللي يليق بيكِ.",
+  "material": "شيفون خليجي مستورد",
+  "fabric": "الخمار متر ونص × متر ونص",
+  "careInstructions": null,
+  "tags": [
+    "خمار",
+    "طقم خمار ونقاب",
+    "خمار ماليزي",
+    "ماليزي شريطة",
+    "شيفون خليجي",
+    "نقاب"
+  ],
+  "price": 35000,
+  "featured": true,
+  "stockPerVariant": 20,
+  "options": [],
+  "colors": [
+    {
+      "internalName": "wine",
+      "nameAr": "نبيتي",
+      "nameEn": "Wine",
+      "hex": "#8f1621"
+    },
+    {
+      "internalName": "lavender",
+      "nameAr": "لافندر",
+      "nameEn": "Lavender",
+      "hex": "#ad7371"
+    },
+    {
+      "internalName": "mauve-light",
+      "nameAr": "موف فاتح",
+      "nameEn": "Light mauve",
+      "hex": "#a58ca2"
+    },
+    {
+      "internalName": "cashmere",
+      "nameAr": "كشمير",
+      "nameEn": "Cashmere",
+      "hex": "#dfa2aa"
+    },
+    {
+      "internalName": "cashmere-dark",
+      "nameAr": "كشمير غامق",
+      "nameEn": "Dark cashmere",
+      "hex": "#936372"
+    },
+    {
+      "internalName": "cafe-dark",
+      "nameAr": "كافيه غامق",
+      "nameEn": "Dark café",
+      "hex": "#876c53"
+    },
+    {
+      "internalName": "cafe-light",
+      "nameAr": "كافيه فاتح",
+      "nameEn": "Light café",
+      "hex": "#cc9e6f"
+    },
+    {
+      "internalName": "havana",
+      "nameAr": "هافان",
+      "nameEn": "Havana",
+      "hex": "#9d4912"
+    },
+    {
+      "internalName": "creamy",
+      "nameAr": "كريمي",
+      "nameEn": "Cream",
+      "hex": "#ccbb93"
+    },
+    {
+      "internalName": "beige-light",
+      "nameAr": "بيج فاتح",
+      "nameEn": "Light beige",
+      "hex": "#e6d3b6"
+    },
+    {
+      "internalName": "brown",
+      "nameAr": "بني",
+      "nameEn": "Brown",
+      "hex": "#3b2318"
+    },
+    {
+      "internalName": "camel",
+      "nameAr": "جملي",
+      "nameEn": "Camel",
+      "hex": "#b77e1d"
+    },
+    {
+      "internalName": "off-white",
+      "nameAr": "أوف وايت",
+      "nameEn": "Off-white",
+      "hex": "#ece7d0"
+    },
+    {
+      "internalName": "white",
+      "nameAr": "أبيض",
+      "nameEn": "White",
+      "hex": "#f0f2f4"
+    },
+    {
+      "internalName": "cashmere-light",
+      "nameAr": "كشمير فاتح",
+      "nameEn": "Light cashmere",
+      "hex": "#db8982"
+    },
+    {
+      "internalName": "royal-blue",
+      "nameAr": "زهري",
+      "nameEn": "Royal blue",
+      "hex": "#192978"
+    },
+    {
+      "internalName": "teal",
+      "nameAr": "جنزاري",
+      "nameEn": "Teal",
+      "hex": "#297184"
+    },
+    {
+      "internalName": "petrol",
+      "nameAr": "بترولي",
+      "nameEn": "Petrol",
+      "hex": "#5e768e"
+    },
+    {
+      "internalName": "sky-blue",
+      "nameAr": "سماوي",
+      "nameEn": "Sky blue",
+      "hex": "#87b8d7"
+    },
+    {
+      "internalName": "mauve-dark",
+      "nameAr": "موف غامق",
+      "nameEn": "Dark mauve",
+      "hex": "#351e2f"
+    },
+    {
+      "internalName": "olive-green",
+      "nameAr": "زيتوني",
+      "nameEn": "Olive green",
+      "hex": "#676b3f"
+    },
+    {
+      "internalName": "grey",
+      "nameAr": "رمادي",
+      "nameEn": "Grey",
+      "hex": "#636368"
+    },
+    {
+      "internalName": "lead-grey-light",
+      "nameAr": "رصاصي فاتح",
+      "nameEn": "Light lead grey",
+      "hex": "#99928e"
+    },
+    {
+      "internalName": "baby-blue",
+      "nameAr": "بيبي بلو",
+      "nameEn": "Baby blue",
+      "hex": "#b9cae7"
+    },
+    {
+      "internalName": "mint",
+      "nameAr": "منت",
+      "nameEn": "Mint",
+      "hex": "#a0bfa4"
+    },
+    {
+      "internalName": "navy",
+      "nameAr": "كحلي",
+      "nameEn": "Navy",
+      "hex": "#1d2542"
+    },
+    {
+      "internalName": "black",
+      "nameAr": "أسود",
+      "nameEn": "Black",
+      "hex": "#201e1f"
+    },
+    {
+      "internalName": "royal-green",
+      "nameAr": "أخضر ملكي",
+      "nameEn": "Royal green",
+      "hex": "#203e32"
+    },
+    {
+      "internalName": "olive",
+      "nameAr": "زيتي",
+      "nameEn": "Olive",
+      "hex": "#3e3b1b"
+    }
+  ],
+  "photos": [
+    {
+      "file": "wine",
+      "dir": "generated",
+      "color": "wine",
+      "alt": "الطقم الماليزي شريطة من قدام، لون نبيتي"
+    },
+    {
+      "file": "wine-back",
+      "dir": "generated",
+      "color": "wine",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون نبيتي"
+    },
+    {
+      "file": "black",
+      "dir": "generated",
+      "color": "black",
+      "alt": "الطقم الماليزي شريطة من قدام، لون أسود"
+    },
+    {
+      "file": "black-back",
+      "dir": "generated",
+      "color": "black",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون أسود"
+    },
+    {
+      "file": "lavender",
+      "dir": "generated",
+      "color": "lavender",
+      "alt": "الطقم الماليزي شريطة من قدام، لون لافندر"
+    },
+    {
+      "file": "lavender-back",
+      "dir": "generated",
+      "color": "lavender",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون لافندر"
+    },
+    {
+      "file": "mauve-light",
+      "dir": "generated",
+      "color": "mauve-light",
+      "alt": "الطقم الماليزي شريطة من قدام، لون موف فاتح"
+    },
+    {
+      "file": "mauve-light-back",
+      "dir": "generated",
+      "color": "mauve-light",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون موف فاتح"
+    },
+    {
+      "file": "cashmere",
+      "dir": "generated",
+      "color": "cashmere",
+      "alt": "الطقم الماليزي شريطة من قدام، لون كشمير"
+    },
+    {
+      "file": "cashmere-back",
+      "dir": "generated",
+      "color": "cashmere",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون كشمير"
+    },
+    {
+      "file": "cashmere-dark",
+      "dir": "generated",
+      "color": "cashmere-dark",
+      "alt": "الطقم الماليزي شريطة من قدام، لون كشمير غامق"
+    },
+    {
+      "file": "cashmere-dark-back",
+      "dir": "generated",
+      "color": "cashmere-dark",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون كشمير غامق"
+    },
+    {
+      "file": "cafe-dark",
+      "dir": "generated",
+      "color": "cafe-dark",
+      "alt": "الطقم الماليزي شريطة من قدام، لون كافيه غامق"
+    },
+    {
+      "file": "cafe-dark-back",
+      "dir": "generated",
+      "color": "cafe-dark",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون كافيه غامق"
+    },
+    {
+      "file": "cafe-light",
+      "dir": "generated",
+      "color": "cafe-light",
+      "alt": "الطقم الماليزي شريطة من قدام، لون كافيه فاتح"
+    },
+    {
+      "file": "cafe-light-back",
+      "dir": "generated",
+      "color": "cafe-light",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون كافيه فاتح"
+    },
+    {
+      "file": "havana",
+      "dir": "generated",
+      "color": "havana",
+      "alt": "الطقم الماليزي شريطة من قدام، لون هافان"
+    },
+    {
+      "file": "havana-back",
+      "dir": "generated",
+      "color": "havana",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون هافان"
+    },
+    {
+      "file": "creamy",
+      "dir": "generated",
+      "color": "creamy",
+      "alt": "الطقم الماليزي شريطة من قدام، لون كريمي"
+    },
+    {
+      "file": "creamy-back",
+      "dir": "generated",
+      "color": "creamy",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون كريمي"
+    },
+    {
+      "file": "beige-light",
+      "dir": "generated",
+      "color": "beige-light",
+      "alt": "الطقم الماليزي شريطة من قدام، لون بيج فاتح"
+    },
+    {
+      "file": "beige-light-back",
+      "dir": "generated",
+      "color": "beige-light",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون بيج فاتح"
+    },
+    {
+      "file": "brown",
+      "dir": "generated",
+      "color": "brown",
+      "alt": "الطقم الماليزي شريطة من قدام، لون بني"
+    },
+    {
+      "file": "brown-back",
+      "dir": "generated",
+      "color": "brown",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون بني"
+    },
+    {
+      "file": "camel",
+      "dir": "generated",
+      "color": "camel",
+      "alt": "الطقم الماليزي شريطة من قدام، لون جملي"
+    },
+    {
+      "file": "camel-back",
+      "dir": "generated",
+      "color": "camel",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون جملي"
+    },
+    {
+      "file": "off-white",
+      "dir": "generated",
+      "color": "off-white",
+      "alt": "الطقم الماليزي شريطة من قدام، لون أوف وايت"
+    },
+    {
+      "file": "off-white-back",
+      "dir": "generated",
+      "color": "off-white",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون أوف وايت"
+    },
+    {
+      "file": "white",
+      "dir": "generated",
+      "color": "white",
+      "alt": "الطقم الماليزي شريطة من قدام، لون أبيض"
+    },
+    {
+      "file": "white-back",
+      "dir": "generated",
+      "color": "white",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون أبيض"
+    },
+    {
+      "file": "cashmere-light",
+      "dir": "generated",
+      "color": "cashmere-light",
+      "alt": "الطقم الماليزي شريطة من قدام، لون كشمير فاتح"
+    },
+    {
+      "file": "cashmere-light-back",
+      "dir": "generated",
+      "color": "cashmere-light",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون كشمير فاتح"
+    },
+    {
+      "file": "royal-blue",
+      "dir": "generated",
+      "color": "royal-blue",
+      "alt": "الطقم الماليزي شريطة من قدام، لون زهري"
+    },
+    {
+      "file": "royal-blue-back",
+      "dir": "generated",
+      "color": "royal-blue",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون زهري"
+    },
+    {
+      "file": "teal",
+      "dir": "generated",
+      "color": "teal",
+      "alt": "الطقم الماليزي شريطة من قدام، لون جنزاري"
+    },
+    {
+      "file": "teal-back",
+      "dir": "generated",
+      "color": "teal",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون جنزاري"
+    },
+    {
+      "file": "petrol",
+      "dir": "generated",
+      "color": "petrol",
+      "alt": "الطقم الماليزي شريطة من قدام، لون بترولي"
+    },
+    {
+      "file": "petrol-back",
+      "dir": "generated",
+      "color": "petrol",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون بترولي"
+    },
+    {
+      "file": "sky-blue",
+      "dir": "generated",
+      "color": "sky-blue",
+      "alt": "الطقم الماليزي شريطة من قدام، لون سماوي"
+    },
+    {
+      "file": "sky-blue-back",
+      "dir": "generated",
+      "color": "sky-blue",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون سماوي"
+    },
+    {
+      "file": "mauve-dark",
+      "dir": "generated",
+      "color": "mauve-dark",
+      "alt": "الطقم الماليزي شريطة من قدام، لون موف غامق"
+    },
+    {
+      "file": "mauve-dark-back",
+      "dir": "generated",
+      "color": "mauve-dark",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون موف غامق"
+    },
+    {
+      "file": "olive-green",
+      "dir": "generated",
+      "color": "olive-green",
+      "alt": "الطقم الماليزي شريطة من قدام، لون زيتوني"
+    },
+    {
+      "file": "olive-green-back",
+      "dir": "generated",
+      "color": "olive-green",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون زيتوني"
+    },
+    {
+      "file": "grey",
+      "dir": "generated",
+      "color": "grey",
+      "alt": "الطقم الماليزي شريطة من قدام، لون رمادي"
+    },
+    {
+      "file": "grey-back",
+      "dir": "generated",
+      "color": "grey",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون رمادي"
+    },
+    {
+      "file": "lead-grey-light",
+      "dir": "generated",
+      "color": "lead-grey-light",
+      "alt": "الطقم الماليزي شريطة من قدام، لون رصاصي فاتح"
+    },
+    {
+      "file": "lead-grey-light-back",
+      "dir": "generated",
+      "color": "lead-grey-light",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون رصاصي فاتح"
+    },
+    {
+      "file": "baby-blue",
+      "dir": "generated",
+      "color": "baby-blue",
+      "alt": "الطقم الماليزي شريطة من قدام، لون بيبي بلو"
+    },
+    {
+      "file": "baby-blue-back",
+      "dir": "generated",
+      "color": "baby-blue",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون بيبي بلو"
+    },
+    {
+      "file": "mint",
+      "dir": "generated",
+      "color": "mint",
+      "alt": "الطقم الماليزي شريطة من قدام، لون منت"
+    },
+    {
+      "file": "mint-back",
+      "dir": "generated",
+      "color": "mint",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون منت"
+    },
+    {
+      "file": "navy",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "الطقم الماليزي شريطة من قدام، لون كحلي"
+    },
+    {
+      "file": "navy-back",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون كحلي"
+    },
+    {
+      "file": "royal-green",
+      "dir": "generated",
+      "color": "royal-green",
+      "alt": "الطقم الماليزي شريطة من قدام، لون أخضر ملكي"
+    },
+    {
+      "file": "royal-green-back",
+      "dir": "generated",
+      "color": "royal-green",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون أخضر ملكي"
+    },
+    {
+      "file": "olive",
+      "dir": "generated",
+      "color": "olive",
+      "alt": "الطقم الماليزي شريطة من قدام، لون زيتي"
+    },
+    {
+      "file": "olive-back",
+      "dir": "generated",
+      "color": "olive",
+      "alt": "الطقم الماليزي شريطة من الضهر، لون زيتي"
+    }
+  ]
+}

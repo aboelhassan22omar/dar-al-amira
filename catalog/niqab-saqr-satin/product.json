@@ -1,0 +1,45 @@
+{
+  "slug": "niqab-saqr-satin",
+  "sku": "NQ-SAQR-SATIN",
+  "category": "niqab",
+  "nameAr": "نقاب صقر بطرف ستان",
+  "nameEn": "Saqr niqab with satin edge",
+  "shortDescription": "نقاب صقر بمروحة وطرف ستان، بأستيك من الجنبين للتحكم في فتحة العين. شيفون سعودي درجة أولى.",
+  "description": "نقاب صقر لازق فيه مروحة، وطرفه ستان يدّيله شكل أنيق ومرتب.\n\nالنقاب بأستيك من الجنبين عشان تتحكمي في فتحة العين براحتك، ومبطّن بالفازلين في الجبهة عشان يثبت وما يزحلقش.\n\nالخامة شيفون سعودي درجة أولى.",
+  "material": "شيفون سعودي درجة أولى",
+  "fabric": null,
+  "careInstructions": null,
+  "tags": [
+    "نقاب",
+    "نقاب صقر",
+    "نقاب بمروحة",
+    "طرف ستان",
+    "شيفون سعودي"
+  ],
+  "price": 27000,
+  "featured": false,
+  "stockPerVariant": 20,
+  "options": [],
+  "colors": [
+    {
+      "internalName": "black",
+      "nameAr": "أسود",
+      "nameEn": "Black",
+      "hex": "#1e1e1d"
+    }
+  ],
+  "photos": [
+    {
+      "file": "black",
+      "dir": "generated",
+      "color": "black",
+      "alt": "نقاب صقر بطرف ستان من قدام، لون أسود"
+    },
+    {
+      "file": "black-back",
+      "dir": "generated",
+      "color": "black",
+      "alt": "نقاب صقر بطرف ستان من الضهر، لون أسود"
+    }
+  ]
+}

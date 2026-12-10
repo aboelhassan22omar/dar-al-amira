@@ -1,0 +1,106 @@
+# Production on the server (/opt/dar-al-amira). Images come from GHCR, built by .github/workflows/cd.yml.
+# Every port listens on the server itself only; the host nginx publishes:
+#   https://al-amira.aurexis.cc   -> storefront, and /v1/ -> api
+#   https://mtue2oarbo.aurexis.cc   -> admin (an address nobody would guess, never indexed)
+# Settings and secrets are in .env next to this file (made on the first deploy by deploy/remote-deploy.sh).
+name: dar-al-amira
+
+x-api-environment: &api-environment
+  NODE_ENV: production
+  TZ: Africa/Cairo
+  DATABASE_URL: postgresql://amira:${POSTGRES_PASSWORD}@postgres:5432/amira?schema=public
+  SESSION_SECRET: ${SESSION_SECRET}
+  STOREFRONT_URL: https://${STORE_DOMAIN}
+  ADMIN_URL: https://${ADMIN_DOMAIN}
+  PAYMENT_PROVIDER: cod
+  # Transfer screenshots: their own volume, deleted when an order is finished.
+  UPLOAD_DIR: /data/uploads
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: amira
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: amira
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U amira -d amira"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    mem_limit: 384m
+
+  # Migrations, then the catalogue: adds only missing products and settings, never overwrites.
+  db-init:
+    image: ${API_IMAGE}
+    environment:
+      <<: *api-environment
+    command: ["sh", "-c", "pnpm --filter @amira/database migrate && pnpm --filter @amira/database import:catalog"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    image: ${API_IMAGE}
+    restart: unless-stopped
+    environment:
+      <<: *api-environment
+      # Used once, when there is no admin account yet; after that she changes it from the admin.
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-}
+    volumes:
+      - payment_proofs:/data/uploads
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/ready"]
+      interval: 10s
+      timeout: 4s
+      retries: 18
+    ports:
+      - "127.0.0.1:${API_PORT:-18412}:4000"
+    mem_limit: 512m
+
+  storefront:
+    image: ${STOREFRONT_IMAGE}
+    restart: unless-stopped
+    environment:
+      TZ: Africa/Cairo
+      API_INTERNAL_URL: http://api:4000
+      STOREFRONT_URL: https://${STORE_DOMAIN}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    ports:
+      - "127.0.0.1:${STOREFRONT_PORT:-18410}:3000"
+    mem_limit: 512m
+
+  admin:
+    image: ${ADMIN_IMAGE}
+    restart: unless-stopped
+    environment:
+      TZ: Africa/Cairo
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/login"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-18411}:3001"
+    mem_limit: 384m
+
+volumes:
+  postgres_data:
+  payment_proofs:

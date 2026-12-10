@@ -1,0 +1,45 @@
+{
+  "slug": "scarf-satin-trim",
+  "sku": "VL-SATIN-TRIM",
+  "category": "veil",
+  "nameAr": "طرحة سادة بطرف ستان",
+  "nameEn": "Plain veil with satin edge",
+  "shortDescription": "الطرحة لوحدها باللون الأسود، بطرف ستان رقيق.",
+  "description": "طرحة سادة بطرف ستان رقيق يحدد أطرافها ويدّيها شكل مرتب وأنيق.\n\nالسعر ده للطرحة لوحدها، والنقاب اللي في الصورة للعرض بس.\n\nمتوفرة باللون الأسود.",
+  "material": null,
+  "fabric": null,
+  "careInstructions": null,
+  "tags": [
+    "طرحة",
+    "طرحة سادة",
+    "طرف ستان",
+    "طرحة سودا",
+    "أسود"
+  ],
+  "price": 27000,
+  "featured": false,
+  "stockPerVariant": 20,
+  "options": [],
+  "colors": [
+    {
+      "internalName": "black",
+      "nameAr": "أسود",
+      "nameEn": "Black",
+      "hex": "#1e1e1d"
+    }
+  ],
+  "photos": [
+    {
+      "file": "black",
+      "dir": "generated",
+      "color": "black",
+      "alt": "طرحة سادة بطرف ستان من قدام، لون أسود"
+    },
+    {
+      "file": "black-back",
+      "dir": "generated",
+      "color": "black",
+      "alt": "طرحة سادة بطرف ستان من الضهر، لون أسود"
+    }
+  ]
+}

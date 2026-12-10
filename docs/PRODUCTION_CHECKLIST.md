@@ -1,0 +1,22 @@
+# قائمة الإنتاج
+
+- [ ] نطاق وDNS وHTTPS/HSTS وشهادة متجددة
+- [ ] SESSION_SECRET عشوائي، تدوير الأسرار، secret manager، لا أسرار في Git
+- [ ] PostgreSQL مُدار، PITR، نسخ يومية، اختبار استعادة
+- [ ] S3 خاص، versioning، lifecycle، CORS محدود، نسخة عبر حساب/منطقة
+- [ ] إنشاء حساب Owner فريد وMFA عند إضافة المزود؛ حذف بيانات التطوير
+- [ ] مراجعة migrations وتنفيذها صراحة؛ لا seed تجريبي
+- [ ] تفعيل CSP nonce وCSRF وفحص magic bytes/antivirus للرفع
+- [ ] تكوين أسعار الشحن والمحافظات وحد المجاني وسياسة الاستبدال
+- [ ] اختبار COD؛ إضافة مفاتيح Paymob/Stripe فقط عند تفعيل adapter
+- [ ] رقم WhatsApp صحيح ورسالة الدعم وساعات التوفر
+- [ ] بريد النطاق SPF/DKIM/DMARC وقوالب الإشعارات
+- [ ] Analytics بموافقة مناسبة وSentry/OTel وتنبيهات الصحة والأخطاء
+- [ ] استبدال جميع منتجات وصور demo والتأكد من `isDemo=false`
+- [ ] مراجعة Facebook/import يدويًا دون scraping مخالف
+- [ ] canonical/OG/sitemap/robots، Search Console، metadata عربية
+- [ ] اختبارات 320–1920، Safari iOS وAndroid متوسط، reduced motion ولوحة المفاتيح
+- [ ] فحص LCP/CLS/INP وWebGL fallback وصور AVIF/WebP
+- [ ] حماية GitHub Environments والفروع وCodeQL/Dependabot/secret scanning
+- [ ] health/readiness وsmoke بعد النشر، توثيق on-call وrollback
+- [ ] سياسة احتفاظ وحذف بيانات العملاء ومراجعة قانونية محلية

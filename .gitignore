@@ -1,0 +1,27 @@
+node_modules
+.next
+dist
+coverage
+.turbo
+.env
+.env.local
+playwright-report
+test-results
+*.log
+packages/database/prisma/*.db
+
+# Transfer screenshots (payment proofs) stay off git
+uploads/
+apps/api/uploads/
+
+# Photo sources: hundreds of MB, and the originals carry the factory's logo. Only each product.json
+# is kept; the processed photos live in apps/storefront/public/products.
+catalog/*/photos/
+catalog/*/generated/
+# Local tooling and notes
+.pnpm-store/
+.turbo/
+pnpm.cmd
+برومبت.txt
+.env.app
+

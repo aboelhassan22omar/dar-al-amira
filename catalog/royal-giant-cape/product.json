@@ -1,0 +1,99 @@
+{
+  "slug": "royal-giant-cape",
+  "sku": "KH-ROYAL-CAPE",
+  "category": "khimar",
+  "nameAr": "الكاب الملكي العملاق",
+  "nameEn": "Royal giant cape",
+  "shortDescription": "كاب ملكي عملاق ١٦٠×١٦٠ سم من الشيفون الخليجي درجة أولى: شياكة وحشمة في قطعة واحدة.",
+  "description": "الكاب الملكي العملاق، موديل جديد وحصري عندنا: بيجمع بين الشياكة والحشمة، وبينزل واسع وساتر لحد تحت.\n\nالخامة شيفون خليجي درجة أولى، طري جدًا في اللبس وبارد على البشرة.\n\nالمقاس ١٦٠ سم × ١٦٠ سم، ومتوفر بكذا لون.",
+  "material": "شيفون خليجي درجة أولى",
+  "fabric": "١٦٠ سم × ١٦٠ سم",
+  "careInstructions": null,
+  "tags": [
+    "كاب",
+    "كاب ملكي",
+    "كاب عملاق",
+    "شيفون خليجي",
+    "خمار"
+  ],
+  "price": 55000,
+  "featured": true,
+  "stockPerVariant": 20,
+  "options": [],
+  "colors": [
+    {
+      "internalName": "navy",
+      "nameAr": "كحلي",
+      "nameEn": "Navy",
+      "hex": "#1d3361"
+    },
+    {
+      "internalName": "lead-grey",
+      "nameAr": "رصاصي",
+      "nameEn": "Lead grey",
+      "hex": "#798faf"
+    },
+    {
+      "internalName": "brown",
+      "nameAr": "بني",
+      "nameEn": "Brown",
+      "hex": "#4d322d"
+    },
+    {
+      "internalName": "cafe",
+      "nameAr": "كافيه",
+      "nameEn": "Café",
+      "hex": "#938788"
+    }
+  ],
+  "photos": [
+    {
+      "file": "navy",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "الكاب الملكي العملاق من قدام، لون كحلي"
+    },
+    {
+      "file": "navy-back",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "الكاب الملكي العملاق من الضهر، لون كحلي"
+    },
+    {
+      "file": "lead-grey",
+      "dir": "generated",
+      "color": "lead-grey",
+      "alt": "الكاب الملكي العملاق من قدام، لون رصاصي"
+    },
+    {
+      "file": "lead-grey-back",
+      "dir": "generated",
+      "color": "lead-grey",
+      "alt": "الكاب الملكي العملاق من الضهر، لون رصاصي"
+    },
+    {
+      "file": "brown",
+      "dir": "generated",
+      "color": "brown",
+      "alt": "الكاب الملكي العملاق من قدام، لون بني"
+    },
+    {
+      "file": "brown-back",
+      "dir": "generated",
+      "color": "brown",
+      "alt": "الكاب الملكي العملاق من الضهر، لون بني"
+    },
+    {
+      "file": "cafe",
+      "dir": "generated",
+      "color": "cafe",
+      "alt": "الكاب الملكي العملاق من قدام، لون كافيه"
+    },
+    {
+      "file": "cafe-back",
+      "dir": "generated",
+      "color": "cafe",
+      "alt": "الكاب الملكي العملاق من الضهر، لون كافيه"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@amira/database",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "import:catalog": "tsx prisma/import-catalog.ts",
+    "migrate:dev": "prisma migrate dev",
+    "migration:sql": "prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script",
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "argon2": "^0.44.0",
+    "prisma": "^6.15.0",
+    "tsx": "^4.20.5",
+    "vitest": "^3.2.4",
+    "typescript": "^5.9.2"
+  }
+}

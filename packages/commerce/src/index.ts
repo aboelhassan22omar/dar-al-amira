@@ -1,0 +1,414 @@
+/**
+ * Pure commerce rules. Nothing here touches the database or the network, so the
+ * same functions run in unit tests, in the API request path and (for display
+ * only) in the storefront. Money is always integer piastres.
+ */
+
+export type PricingLine = {
+  unitPrice: number;
+  quantity: number;
+  categoryId?: string;
+  productId?: string;
+};
+
+export type CouponRule = {
+  type: "PERCENT" | "FIXED";
+  /** PERCENT: whole percent, 1–100. FIXED: piastres off the eligible total. */
+  value: number;
+  minCartValue?: number | null | undefined;
+  productIds?: string[];
+  categoryIds?: string[];
+};
+
+export type PricingTotals = {
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  total: number;
+};
+
+export function calculatePricing(
+  lines: PricingLine[],
+  shipping: number,
+  coupon?: CouponRule,
+): PricingTotals {
+  if (
+    lines.some(
+      (line) =>
+        !Number.isInteger(line.unitPrice) ||
+        line.unitPrice < 0 ||
+        !Number.isInteger(line.quantity) ||
+        line.quantity < 1,
+    )
+  )
+    throw new Error("INVALID_CART_LINE");
+  if (!Number.isInteger(shipping) || shipping < 0)
+    throw new Error("INVALID_SHIPPING");
+
+  const subtotal = lines.reduce(
+    (sum, line) => sum + line.unitPrice * line.quantity,
+    0,
+  );
+
+  const eligible = coupon
+    ? lines.filter(
+        (line) =>
+          (!coupon.productIds?.length ||
+            (line.productId && coupon.productIds.includes(line.productId))) &&
+          (!coupon.categoryIds?.length ||
+            (line.categoryId && coupon.categoryIds.includes(line.categoryId))),
+      )
+    : [];
+  const eligibleTotal = eligible.reduce(
+    (sum, line) => sum + line.unitPrice * line.quantity,
+    0,
+  );
+
+  let discount = 0;
+  if (coupon && subtotal >= (coupon.minCartValue ?? 0)) {
+    discount =
+      coupon.type === "PERCENT"
+        ? Math.floor((eligibleTotal * Math.min(Math.max(coupon.value, 0), 100)) / 100)
+        : Math.min(coupon.value, eligibleTotal);
+  }
+
+  return {
+    subtotal,
+    discount,
+    shipping,
+    total: Math.max(0, subtotal - discount + shipping),
+  };
+}
+
+export function freeShippingProgress(subtotal: number, threshold: number) {
+  const remaining = Math.max(0, threshold - subtotal);
+  return {
+    reached: remaining === 0,
+    remaining,
+    percent:
+      threshold <= 0
+        ? 100
+        : Math.min(100, Math.round((subtotal / threshold) * 100)),
+  };
+}
+
+/* ------------------------------------------------------------------- coupons */
+
+export type CouponRecord = {
+  code: string;
+  type: "PERCENT" | "FIXED";
+  value: number;
+  minCartValue?: number | null | undefined;
+  startsAt?: Date | null;
+  endsAt?: Date | null;
+  usageLimit?: number | null;
+  perCustomerLimit?: number | null;
+  usageCount: number;
+  active: boolean;
+  productIds?: string[];
+  categoryIds?: string[];
+};
+
+export type CouponRejection =
+  | "NOT_FOUND"
+  | "INACTIVE"
+  | "NOT_STARTED"
+  | "EXPIRED"
+  | "USAGE_LIMIT"
+  | "CUSTOMER_LIMIT"
+  | "MIN_CART"
+  | "NO_ELIGIBLE_ITEMS";
+
+export const couponRejectionMessages: Record<CouponRejection, string> = {
+  NOT_FOUND: "هذا الكود غير موجود",
+  INACTIVE: "هذا الكود غير مفعّل حاليًا",
+  NOT_STARTED: "لم يبدأ العمل بهذا الكود بعد",
+  EXPIRED: "انتهت صلاحية هذا الكود",
+  USAGE_LIMIT: "استُنفد عدد استخدامات هذا الكود",
+  CUSTOMER_LIMIT: "استخدمتِ هذا الكود بالعدد المسموح",
+  MIN_CART: "قيمة السلة أقل من الحد المطلوب لهذا الكود",
+  NO_ELIGIBLE_ITEMS: "لا ينطبق هذا الكود على القطع الموجودة في السلة",
+};
+
+/**
+ * Discounts are only ever decided here and re-checked at checkout: a code that
+ * passed while browsing can still be refused if it expired in the meantime.
+ */
+export function validateCoupon(
+  coupon: CouponRecord | null | undefined,
+  context: {
+    lines: PricingLine[];
+    now?: Date;
+    customerUsage?: number;
+  },
+): { ok: true; coupon: CouponRecord } | { ok: false; reason: CouponRejection } {
+  if (!coupon) return { ok: false, reason: "NOT_FOUND" };
+  const now = context.now ?? new Date();
+  if (!coupon.active) return { ok: false, reason: "INACTIVE" };
+  if (coupon.startsAt && coupon.startsAt > now)
+    return { ok: false, reason: "NOT_STARTED" };
+  if (coupon.endsAt && coupon.endsAt < now) return { ok: false, reason: "EXPIRED" };
+  if (coupon.usageLimit != null && coupon.usageCount >= coupon.usageLimit)
+    return { ok: false, reason: "USAGE_LIMIT" };
+  if (
+    coupon.perCustomerLimit != null &&
+    (context.customerUsage ?? 0) >= coupon.perCustomerLimit
+  )
+    return { ok: false, reason: "CUSTOMER_LIMIT" };
+
+  const subtotal = context.lines.reduce(
+    (sum, line) => sum + line.unitPrice * line.quantity,
+    0,
+  );
+  if (coupon.minCartValue != null && subtotal < coupon.minCartValue)
+    return { ok: false, reason: "MIN_CART" };
+
+  const restricted =
+    Boolean(coupon.productIds?.length) || Boolean(coupon.categoryIds?.length);
+  if (restricted) {
+    const hasEligible = context.lines.some(
+      (line) =>
+        (!coupon.productIds?.length ||
+          (line.productId && coupon.productIds.includes(line.productId))) &&
+        (!coupon.categoryIds?.length ||
+          (line.categoryId && coupon.categoryIds.includes(line.categoryId))),
+    );
+    if (!hasEligible) return { ok: false, reason: "NO_ELIGIBLE_ITEMS" };
+  }
+
+  return { ok: true, coupon };
+}
+
+/* ------------------------------------------------------------------ shipping */
+
+export type ShippingZoneRule = {
+  id: string;
+  name: string;
+  governorates: string[];
+  areas?: string[];
+  rate: number;
+  minDays: number;
+  maxDays: number;
+  active?: boolean;
+};
+
+export type ShippingConfig = {
+  defaultRate: number;
+  freeThreshold: number;
+  zones?: ShippingZoneRule[];
+};
+
+export type ShippingQuote = {
+  rate: number;
+  free: boolean;
+  zoneId: string | null;
+  zoneName: string | null;
+  minDays: number | null;
+  maxDays: number | null;
+};
+
+/** Arabic place names arrive with inconsistent spacing and diacritics. */
+const normalizePlace = (value: string) =>
+  value
+    .trim()
+    .replace(/[ً-ٰٟ]/g, "")
+    .replace(/[إأآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase("ar");
+
+export function resolveShippingZone(
+  config: ShippingConfig,
+  destination: { governorate: string; area?: string },
+): ShippingZoneRule | null {
+  const governorate = normalizePlace(destination.governorate);
+  const area = destination.area ? normalizePlace(destination.area) : "";
+  const zones = (config.zones ?? []).filter((zone) => zone.active !== false);
+
+  // A zone that names areas is more specific, so it is considered first.
+  const areaMatch = zones.find(
+    (zone) =>
+      zone.governorates.some((value) => normalizePlace(value) === governorate) &&
+      Boolean(zone.areas?.length) &&
+      zone.areas!.some((value) => normalizePlace(value) === area),
+  );
+  if (areaMatch) return areaMatch;
+
+  return (
+    zones.find(
+      (zone) =>
+        zone.governorates.some((value) => normalizePlace(value) === governorate) &&
+        !zone.areas?.length,
+    ) ?? null
+  );
+}
+
+export function quoteShipping(
+  config: ShippingConfig,
+  subtotal: number,
+  destination?: { governorate: string; area?: string },
+): ShippingQuote {
+  const zone = destination ? resolveShippingZone(config, destination) : null;
+  const baseRate = zone?.rate ?? config.defaultRate;
+  const free = config.freeThreshold > 0 && subtotal >= config.freeThreshold;
+  return {
+    rate: free ? 0 : baseRate,
+    free,
+    zoneId: zone?.id ?? null,
+    zoneName: zone?.name ?? null,
+    minDays: zone?.minDays ?? null,
+    maxDays: zone?.maxDays ?? null,
+  };
+}
+
+/* ----------------------------------------------------------------- inventory */
+
+export type StockState = "in-stock" | "low-stock" | "out-of-stock";
+
+export function stockState(stock: number, lowStockThreshold = 3): StockState {
+  if (stock <= 0) return "out-of-stock";
+  if (stock <= lowStockThreshold) return "low-stock";
+  return "in-stock";
+}
+
+/* -------------------------------------------------------------------- badges */
+
+export type BadgeKey = "bestseller" | "sale" | "new" | "selected" | null;
+
+/**
+ * One badge per card at most: the most useful claim wins, so a bestselling item
+ * on sale still reads as a bestseller rather than competing labels.
+ */
+export function deriveBadge(product: {
+  bestseller?: boolean;
+  compareAtPrice?: number | null;
+  price?: number;
+  newArrival?: boolean;
+  featured?: boolean;
+}): BadgeKey {
+  if (product.bestseller) return "bestseller";
+  if (
+    product.compareAtPrice != null &&
+    product.price != null &&
+    product.compareAtPrice > product.price
+  )
+    return "sale";
+  if (product.newArrival) return "new";
+  if (product.featured) return "selected";
+  return null;
+}
+
+export function discountPercent(price: number, compareAtPrice?: number | null) {
+  if (compareAtPrice == null || compareAtPrice <= price) return 0;
+  return Math.round(((compareAtPrice - price) / compareAtPrice) * 100);
+}
+
+/* --------------------------------------------------------------------- orders */
+
+export type OrderStatusName =
+  | "PENDING"
+  | "CONFIRMED"
+  | "PREPARING"
+  | "SHIPPED"
+  | "DELIVERED"
+  | "CANCELLED"
+  | "RETURNED";
+
+/**
+ * Fulfilment moves forward, or to a terminal state. Jumping from PENDING to
+ * DELIVERED would hide the preparation step from the order history, so it is
+ * refused rather than silently recorded.
+ */
+const transitions: Record<OrderStatusName, readonly OrderStatusName[]> = {
+  PENDING: ["CONFIRMED", "CANCELLED"],
+  CONFIRMED: ["PREPARING", "CANCELLED"],
+  PREPARING: ["SHIPPED", "CANCELLED"],
+  SHIPPED: ["DELIVERED", "RETURNED"],
+  DELIVERED: ["RETURNED"],
+  CANCELLED: [],
+  RETURNED: [],
+};
+
+export const nextStatuses = (status: OrderStatusName) => transitions[status];
+
+export const canTransition = (
+  from: OrderStatusName,
+  to: OrderStatusName,
+): boolean => transitions[from].includes(to);
+
+/** Stock is released again when an order is cancelled or returned. */
+export const statusReleasesStock = (status: OrderStatusName) =>
+  status === "CANCELLED" || status === "RETURNED";
+
+export function orderNumber(date = new Date(), suffix?: string) {
+  const day = date.toISOString().slice(0, 10).replaceAll("-", "");
+  const tail =
+    suffix ??
+    Math.floor(Math.random() * 0xffffff)
+      .toString(16)
+      .toUpperCase()
+      .padStart(6, "0");
+  return `MA-${day}-${tail}`;
+}
+
+/* ---------------------------------------------------------------- authoring */
+
+export function slugifyArabic(value: string) {
+  return value
+    .trim()
+    .normalize("NFKD")
+    .replace(/[ً-ٟ]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-|-$/g, "")
+    .toLowerCase();
+}
+
+export function productSuggestions(
+  name: string,
+  sequence = Date.now() % 100000,
+) {
+  const slug = slugifyArabic(name);
+  return {
+    slug,
+    sku: `MA-${String(sequence).padStart(5, "0")}`,
+    seoTitle: `${name} | دار الأميرة`,
+    seoDescription: `اكتشفي ${name} بتفاصيل هادئة وخامة منتقاة. تسوّقي بسهولة مع الدفع عند الاستلام.`,
+    shortDescription: `${name} بتصميم محتشم وانسيابي، صُنع ليمنحك راحة وأناقة هادئة طوال اليوم.`,
+    tags: [...new Set(name.split(/\s+/).filter(Boolean))],
+  };
+}
+
+/* ------------------------------------------------------ recommendation order */
+
+/**
+ * Deterministic recommendations: same category first, then a shared colour,
+ * then bestsellers. No behavioural model, so the result is explainable.
+ */
+export function rankRecommendations<
+  T extends {
+    id: string;
+    categoryId: string;
+    bestseller?: boolean;
+    featured?: boolean;
+    colorIds?: string[];
+  },
+>(candidates: T[], reference: { id: string; categoryId: string; colorIds?: string[] }) {
+  const referenceColors = new Set(reference.colorIds ?? []);
+  return candidates
+    .filter((candidate) => candidate.id !== reference.id)
+    .map((candidate) => {
+      let score = 0;
+      if (candidate.categoryId === reference.categoryId) score += 4;
+      if (candidate.colorIds?.some((id) => referenceColors.has(id))) score += 2;
+      if (candidate.bestseller) score += 1;
+      if (candidate.featured) score += 1;
+      return { candidate, score };
+    })
+    .sort((a, b) =>
+      b.score === a.score
+        ? a.candidate.id.localeCompare(b.candidate.id)
+        : b.score - a.score,
+    )
+    .map((entry) => entry.candidate);
+}

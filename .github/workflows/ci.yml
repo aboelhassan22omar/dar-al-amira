@@ -1,0 +1,200 @@
+name: CI
+
+# Runs once per change: on the pull request (the merge gate), and from cd.yml only
+# when main gets a commit that did not come through a checked PR.
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "10.17.1"
+  CI: "true"
+
+jobs:
+  deps:
+    name: CI - Dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with: { version: "${{ env.PNPM_VERSION }}" }
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile=false
+
+  typecheck:
+    name: CI - Typecheck
+    needs: deps
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with: { version: "${{ env.PNPM_VERSION }}" }
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile=false
+      - run: pnpm --filter @amira/database generate
+      - name: tsc --noEmit in every package and app
+        run: pnpm -r --workspace-concurrency=4 typecheck
+
+  lint:
+    name: CI - Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: actionlint
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7
+          ./actionlint -color
+      - name: Deploy script syntax and shellcheck
+        run: |
+          bash -n deploy/remote-deploy.sh
+          shellcheck -S error deploy/remote-deploy.sh
+
+  tests:
+    name: CI - Unit tests
+    needs: deps
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with: { version: "${{ env.PNPM_VERSION }}" }
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile=false
+      # Pricing, coupons, shipping and stock rules.
+      - run: pnpm --filter @amira/commerce test
+
+  audit:
+    name: CI - Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Reported, not blocking yet: the existing advisories are being worked through.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with: { version: "${{ env.PNPM_VERSION }}" }
+      - uses: actions/setup-node@v6
+        with: { node-version: "${{ env.NODE_VERSION }}" }
+      - run: pnpm audit --prod --audit-level critical
+
+  compose:
+    name: CI - Docker Compose validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: docker compose config (production)
+        run: |
+          cat > .env <<'EOF'
+          STORE_DOMAIN=al-amira.aurexis.cc
+          ADMIN_DOMAIN=mtue2oarbo.aurexis.cc
+          POSTGRES_PASSWORD=ci
+          SESSION_SECRET=ci-only-secret-with-at-least-thirty-two-characters
+          API_IMAGE=dar-al-amira-api:ci
+          STOREFRONT_IMAGE=dar-al-amira-storefront:ci
+          ADMIN_IMAGE=dar-al-amira-admin:ci
+          EOF
+          docker compose -f docker-compose.prod.yml config --quiet
+      - name: nginx syntax
+        run: |
+          for conf in deploy/nginx/*.conf; do
+            domain="$(basename "$conf" .conf)"
+            docker run --rm -v "$PWD/$conf:/etc/nginx/conf.d/site.conf:ro" nginx:alpine sh -c "
+              mkdir -p /etc/letsencrypt/live/$domain &&
+              openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj /CN=$domain \
+                -keyout /etc/letsencrypt/live/$domain/privkey.pem -out /etc/letsencrypt/live/$domain/fullchain.pem 2>/dev/null &&
+              nginx -t"
+          done
+
+  image:
+    name: CI - Image build (linux/amd64)
+    needs: [typecheck, lint, tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v3
+      - name: Build api
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          load: true
+          tags: dar-al-amira-api:ci
+          cache-from: |
+            type=gha,scope=api-ci
+            type=gha,scope=api-release
+          cache-to: type=gha,mode=max,scope=api-ci
+      - name: Build storefront
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          build-args: |
+            APP=storefront
+            NEXT_PUBLIC_API_URL=http://localhost:4000
+          load: true
+          tags: dar-al-amira-storefront:ci
+          cache-from: |
+            type=gha,scope=storefront-ci
+            type=gha,scope=storefront-release
+          cache-to: type=gha,mode=max,scope=storefront-ci
+      - name: Build admin
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          build-args: |
+            APP=admin
+            NEXT_PUBLIC_API_URL=http://localhost:4000
+          load: true
+          tags: dar-al-amira-admin:ci
+          cache-from: |
+            type=gha,scope=admin-ci
+            type=gha,scope=admin-release
+          cache-to: type=gha,mode=max,scope=admin-ci
+      - name: Smoke test (fresh database -> catalogue -> api -> store -> admin)
+        run: |
+          set -euo pipefail
+          docker network create ci
+          docker run -d --name postgres --network ci -e POSTGRES_USER=amira -e POSTGRES_PASSWORD=ci -e POSTGRES_DB=amira postgres:17-alpine
+          for _ in $(seq 1 30); do docker exec postgres pg_isready -U amira -d amira >/dev/null 2>&1 && break; sleep 1; done
+          env=(-e "DATABASE_URL=postgresql://amira:ci@postgres:5432/amira?schema=public"
+               -e SESSION_SECRET=ci-only-secret-with-at-least-thirty-two-characters
+               -e STOREFRONT_URL=http://localhost:3000 -e ADMIN_URL=http://localhost:3001 -e PAYMENT_PROVIDER=cod)
+          docker run --rm --network ci "${env[@]}" dar-al-amira-api:ci \
+            sh -c "pnpm --filter @amira/database migrate && pnpm --filter @amira/database import:catalog"
+          docker run -d --name api --network ci -p 4000:4000 "${env[@]}" -e ADMIN_BOOTSTRAP_PASSWORD=ci-admin dar-al-amira-api:ci
+          for _ in $(seq 1 60); do curl -fsS http://localhost:4000/ready >/dev/null 2>&1 && break; sleep 2; done
+          curl -fsS http://localhost:4000/ready
+          count="$(curl -fsS 'http://localhost:4000/v1/products?limit=50' | jq '.items | length')"
+          echo "products in a fresh store: $count"
+          [ "$count" -ge 1 ] || { echo "::error::the catalogue was not imported"; exit 1; }
+          curl -fsS -o /dev/null -w 'admin login %{http_code}\n' -X POST http://localhost:4000/v1/admin/login \
+            -H 'content-type: application/json' -d '{"password":"ci-admin"}'
+          docker run -d --name storefront --network ci -p 3000:3000 -e API_INTERNAL_URL=http://api:4000 dar-al-amira-storefront:ci
+          docker run -d --name admin --network ci -p 3001:3001 dar-al-amira-admin:ci
+          for _ in $(seq 1 60); do curl -fsS -o /dev/null http://localhost:3000/ 2>/dev/null && break; sleep 2; done
+          curl -fsS http://localhost:3000/products | grep -q 'product-card' || { echo "::error::the store shows no products"; exit 1; }
+          curl -fsS http://localhost:3000/ | grep -q 'dir="rtl"'
+          for _ in $(seq 1 30); do curl -fsS -o /dev/null http://localhost:3001/login 2>/dev/null && break; sleep 2; done
+          curl -fsS -o /dev/null http://localhost:3001/login
+          echo "smoke test passed"
+      - name: Container logs
+        if: failure()
+        run: for c in api storefront admin; do echo "== $c"; docker logs --tail 80 "$c" 2>&1 || true; done

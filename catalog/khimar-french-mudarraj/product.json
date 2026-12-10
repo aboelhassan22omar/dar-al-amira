@@ -1,0 +1,398 @@
+{
+  "slug": "khimar-french-mudarraj",
+  "sku": "KH-FR-MUD",
+  "category": "khimar",
+  "nameAr": "الخمار الفرنسي المدرج",
+  "nameEn": "French tiered khimar",
+  "shortDescription": "خمار مدرّج بطبقات منسدلة من الشيفون الخليجي الأصلي، متاح بالنقاب أو من غيره وبألوان كتير.",
+  "description": "تريند الموسم: خمار فرنسي بطبقات مدرّجة بتنزل بانسيابية، بيجمع بين الشياكة والعفّة والحشمة في قطعة واحدة.\n\nمعمول من الشيفون الخليجي الأصلي، والمقاس متر ونص في متر ونص، فبيغطي براحة وبشكل أنيق.\n\nمتاح بالنقاب أو من غير نقاب، وبأكتر من 20 لون تختاري منهم اللي يليق بيكِ.",
+  "material": "شيفون خليجي أصلي",
+  "fabric": "المقاس متر ونص × متر ونص",
+  "careInstructions": null,
+  "tags": [
+    "خمار",
+    "خمار مدرج",
+    "خمار فرنسي",
+    "شيفون خليجي",
+    "نقاب"
+  ],
+  "price": 43000,
+  "featured": true,
+  "stockPerVariant": 20,
+  "options": [
+    {
+      "label": "بدون نقاب",
+      "skuSuffix": "NONIQ",
+      "priceAdjustment": 0
+    },
+    {
+      "label": "بالنقاب",
+      "skuSuffix": "NIQ",
+      "priceAdjustment": 12000
+    }
+  ],
+  "colors": [
+    {
+      "internalName": "mauve",
+      "nameAr": "موف",
+      "nameEn": "Mauve",
+      "hex": "#41295b"
+    },
+    {
+      "internalName": "lavender",
+      "nameAr": "لافندر",
+      "nameEn": "Lavender",
+      "hex": "#9776a8"
+    },
+    {
+      "internalName": "cashmere-light",
+      "nameAr": "كشمير فاتح",
+      "nameEn": "Light cashmere",
+      "hex": "#bb718f"
+    },
+    {
+      "internalName": "white",
+      "nameAr": "أبيض",
+      "nameEn": "White",
+      "hex": "#f4f6f8"
+    },
+    {
+      "internalName": "brown",
+      "nameAr": "بني",
+      "nameEn": "Brown",
+      "hex": "#4f332e"
+    },
+    {
+      "internalName": "navy",
+      "nameAr": "كحلي",
+      "nameEn": "Navy",
+      "hex": "#233159"
+    },
+    {
+      "internalName": "cafe",
+      "nameAr": "كافيه",
+      "nameEn": "Café",
+      "hex": "#937d6f"
+    },
+    {
+      "internalName": "petrol",
+      "nameAr": "بترولي",
+      "nameEn": "Petrol",
+      "hex": "#337198"
+    },
+    {
+      "internalName": "olive",
+      "nameAr": "زيتي",
+      "nameEn": "Olive",
+      "hex": "#4f4f32"
+    },
+    {
+      "internalName": "turquoise",
+      "nameAr": "تركواز",
+      "nameEn": "Turquoise",
+      "hex": "#226680"
+    },
+    {
+      "internalName": "beige",
+      "nameAr": "بيج",
+      "nameEn": "Beige",
+      "hex": "#e4d1c2"
+    },
+    {
+      "internalName": "wine",
+      "nameAr": "نبيتي",
+      "nameEn": "Wine",
+      "hex": "#961f30"
+    },
+    {
+      "internalName": "black",
+      "nameAr": "أسود",
+      "nameEn": "Black",
+      "hex": "#232123"
+    },
+    {
+      "internalName": "mint",
+      "nameAr": "منت",
+      "nameEn": "Mint",
+      "hex": "#94cddc"
+    },
+    {
+      "internalName": "lead-grey",
+      "nameAr": "رصاصي",
+      "nameEn": "Lead grey",
+      "hex": "#7685a3"
+    },
+    {
+      "internalName": "burgundy",
+      "nameAr": "برجندي",
+      "nameEn": "Burgundy",
+      "hex": "#531b34"
+    },
+    {
+      "internalName": "off-white",
+      "nameAr": "أوف وايت",
+      "nameEn": "Off-white",
+      "hex": "#f1ede5"
+    },
+    {
+      "internalName": "royal-green",
+      "nameAr": "أخضر ملكي",
+      "nameEn": "Royal green",
+      "hex": "#233f2f"
+    },
+    {
+      "internalName": "baby-blue",
+      "nameAr": "بيبي بلو",
+      "nameEn": "Baby blue",
+      "hex": "#b3d0f2"
+    },
+    {
+      "internalName": "cashmere-dark",
+      "nameAr": "كشمير غامق",
+      "nameEn": "Dark cashmere",
+      "hex": "#964f69"
+    }
+  ],
+  "photos": [
+    {
+      "file": "mauve",
+      "dir": "generated",
+      "color": "mauve",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون موف"
+    },
+    {
+      "file": "mauve-back",
+      "dir": "generated",
+      "color": "mauve",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون موف"
+    },
+    {
+      "file": "lead-grey",
+      "dir": "generated",
+      "color": "lead-grey",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون رصاصي"
+    },
+    {
+      "file": "lead-grey-back",
+      "dir": "generated",
+      "color": "lead-grey",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون رصاصي"
+    },
+    {
+      "file": "lavender",
+      "dir": "generated",
+      "color": "lavender",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون لافندر"
+    },
+    {
+      "file": "lavender-back",
+      "dir": "generated",
+      "color": "lavender",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون لافندر"
+    },
+    {
+      "file": "cashmere-light",
+      "dir": "generated",
+      "color": "cashmere-light",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون كشمير فاتح"
+    },
+    {
+      "file": "cashmere-light-back",
+      "dir": "generated",
+      "color": "cashmere-light",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون كشمير فاتح"
+    },
+    {
+      "file": "white",
+      "dir": "generated",
+      "color": "white",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون أبيض"
+    },
+    {
+      "file": "white-back",
+      "dir": "generated",
+      "color": "white",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون أبيض"
+    },
+    {
+      "file": "brown",
+      "dir": "generated",
+      "color": "brown",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون بني"
+    },
+    {
+      "file": "brown-back",
+      "dir": "generated",
+      "color": "brown",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون بني"
+    },
+    {
+      "file": "navy",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون كحلي"
+    },
+    {
+      "file": "navy-back",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون كحلي"
+    },
+    {
+      "file": "cafe",
+      "dir": "generated",
+      "color": "cafe",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون كافيه"
+    },
+    {
+      "file": "cafe-back",
+      "dir": "generated",
+      "color": "cafe",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون كافيه"
+    },
+    {
+      "file": "petrol",
+      "dir": "generated",
+      "color": "petrol",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون بترولي"
+    },
+    {
+      "file": "petrol-back",
+      "dir": "generated",
+      "color": "petrol",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون بترولي"
+    },
+    {
+      "file": "olive",
+      "dir": "generated",
+      "color": "olive",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون زيتي"
+    },
+    {
+      "file": "olive-back",
+      "dir": "generated",
+      "color": "olive",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون زيتي"
+    },
+    {
+      "file": "turquoise",
+      "dir": "generated",
+      "color": "turquoise",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون تركواز"
+    },
+    {
+      "file": "turquoise-back",
+      "dir": "generated",
+      "color": "turquoise",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون تركواز"
+    },
+    {
+      "file": "beige",
+      "dir": "generated",
+      "color": "beige",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون بيج"
+    },
+    {
+      "file": "beige-back",
+      "dir": "generated",
+      "color": "beige",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون بيج"
+    },
+    {
+      "file": "wine",
+      "dir": "generated",
+      "color": "wine",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون نبيتي"
+    },
+    {
+      "file": "wine-back",
+      "dir": "generated",
+      "color": "wine",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون نبيتي"
+    },
+    {
+      "file": "black",
+      "dir": "generated",
+      "color": "black",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون أسود"
+    },
+    {
+      "file": "black-back",
+      "dir": "generated",
+      "color": "black",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون أسود"
+    },
+    {
+      "file": "mint",
+      "dir": "generated",
+      "color": "mint",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون منت"
+    },
+    {
+      "file": "mint-back",
+      "dir": "generated",
+      "color": "mint",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون منت"
+    },
+    {
+      "file": "burgundy",
+      "dir": "generated",
+      "color": "burgundy",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون برجندي"
+    },
+    {
+      "file": "burgundy-back",
+      "dir": "generated",
+      "color": "burgundy",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون برجندي"
+    },
+    {
+      "file": "off-white",
+      "dir": "generated",
+      "color": "off-white",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون أوف وايت"
+    },
+    {
+      "file": "off-white-back",
+      "dir": "generated",
+      "color": "off-white",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون أوف وايت"
+    },
+    {
+      "file": "royal-green",
+      "dir": "generated",
+      "color": "royal-green",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون أخضر ملكي"
+    },
+    {
+      "file": "royal-green-back",
+      "dir": "generated",
+      "color": "royal-green",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون أخضر ملكي"
+    },
+    {
+      "file": "baby-blue",
+      "dir": "generated",
+      "color": "baby-blue",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون بيبي بلو"
+    },
+    {
+      "file": "baby-blue-back",
+      "dir": "generated",
+      "color": "baby-blue",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون بيبي بلو"
+    },
+    {
+      "file": "cashmere-dark",
+      "dir": "generated",
+      "color": "cashmere-dark",
+      "alt": "الخمار الفرنسي المدرج بالنقاب من قدام، لون كشمير غامق"
+    },
+    {
+      "file": "cashmere-dark-back",
+      "dir": "generated",
+      "color": "cashmere-dark",
+      "alt": "الخمار الفرنسي المدرج من الضهر، لون كشمير غامق"
+    }
+  ]
+}

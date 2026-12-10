@@ -1,0 +1,154 @@
+{
+  "announcement": {
+    "active": false,
+    "textAr": "الشحن لكل محافظات مصر، والدفع عند الاستلام",
+    "textEn": "Shipping to every governorate, cash on delivery"
+  },
+  "homepage": {
+    "heroBody": "حجاب ونقاب وخمارات مختارة بعناية، بخامات مريحة وتفاصيل راقية، تصلكِ أينما كنتِ في مصر.",
+    "sections": {
+      "featured": true,
+      "editorial": true,
+      "categories": true,
+      "bestsellers": true,
+      "newArrivals": true,
+      "reassurance": true
+    },
+    "heroTitle": "أناقتك.. احتشامك.. سر جمالك",
+    "heroBodyEn": "Hijabs, niqabs and khimars chosen with care, delivered anywhere in Egypt.",
+    "heroEyebrow": "",
+    "heroTitleEn": "Your elegance.. your modesty.. your beauty",
+    "heroEyebrowEn": ""
+  },
+  "payment": {
+    "cod": {
+      "fee": 0,
+      "enabled": true
+    },
+    "instapay": {
+      "fee": 0,
+      "address": "",
+      "enabled": false
+    },
+    "vodafoneCash": {
+      "fee": 0,
+      "number": "",
+      "enabled": false
+    }
+  },
+  "seo": {
+    "defaultTitle": "دار الأميرة للحجاب والنقاب | أناقتك.. احتشامك.. سر جمالك",
+    "titleTemplate": "%s | دار الأميرة للحجاب والنقاب",
+    "defaultDescription": "نقابات وخُمُر وحجابات وطُرح بخامات منسدلة ودرجات هادئة، مع شحن لكل محافظات مصر ودفع عند الاستلام."
+  },
+  "shipping": {
+    "zones": [
+      {
+        "id": "cairo",
+        "name": "القاهرة والجيزة",
+        "rate": 5500,
+        "areas": [],
+        "active": true,
+        "maxDays": 3,
+        "minDays": 1,
+        "governorates": [
+          "القاهرة",
+          "الجيزة"
+        ]
+      },
+      {
+        "id": "alexandria",
+        "name": "الإسكندرية",
+        "rate": 6000,
+        "areas": [],
+        "active": true,
+        "maxDays": 4,
+        "minDays": 2,
+        "governorates": [
+          "الإسكندرية"
+        ]
+      },
+      {
+        "id": "delta",
+        "name": "الدلتا",
+        "rate": 6500,
+        "areas": [],
+        "active": true,
+        "maxDays": 4,
+        "minDays": 2,
+        "governorates": [
+          "القليوبية",
+          "الدقهلية",
+          "الشرقية",
+          "الغربية",
+          "المنوفية",
+          "كفر الشيخ",
+          "دمياط",
+          "البحيرة"
+        ]
+      },
+      {
+        "id": "canal",
+        "name": "القناة",
+        "rate": 7000,
+        "areas": [],
+        "active": true,
+        "maxDays": 5,
+        "minDays": 2,
+        "governorates": [
+          "بورسعيد",
+          "الإسماعيلية",
+          "السويس"
+        ]
+      },
+      {
+        "id": "upper",
+        "name": "الصعيد",
+        "rate": 8000,
+        "areas": [],
+        "active": true,
+        "maxDays": 6,
+        "minDays": 3,
+        "governorates": [
+          "الفيوم",
+          "بني سويف",
+          "المنيا",
+          "أسيوط",
+          "سوهاج",
+          "قنا",
+          "الأقصر",
+          "أسوان"
+        ]
+      },
+      {
+        "id": "frontier",
+        "name": "المحافظات الحدودية",
+        "rate": 9500,
+        "areas": [],
+        "active": true,
+        "maxDays": 8,
+        "minDays": 4,
+        "governorates": [
+          "مطروح",
+          "البحر الأحمر",
+          "شمال سيناء",
+          "جنوب سيناء",
+          "الوادي الجديد"
+        ]
+      }
+    ],
+    "currency": "EGP",
+    "defaultRate": 6500,
+    "freeThreshold": 150000
+  },
+  "store": {
+    "name": "دار الأميرة",
+    "email": "",
+    "phone": "01027106957",
+    "nameEn": "Dar Al-Amira",
+    "currency": "EGP",
+    "facebook": "https://www.facebook.com/share/1CPtoaaukm/",
+    "whatsapp": "01027106957",
+    "whatsappSecondary": ""
+  }
+}

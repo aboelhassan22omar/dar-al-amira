@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-labelledby="title">
+  <title>محجبات الأميرة</title>
+  <rect width="1080" height="1080" rx="270" fill="#4A3455"/>
+  <circle cx="540" cy="540" r="390" fill="none" stroke="#D5C1E4" stroke-width="8" opacity=".28"/>
+  <path d="M540 170c-178 21-270 165-285 365l-45 385c127-57 234-43 330 33 96-76 203-90 330-33l-45-385c-15-200-107-344-285-365Z" fill="#F3EDF8"/>
+  <path d="M368 472c47-90 104-134 172-134s125 44 172 134c-96 49-248 49-344 0Z" fill="#4A3455"/>
+  <path d="M424 463c28-13 55-17 81-11m70 0c26-6 53-2 81 11" fill="none" stroke="#F3EDF8" stroke-width="22" stroke-linecap="round"/>
+  <path d="M371 578c112 41 226 41 338 0l27 218c-76-13-141 11-196 72-55-61-120-85-196-72l27-218Z" fill="#D5C1E4"/>
+  <path d="M449 251c30-17 60-25 91-25s61 8 91 25" fill="none" stroke="#C7A96F" stroke-width="22" stroke-linecap="round"/>
+</svg>

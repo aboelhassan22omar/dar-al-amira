@@ -1,0 +1,45 @@
+{
+  "slug": "khimar-guipure-set",
+  "sku": "VL-GUIPURE-SET",
+  "category": "khimar",
+  "nameAr": "طقم جوبير مدرج",
+  "nameEn": "Tiered guipure veil set",
+  "shortDescription": "طقم جوبير مدرج بطرحة متر في مترين، تقصّريها أو تطوّليها براحتك. أسود.",
+  "description": "طقم جوبير مدرج: طرحة طبقات بطرف جوبير رقيق يدّي الطقم لمسة فخمة من غير مبالغة.\n\nالطرحة طولها متر في مترين، تقدري تقصّريها أو تطوّليها على حسب اللبسة اللي تحبيها.\n\nمتوفر باللون الأسود بس.",
+  "material": null,
+  "fabric": "الطرحة متر × مترين",
+  "careInstructions": null,
+  "tags": [
+    "طرحة",
+    "طقم جوبير",
+    "جوبير مدرج",
+    "طرحة طويلة",
+    "أسود"
+  ],
+  "price": 45000,
+  "featured": false,
+  "stockPerVariant": 20,
+  "options": [],
+  "colors": [
+    {
+      "internalName": "black",
+      "nameAr": "أسود",
+      "nameEn": "Black",
+      "hex": "#201e20"
+    }
+  ],
+  "photos": [
+    {
+      "file": "black",
+      "dir": "generated",
+      "color": "black",
+      "alt": "طقم جوبير مدرج من قدام، لون أسود"
+    },
+    {
+      "file": "black-back",
+      "dir": "generated",
+      "color": "black",
+      "alt": "طقم جوبير مدرج من الضهر، لون أسود"
+    }
+  ]
+}
