@@ -116,11 +116,9 @@ jobs:
         run: |
           for conf in deploy/nginx/*.conf; do
             domain="$(basename "$conf" .conf)"
-            docker run --rm -v "$PWD/$conf:/etc/nginx/conf.d/site.conf:ro" nginx:alpine sh -c "
-              mkdir -p /etc/letsencrypt/live/$domain &&
-              openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj /CN=$domain \
-                -keyout /etc/letsencrypt/live/$domain/privkey.pem -out /etc/letsencrypt/live/$domain/fullchain.pem 2>/dev/null &&
-              nginx -t"
+            certs="$(mktemp -d)"
+            openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=$domain"               -keyout "$certs/privkey.pem" -out "$certs/fullchain.pem" 2>/dev/null
+            docker run --rm -v "$PWD/$conf:/etc/nginx/conf.d/site.conf:ro"               -v "$certs:/etc/letsencrypt/live/$domain:ro" nginx:alpine nginx -t
           done
 
   image:

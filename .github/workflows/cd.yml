@@ -299,8 +299,7 @@ jobs:
 
       - name: Copy compose, nginx and the deploy script
         run: |
-          # Variables are meant to expand on the runner side.
-          # shellcheck disable=SC2029
+          # shellcheck disable=SC2029  # variables are meant to expand on the runner side
           ssh prod "mkdir -p '$DEPLOY_PATH'"
           tar czf - docker-compose.prod.yml deploy | ssh prod "cd '$DEPLOY_PATH' && rm -rf deploy && tar xzf -"
 
@@ -313,8 +312,7 @@ jobs:
           ADMIN_IMAGE: ${{ needs.release-gate.outputs.admin }}
           INFRA_CHANGED: ${{ needs.changes.outputs.infra == 'true' || github.event_name == 'workflow_dispatch' }}
         run: |
-          # The token and the password go over stdin, never on a command line.
-          # shellcheck disable=SC2029
+          # shellcheck disable=SC2029  # the token and the password go over stdin, never on a command line
           printf '%s\n%s\n' "$GHCR_TOKEN" "$ADMIN_PASSWORD" | ssh prod \
             "bash '$DEPLOY_PATH/deploy/remote-deploy.sh' '$DEPLOY_PATH' '$GITHUB_ACTOR' '$API_IMAGE' '$STOREFRONT_IMAGE' '$ADMIN_IMAGE' 40 '$INFRA_CHANGED'"
 
