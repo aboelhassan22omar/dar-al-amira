@@ -188,8 +188,11 @@ jobs:
           docker run -d --name storefront --network ci -p 3000:3000 -e API_INTERNAL_URL=http://api:4000 dar-al-amira-storefront:ci
           docker run -d --name admin --network ci -p 3001:3001 dar-al-amira-admin:ci
           for _ in $(seq 1 60); do curl -fsS -o /dev/null http://localhost:3000/ 2>/dev/null && break; sleep 2; done
-          curl -fsS http://localhost:3000/products | grep -q 'product-card' || { echo "::error::the store shows no products"; exit 1; }
-          curl -fsS http://localhost:3000/ | grep -q 'dir="rtl"'
+          # Read the whole page first: grep -q stops early, and with pipefail curl's broken pipe would fail the step.
+          products_html="$(curl -fsS http://localhost:3000/products)"
+          grep -q 'product-card' <<<"$products_html" || { echo "::error::the store shows no products"; exit 1; }
+          home_html="$(curl -fsS http://localhost:3000/)"
+          grep -q 'dir="rtl"' <<<"$home_html" || { echo "::error::the home page is not the Arabic store"; exit 1; }
           for _ in $(seq 1 30); do curl -fsS -o /dev/null http://localhost:3001/login 2>/dev/null && break; sleep 2; done
           curl -fsS -o /dev/null http://localhost:3001/login
           echo "smoke test passed"
