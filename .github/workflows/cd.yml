@@ -75,16 +75,16 @@ jobs:
     needs: verify
     if: needs.verify.outputs.verified != 'true'
     uses: ./.github/workflows/ci.yml
+    with:
+      build_images: false
     permissions:
       contents: read
 
+  # Runs right away, in parallel with CI: the images build while CI checks; nothing deploys
+  # unless CI passed (release-gate).
   changes:
     name: Stage 2 - Detect changed services
-    needs: [verify, ci]
-    if: >-
-      always()
-      && needs.verify.result == 'success'
-      && (needs.ci.result == 'success' || needs.ci.result == 'skipped')
+    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -208,12 +208,14 @@ jobs:
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
-          cache-from: type=gha,scope=${{ matrix.service }}-release
+          cache-from: |
+            type=gha,scope=${{ matrix.service }}-release
+            type=gha,scope=${{ matrix.service }}-ci
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}-release
 
   release-gate:
     name: CD - All release images published
-    needs: [changes, publish]
+    needs: [ci, changes, publish]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -225,13 +227,18 @@ jobs:
       - name: Check release images
         id: images
         env:
+          CI_RESULT: ${{ needs.ci.result }}
           CHANGES: ${{ needs.changes.result }}
           PUBLISH: ${{ needs.publish.result }}
           API: ${{ needs.changes.outputs.api }}
           STOREFRONT: ${{ needs.changes.outputs.storefront }}
           ADMIN: ${{ needs.changes.outputs.admin }}
         run: |
-          echo "changes=$CHANGES publish=$PUBLISH"
+          echo "ci=$CI_RESULT changes=$CHANGES publish=$PUBLISH"
+          case "$CI_RESULT" in
+            success|skipped) ;;
+            *) echo "::error::CI did not pass ($CI_RESULT): nothing is deployed"; exit 1 ;;
+          esac
           [ "$CHANGES" = "success" ] || { echo "::error::change detection did not succeed"; exit 1; }
           case "$PUBLISH" in
             success|skipped) echo "All release images are published." ;;

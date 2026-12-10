@@ -5,6 +5,11 @@ name: CI
 on:
   pull_request:
   workflow_call:
+    inputs:
+      build_images:
+        description: Build the images and smoke-test them (CD publishes them itself, in parallel)
+        type: boolean
+        default: true
   workflow_dispatch:
 
 permissions:
@@ -124,6 +129,8 @@ jobs:
   image:
     name: CI - Image build (linux/amd64)
     needs: [typecheck, lint, tests]
+    # Always on pull requests; from CD only when asked (CD builds the release images in parallel).
+    if: inputs.build_images != false
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
