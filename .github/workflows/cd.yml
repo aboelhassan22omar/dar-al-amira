@@ -93,7 +93,7 @@ jobs:
       admin: ${{ steps.filter.outputs.admin }}
       infra: ${{ steps.filter.outputs.infra }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -172,7 +172,7 @@ jobs:
         run: |
           if [ "$CHANGED" = "true" ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then echo "build=true" >> "$GITHUB_OUTPUT"
           else echo "build=false" >> "$GITHUB_OUTPUT"; echo "${{ matrix.service }} unchanged"; fi
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         if: steps.go.outputs.build == 'true'
       - name: Image name
         if: steps.go.outputs.build == 'true'
@@ -276,7 +276,7 @@ jobs:
       SSHPASS: ${{ secrets.DEPLOY_PASSWORD }}
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/dar-al-amira' }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Configure SSH
         run: |
