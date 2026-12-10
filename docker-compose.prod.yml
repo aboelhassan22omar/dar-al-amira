@@ -16,8 +16,16 @@ x-api-environment: &api-environment
   # Transfer screenshots: their own volume, deleted when an order is finished.
   UPLOAD_DIR: /data/uploads
 
+# Container logs rotate, so they never fill the shared server's disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   postgres:
+    logging: *logging
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
@@ -35,6 +43,7 @@ services:
 
   # Migrations, then the catalogue: adds only missing products and settings, never overwrites.
   db-init:
+    logging: *logging
     image: ${API_IMAGE}
     environment:
       <<: *api-environment
@@ -45,6 +54,7 @@ services:
     restart: "no"
 
   api:
+    logging: *logging
     image: ${API_IMAGE}
     restart: unless-stopped
     environment:
@@ -66,6 +76,7 @@ services:
     mem_limit: 512m
 
   storefront:
+    logging: *logging
     image: ${STOREFRONT_IMAGE}
     restart: unless-stopped
     environment:
@@ -85,6 +96,7 @@ services:
     mem_limit: 512m
 
   admin:
+    logging: *logging
     image: ${ADMIN_IMAGE}
     restart: unless-stopped
     environment:

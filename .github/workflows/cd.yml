@@ -241,7 +241,8 @@ jobs:
           all=false; [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && all=true
           # "-" = keep the version the server already runs.
           for s in api storefront admin; do
-            changed="$(eval echo "\$${s^^}")"
+            var="${s^^}"
+            changed="${!var}"
             if [ "$changed" = "true" ] || [ "$all" = true ]; then echo "$s=$prefix-$s:sha-$GITHUB_SHA" >> "$GITHUB_OUTPUT"
             else echo "$s=-" >> "$GITHUB_OUTPUT"; fi
           done
@@ -283,7 +284,9 @@ jobs:
           [ -n "$SSHPASS" ] || { echo "::error::the DEPLOY_PASSWORD secret is missing"; exit 1; }
           sudo apt-get update -qq && sudo apt-get install -y -qq sshpass
           install -m 700 -d ~/.ssh
-          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh-keyscan -T 20 -p "$SSH_PORT" -H "$SSH_HOST" > /tmp/host-keys 2>/dev/null || true
+          [ -s /tmp/host-keys ] || { echo "::error::no SSH host key from $SSH_HOST:$SSH_PORT (server down or port closed?)"; exit 1; }
+          cat /tmp/host-keys >> ~/.ssh/known_hosts
           {
             echo "Host prod"
             echo "  HostName $SSH_HOST"
@@ -295,15 +298,19 @@ jobs:
             echo "  ControlPersist 30m"
           } > ~/.ssh/config
           # ssh reads the password from $SSHPASS through sshpass -e; it never appears on a command line.
-          printf '#!/bin/sh\nexec sshpass -e /usr/bin/ssh "$@"\n' | sudo tee /usr/local/bin/ssh >/dev/null
+          sudo tee /usr/local/bin/ssh >/dev/null <<'EOF'
+          #!/bin/sh
+          exec sshpass -e /usr/bin/ssh "$@"
+          EOF
           sudo chmod +x /usr/local/bin/ssh
+          [ "$(command -v ssh)" = /usr/local/bin/ssh ] || { echo "::error::the ssh wrapper is not first on PATH"; exit 1; }
 
       - name: Copy compose, nginx and the deploy script
         run: |
           # shellcheck disable=SC2029  # variables are meant to expand on the runner side
           ssh prod "mkdir -p '$DEPLOY_PATH'"
           # shellcheck disable=SC2029
-          tar czf - docker-compose.prod.yml deploy | ssh prod "cd '$DEPLOY_PATH' && rm -rf deploy && tar xzf -"
+          tar czf - docker-compose.prod.yml deploy | ssh prod "cd '$DEPLOY_PATH' && rm -rf deploy && tar xzf - --no-same-owner"
 
       - name: Update changed services
         env:
