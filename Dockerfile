@@ -1,5 +1,5 @@
 # The storefront and the admin (APP=storefront | admin). Built once, then `next start` serves it.
-FROM node:22-alpine AS base
+FROM node:25-alpine AS base
 # openssl: Prisma's engine needs it on Alpine.
 RUN apk add --no-cache openssl && corepack enable
 WORKDIR /app
@@ -16,7 +16,7 @@ ARG NEXT_PUBLIC_STOREFRONT_URL=http://localhost:3100
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL} NEXT_PUBLIC_STOREFRONT_URL=${NEXT_PUBLIC_STOREFRONT_URL}
 RUN pnpm --filter @amira/database generate && pnpm --filter @amira/${APP} build
 
-FROM node:22-alpine AS runner
+FROM node:25-alpine AS runner
 RUN apk add --no-cache openssl tzdata && corepack enable
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 TZ=Africa/Cairo
