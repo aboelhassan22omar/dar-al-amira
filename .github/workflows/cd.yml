@@ -301,6 +301,7 @@ jobs:
         run: |
           # shellcheck disable=SC2029  # variables are meant to expand on the runner side
           ssh prod "mkdir -p '$DEPLOY_PATH'"
+          # shellcheck disable=SC2029
           tar czf - docker-compose.prod.yml deploy | ssh prod "cd '$DEPLOY_PATH' && rm -rf deploy && tar xzf -"
 
       - name: Update changed services
