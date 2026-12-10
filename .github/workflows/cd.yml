@@ -267,35 +267,36 @@ jobs:
     permissions:
       contents: read
       packages: read
+    # Same server and the same way in as Zahzah: root over SSH with the DEPLOY_PASSWORD secret
+    # (root is needed for the host nginx site and its certificate).
     env:
-      SSH_HOST: ${{ secrets.SSH_HOST }}
-      SSH_USER: ${{ secrets.SSH_USER }}
-      SSH_PORT: ${{ secrets.SSH_PORT }}
+      SSH_HOST: ${{ vars.DEPLOY_HOST || '13.140.153.131' }}
+      SSH_USER: ${{ vars.DEPLOY_USER || 'root' }}
+      SSH_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+      SSHPASS: ${{ secrets.DEPLOY_PASSWORD }}
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/dar-al-amira' }}
     steps:
       - uses: actions/checkout@v6
 
       - name: Configure SSH
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
         run: |
-          if [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_PRIVATE_KEY" ]; then
-            echo "::error::SSH_HOST, SSH_USER and SSH_PRIVATE_KEY secrets are required"
-            exit 1
-          fi
+          [ -n "$SSHPASS" ] || { echo "::error::the DEPLOY_PASSWORD secret is missing"; exit 1; }
+          sudo apt-get update -qq && sudo apt-get install -y -qq sshpass
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "${SSH_PORT:-22}" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           {
             echo "Host prod"
             echo "  HostName $SSH_HOST"
             echo "  User $SSH_USER"
-            echo "  Port ${SSH_PORT:-22}"
-            echo "  IdentityFile ~/.ssh/deploy_key"
-            echo "  IdentitiesOnly yes"
+            echo "  Port $SSH_PORT"
             echo "  ServerAliveInterval 30"
+            echo "  ControlMaster auto"
+            echo "  ControlPath ~/.ssh/cm-%C"
+            echo "  ControlPersist 30m"
           } > ~/.ssh/config
+          # ssh reads the password from $SSHPASS through sshpass -e; it never appears on a command line.
+          printf '#!/bin/sh\nexec sshpass -e /usr/bin/ssh "$@"\n' | sudo tee /usr/local/bin/ssh >/dev/null
+          sudo chmod +x /usr/local/bin/ssh
 
       - name: Copy compose, nginx and the deploy script
         run: |
