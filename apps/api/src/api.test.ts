@@ -10,8 +10,10 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
-import { prisma } from "@amira/database";
+import { merchandisingOrder } from "@amira/commerce";
+import { prisma, ProductStatus } from "@amira/database";
 import { buildApp } from "./app.js";
+import { storeSales } from "./lib/merchandising.js";
 
 const stamp = Date.now().toString(36);
 const adminPassword = process.env.ADMIN_BOOTSTRAP_PASSWORD ?? "";
@@ -86,6 +88,21 @@ describe("public catalogue", () => {
     expect(body.items.length).toBeLessThanOrEqual(4);
     expect(body.facets.price.max).toBeGreaterThan(body.facets.price.min);
     expect(body.facets.colors.length).toBeGreaterThan(0);
+  });
+
+  it("lists the pieces in the merchandising order by default, page after page", async () => {
+    const rows = await prisma.product.findMany({
+      where: { status: ProductStatus.ACTIVE },
+      select: { id: true, position: true, publishedAt: true },
+    });
+    const expected = merchandisingOrder(rows, await storeSales()).map((row) => row.id);
+    const first = json(await app.inject({ method: "GET", url: "/v1/products?limit=3" }));
+    const second = json(await app.inject({ method: "GET", url: "/v1/products?limit=3&page=2" }));
+    expect(first.total).toBe(expected.length);
+    expect([...first.items, ...second.items].map((item: { id: string }) => item.id)).toEqual(expected.slice(0, 6));
+    const home = json(await app.inject({ method: "GET", url: "/v1/catalog/home" }));
+    const featured = home.sections.featured.map((item: { id: string }) => item.id);
+    expect(featured).toEqual(expected.filter((id) => featured.includes(id)));
   });
 
   it("filters by colour and availability together", async () => {

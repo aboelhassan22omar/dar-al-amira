@@ -27,7 +27,8 @@ export default async function ProductsPage({
     category: first(params.category),
     color: first(params.color),
     size: first(params.size),
-    sort: first(params.sort) ?? "new",
+    // What sells the most first, never just the newest (owner, 2026-12-12).
+    sort: first(params.sort) ?? "recommended",
     q: first(params.q),
     inStock: first(params.inStock) === "true" ? "true" : undefined,
     onSale: first(params.onSale) === "true" ? "true" : undefined,

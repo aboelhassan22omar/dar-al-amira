@@ -147,6 +147,8 @@ model Product {
   tags               String[]
   seoTitle           String?
   seoDescription     String?
+  /// The owner's rank on every store list (1 first; 0 = not ranked yet, after the ranked pieces). Real sales
+  /// take over once there are enough orders: merchandisingOrder in packages/commerce (owner, 2026-12-12).
   position           Int              @default(0)
   publishedAt        DateTime?
   categoryId         String

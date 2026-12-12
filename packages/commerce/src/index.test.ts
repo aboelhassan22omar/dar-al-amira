@@ -8,7 +8,9 @@ import {
   nextStatuses,
   orderNumber,
   quoteShipping,
+  merchandisingOrder,
   rankRecommendations,
+  SALES_ORDER_MIN_ORDERS,
   resolveShippingZone,
   slugifyArabic,
   stockState,
@@ -250,5 +252,41 @@ describe("authoring and recommendations", () => {
       { id: "self", categoryId: "same", colorIds: ["plum"] },
     );
     expect(ranked.map((item) => item.id)).toEqual(["b", "c", "a"]);
+  });
+});
+
+describe("merchandisingOrder", () => {
+  const pieces = [
+    { id: "scarf", position: 8, publishedAt: "2026-12-11" },
+    { id: "malaysian", position: 1, publishedAt: "2026-12-01" },
+    { id: "unranked-new", position: 0, publishedAt: "2026-12-12" },
+    { id: "unranked-old", position: 0, publishedAt: "2026-11-01" },
+    { id: "french", position: 2, publishedAt: "2026-12-02" },
+  ];
+
+  it("follows the owner's rank, then unranked pieces newest first", () => {
+    expect(merchandisingOrder(pieces).map((p) => p.id)).toEqual([
+      "malaysian",
+      "french",
+      "scarf",
+      "unranked-new",
+      "unranked-old",
+    ]);
+  });
+
+  it("ignores sales until the store has enough orders", () => {
+    const unitsSold = new Map([["scarf", 3]]);
+    expect(merchandisingOrder(pieces, { unitsSold, orders: SALES_ORDER_MIN_ORDERS - 1 })[0]?.id).toBe("malaysian");
+  });
+
+  it("lets real sales lead once there are enough orders, the rank breaking ties", () => {
+    const unitsSold = new Map([["scarf", 4], ["french", 4], ["unranked-old", 1]]);
+    expect(merchandisingOrder(pieces, { unitsSold, orders: SALES_ORDER_MIN_ORDERS }).map((p) => p.id)).toEqual([
+      "french",
+      "scarf",
+      "unranked-old",
+      "malaysian",
+      "unranked-new",
+    ]);
   });
 });

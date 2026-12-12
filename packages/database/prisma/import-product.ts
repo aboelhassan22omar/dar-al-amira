@@ -29,6 +29,12 @@ type Spec = {
   price: number;
   compareAtPrice?: number | null;
   featured?: boolean;
+  /**
+   * Where the piece shows on every store list (owner, 2026-12-12: what can sell the most first): 1 is first.
+   * Left out (or 0) = not ranked yet: after the ranked pieces, newest first. Real sales take over once
+   * there are enough orders (merchandisingOrder in packages/commerce).
+   */
+  position?: number;
   /** Hidden from the store until the owner sends what is missing (a price, for example). */
   draft?: boolean;
   /** Ignored: stock is not tracked (owner, 2026-12-11). Older product.json files may still carry it. */
@@ -99,6 +105,7 @@ async function main() {
     price: spec.price,
     compareAtPrice: spec.compareAtPrice ?? null,
     featured: spec.featured ?? false,
+    ...(spec.position !== undefined ? { position: spec.position } : {}),
     status: spec.draft ? ProductStatus.DRAFT : ProductStatus.ACTIVE,
     categoryId: category.id,
     seoTitle: `${spec.nameAr} — دار الأميرة`,

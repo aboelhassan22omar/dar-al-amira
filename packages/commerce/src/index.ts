@@ -381,11 +381,50 @@ export function productSuggestions(
   };
 }
 
+/* ------------------------------------------------------ merchandising order */
+
+/**
+ * Real sales start ordering the store only once there are this many orders (owner, 2026-12-12):
+ * before that, one or two orders would be noise and the owner's curated rank is the better guess.
+ */
+export const SALES_ORDER_MIN_ORDERS = 5;
+
+export type MerchandisingCandidate = {
+  id: string;
+  /** The owner's rank (Product.position): 1 is shown first; 0 means "not ranked yet" and goes after the ranked pieces. */
+  position: number;
+  publishedAt?: Date | string | null;
+};
+
+/**
+ * The order customers see the pieces in (owner, 2026-12-12: "what sells the most comes first"):
+ *
+ *   1. once the store has `SALES_ORDER_MIN_ORDERS` real orders, the units each piece sold (most first);
+ *   2. the owner's rank (`position`, 1 first; 0 = unranked, after every ranked piece);
+ *   3. the newest first, so an unranked new piece still has a fair place.
+ */
+export function merchandisingOrder<T extends MerchandisingCandidate>(
+  products: T[],
+  sales: { unitsSold: ReadonlyMap<string, number>; orders: number } = { unitsSold: new Map(), orders: 0 },
+): T[] {
+  const useSales = sales.orders >= SALES_ORDER_MIN_ORDERS;
+  const rank = (product: T) => (product.position > 0 ? product.position : Number.MAX_SAFE_INTEGER);
+  const time = (product: T) => (product.publishedAt ? new Date(product.publishedAt).getTime() : 0);
+  return [...products].sort(
+    (a, b) =>
+      (useSales ? (sales.unitsSold.get(b.id) ?? 0) - (sales.unitsSold.get(a.id) ?? 0) : 0) ||
+      rank(a) - rank(b) ||
+      time(b) - time(a) ||
+      a.id.localeCompare(b.id),
+  );
+}
+
 /* ------------------------------------------------------ recommendation order */
 
 /**
  * Deterministic recommendations: same category first, then a shared colour,
- * then bestsellers. No behavioural model, so the result is explainable.
+ * then bestsellers; ties keep the input order (pass the candidates in `merchandisingOrder`).
+ * No behavioural model, so the result is explainable.
  */
 export function rankRecommendations<
   T extends {
@@ -407,10 +446,7 @@ export function rankRecommendations<
       if (candidate.featured) score += 1;
       return { candidate, score };
     })
-    .sort((a, b) =>
-      b.score === a.score
-        ? a.candidate.id.localeCompare(b.candidate.id)
-        : b.score - a.score,
-    )
+    // Equal scores keep the order they came in: callers pass the store's merchandising order.
+    .sort((a, b) => b.score - a.score)
     .map((entry) => entry.candidate);
 }

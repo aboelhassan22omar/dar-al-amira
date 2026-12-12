@@ -33,6 +33,8 @@ const optionalText = (max: number) =>
 /* ----------------------------------------------------------------- catalogue */
 
 export const productSortValues = [
+  // The default: the owner's rank, then real sales once there are enough orders (owner, 2026-12-12).
+  "recommended",
   "new",
   "price-asc",
   "price-desc",
@@ -55,7 +57,7 @@ export const productQuerySchema = paginationSchema.extend({
     .union([z.boolean(), z.literal("true"), z.literal("false")])
     .optional()
     .transform((value) => value === true || value === "true"),
-  sort: z.enum(productSortValues).default("new"),
+  sort: z.enum(productSortValues).default("recommended"),
 });
 
 export type ProductQuery = z.infer<typeof productQuerySchema>;

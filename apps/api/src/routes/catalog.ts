@@ -1,6 +1,12 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { coverColorFor, rankRecommendations, sortByColorPreference, sortPhotosByColorPreference } from "@amira/commerce";
+import {
+  coverColorFor,
+  rankRecommendations,
+  SALES_ORDER_MIN_ORDERS,
+  sortByColorPreference,
+  sortPhotosByColorPreference,
+} from "@amira/commerce";
 import {
   prisma,
   ProductStatus,
@@ -18,6 +24,7 @@ import {
   toReviewDto,
   type CategoryDto,
 } from "../lib/dto.js";
+import { rankedProductCards, rankedProducts, storeSales } from "../lib/merchandising.js";
 import { publicSettings, readSettings } from "../lib/settings.js";
 
 const activeProducts = {
@@ -26,9 +33,15 @@ const activeProducts = {
 
 export async function registerCatalogRoutes(app: FastifyInstance) {
   app.get("/v1/catalog/home", async () => {
-    const settings = await readSettings();
+    const [settings, sales] = await Promise.all([readSettings(), storeSales()]);
+    // "Most ordered" only ever shows real orders: the owner's flag, or what sold once there are enough orders.
+    const soldIds =
+      sales.orders >= SALES_ORDER_MIN_ORDERS
+        ? [...sales.unitsSold].filter(([, units]) => units > 0).map(([id]) => id)
+        : [];
     const [
       categories,
+      ranked,
       featured,
       bestsellers,
       newArrivals,
@@ -42,30 +55,20 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
         orderBy: { position: "asc" },
         include: { _count: { select: { products: true } } },
       }),
-      prisma.product.findMany({
-        where: { ...activeProducts, featured: true },
-        include: productCardInclude,
-        orderBy: { position: "asc" },
-        take: 8,
-      }),
-      prisma.product.findMany({
-        where: { ...activeProducts, bestseller: true },
-        include: productCardInclude,
-        orderBy: { position: "asc" },
-        take: 8,
-      }),
+      // Every list in the merchandising order: what can sell the most first (owner, 2026-12-12).
+      rankedProducts(activeProducts, { sales }),
+      rankedProductCards({ ...activeProducts, featured: true }, { take: 8, sales }),
+      rankedProductCards(
+        { ...activeProducts, OR: [{ bestseller: true }, { id: { in: soldIds } }] },
+        { take: 8, sales, mode: "bestselling" },
+      ),
       prisma.product.findMany({
         where: { ...activeProducts, newArrival: true },
         include: productCardInclude,
         orderBy: { publishedAt: "desc" },
         take: 8,
       }),
-      prisma.product.findMany({
-        where: { ...activeProducts, compareAtPrice: { not: null } },
-        include: productCardInclude,
-        orderBy: { position: "asc" },
-        take: 8,
-      }),
+      rankedProductCards({ ...activeProducts, compareAtPrice: { not: null } }, { take: 8, sales }),
       prisma.color.findMany({
         where: {
           variants: { some: { active: true, product: activeProducts } },
@@ -83,12 +86,15 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
       prisma.product.count({ where: activeProducts }),
     ]);
 
-    // Each category's arch shows the front photo of one of its own pieces (owner, 2026-12-10: never a stock picture).
+    // Each category's arch shows the front photo of one of its own pieces (owner, 2026-12-10: never a stock
+    // picture): its best-ranked piece.
     const covers = await Promise.all(
       categories.map((category) =>
         prisma.product.findFirst({
-          where: { ...activeProducts, categoryId: category.id },
-          orderBy: [{ featured: "desc" }, { position: "asc" }, { publishedAt: "asc" }],
+          where: {
+            ...activeProducts,
+            id: ranked.find((product) => product.categoryId === category.id)?.id ?? "",
+          },
           select: {
             slug: true,
             images: {
@@ -121,10 +127,10 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
           null,
       })),
       sections: {
-        featured: featured.map(toProductDto),
-        bestsellers: bestsellers.map(toProductDto),
+        featured: featured.items.map(toProductDto),
+        bestsellers: bestsellers.items.map(toProductDto),
         newArrivals: newArrivals.map(toProductDto),
-        onSale: saleItems.map(toProductDto),
+        onSale: saleItems.items.map(toProductDto),
       },
       // Colour filters and swatches: calm colours first, loud ones last (owner, 2026-12-12).
       colors: sortByColorPreference(colors, (color) => color.nameAr).map((color) => ({
@@ -209,27 +215,30 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
     if (query.size) variantFilter.size = query.size;
     if (query.color || query.size) where.variants = { some: variantFilter };
 
-    const orderBy: Prisma.ProductOrderByWithRelationInput[] =
+    // Price and "newest" are plain database orders; everything else (the default "recommended",
+    // "bestselling", "featured") is the merchandising order: what can sell the most first.
+    const plainOrder: Prisma.ProductOrderByWithRelationInput[] | null =
       query.sort === "price-asc"
-        ? [{ price: "asc" }]
+        ? [{ price: "asc" }, { position: "asc" }]
         : query.sort === "price-desc"
-          ? [{ price: "desc" }]
-          : query.sort === "bestselling"
-            ? [{ bestseller: "desc" }, { position: "asc" }]
-            : query.sort === "featured"
-              ? [{ featured: "desc" }, { position: "asc" }]
-              : [{ publishedAt: "desc" }, { position: "asc" }];
+          ? [{ price: "desc" }, { position: "asc" }]
+          : query.sort === "new"
+            ? [{ publishedAt: "desc" }, { position: "asc" }]
+            : null;
+    const page = { skip: (query.page - 1) * query.limit, take: query.limit };
+    const listing = plainOrder
+      ? Promise.all([
+          prisma.product.findMany({ where, include: productCardInclude, orderBy: plainOrder, ...page }),
+          prisma.product.count({ where }),
+        ]).then(([items, total]) => ({ items, total }))
+      : rankedProductCards(where, {
+          ...page,
+          mode: query.sort === "bestselling" || query.sort === "featured" ? query.sort : "recommended",
+        });
 
-    const [items, total, priceBounds, categoryFacets, colorFacets, sizeRows] =
+    const [{ items, total }, priceBounds, categoryFacets, colorFacets, sizeRows] =
       await Promise.all([
-        prisma.product.findMany({
-          where,
-          include: productCardInclude,
-          orderBy,
-          skip: (query.page - 1) * query.limit,
-          take: query.limit,
-        }),
-        prisma.product.count({ where }),
+        listing,
         prisma.product.aggregate({
           where: activeProducts,
           _min: { price: true },
@@ -331,11 +340,11 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
     });
     if (!product) throw notFound("المنتج غير موجود", "PRODUCT_NOT_FOUND");
 
-    const candidates = await prisma.product.findMany({
-      where: { ...activeProducts, id: { not: product.id } },
-      include: productCardInclude,
-      take: 24,
-    });
+    // Candidates in the merchandising order, so pieces with the same score keep it.
+    const { items: candidates } = await rankedProductCards(
+      { ...activeProducts, id: { not: product.id } },
+      { take: 24 },
+    );
     const related = rankRecommendations(
       candidates.map((candidate) => ({
         id: candidate.id,
@@ -372,9 +381,9 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
     const { q } = z
       .object({ q: z.string().trim().min(1).max(80) })
       .parse(request.query);
-    const [products, categories] = await Promise.all([
-      prisma.product.findMany({
-        where: {
+    const [{ items: products }, categories] = await Promise.all([
+      rankedProductCards(
+        {
           ...activeProducts,
           OR: [
             { nameAr: { contains: q, mode: "insensitive" } },
@@ -382,9 +391,8 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
             { tags: { has: q } },
           ],
         },
-        include: productCardInclude,
-        take: 6,
-      }),
+        { take: 6 },
+      ),
       prisma.category.findMany({
         where: {
           published: true,
@@ -411,19 +419,13 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
       })
       .parse(request.query);
     const excluded = exclude ? exclude.split(",").filter(Boolean) : [];
-    const products = await prisma.product.findMany({
-      where: {
+    const { items: products } = await rankedProductCards(
+      {
         ...activeProducts,
         ...(excluded.length ? { id: { notIn: excluded } } : {}),
       },
-      include: productCardInclude,
-      orderBy: [
-        { bestseller: "desc" },
-        { featured: "desc" },
-        { position: "asc" },
-      ],
-      take: limit,
-    });
+      { take: limit },
+    );
     return { products: products.map(toProductDto) };
   });
 }
