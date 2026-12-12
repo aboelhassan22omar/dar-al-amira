@@ -11,9 +11,9 @@ export default function ContactPage() {
   const store = settings.store;
   const whatsappNumbers = storeWhatsappNumbers(store);
   const socials = [
-    { key: "facebook", url: store.facebook, Icon: Facebook, title: ar ? "فيسبوك" : "Facebook", label: ar ? "دار الأميرة على فيسبوك" : "Dar Al-Amira on Facebook" },
-    { key: "instagram", url: store.instagram, Icon: Instagram, title: ar ? "إنستجرام" : "Instagram", label: ar ? "دار الأميرة على إنستجرام" : "Dar Al-Amira on Instagram" },
-    { key: "tiktok", url: store.tiktok, Icon: Music2, title: ar ? "تيك توك" : "TikTok", label: ar ? "دار الأميرة على تيك توك" : "Dar Al-Amira on TikTok" },
+    { key: "facebook", url: store.facebook, Icon: Facebook, title: ar ? "فيسبوك" : "Facebook", label: ar ? `${store.name} على فيسبوك` : `${store.nameEn || store.name} on Facebook` },
+    { key: "instagram", url: store.instagram, Icon: Instagram, title: ar ? "إنستجرام" : "Instagram", label: ar ? `${store.name} على إنستجرام` : `${store.nameEn || store.name} on Instagram` },
+    { key: "tiktok", url: store.tiktok, Icon: Music2, title: ar ? "تيك توك" : "TikTok", label: ar ? `${store.name} على تيك توك` : `${store.nameEn || store.name} on TikTok` },
   ].filter((social) => Boolean(social.url?.trim()));
 
   return (
@@ -38,6 +38,7 @@ export default function ContactPage() {
             <div className="channel-actions">
               {whatsappNumbers.map((number) => (
                 <a
+                  className="btn btn-whatsapp"
                   href={whatsappLink(number, ar ? "السلام عليكم، عايزة أسأل عن قطعة" : "Hello, I have a question about a piece") ?? "#"}
                   target="_blank"
                   rel="noreferrer"
@@ -60,7 +61,7 @@ export default function ContactPage() {
               <p>{ar ? "تابعي الجديد والعروض" : "Follow new pieces and offers"}</p>
             </div>
             <div className="channel-actions">
-              <a href={url} target="_blank" rel="noreferrer">
+              <a className="btn btn-secondary" href={url} target="_blank" rel="noreferrer">
                 <Icon size={18} aria-hidden="true" />
                 {label}
               </a>

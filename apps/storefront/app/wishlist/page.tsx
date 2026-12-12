@@ -1,5 +1,6 @@
 "use client";
 
+import { useReveal } from "@/lib/reveal";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -16,6 +17,7 @@ import type { Product } from "@/lib/types";
  */
 export default function WishlistPage() {
   const { wishlist, locale } = useStorefront();
+  const revealGroup = useReveal<HTMLElement>(true);
   const [products, setProducts] = useState<Product[] | null>(null);
   const [failed, setFailed] = useState(false);
   const ar = locale === "ar";
@@ -94,7 +96,7 @@ export default function WishlistPage() {
       )}
 
       {products && products.length > 0 && (
-        <section className="product-grid collection-grid">
+        <section className="product-grid collection-grid" ref={revealGroup}>
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

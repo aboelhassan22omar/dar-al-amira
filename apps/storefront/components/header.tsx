@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Heart, Moon, Search, ShoppingBag, Sun } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
 import { useCart } from "./cart-context";
@@ -12,7 +12,7 @@ import type { Category } from "@/lib/types";
 
 /** A maison header: the name in the middle, the categories under it, the bag and saved pieces at the side. */
 export function Header({ categories }: { categories: Category[] }) {
-  const { count } = useCart();
+  const { count, added } = useCart();
   const { locale, setLocale, wishlist, settings, toggleTheme } = useStorefront();
   const path = usePathname();
   const ar = locale === "ar";
@@ -26,12 +26,31 @@ export function Header({ categories }: { categories: Category[] }) {
     setActiveCategory(path === "/products" ? new URLSearchParams(window.location.search).get("category") ?? "" : null);
   }, [path]);
 
+  // Glass header: once the page moves under it, it frosts and lifts (a class flip, no layout change).
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      header.current?.toggleAttribute("data-scrolled", window.scrollY > 8);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <>
       {announcement.active && (announcement.textAr || announcement.textEn) && (
         <div className="announcement">{pick(locale, announcement.textAr, announcement.textEn)}</div>
       )}
-      <header className="site-header">
+      <header className="site-header" ref={header}>
         <div className="container header-top">
           <div className="header-side">
             <Link className="icon-btn" href="/search" aria-label={ar ? "البحث" : "Search"}>
@@ -66,7 +85,12 @@ export function Header({ categories }: { categories: Category[] }) {
             </Link>
             <Link className="icon-btn" href="/cart" aria-label={ar ? `السلة، ${count} قطعة` : `Bag, ${count} items`}>
               <ShoppingBag size={20} strokeWidth={1.6} />
-              {count > 0 && <span className="cart-count">{count}</span>}
+              {/* Keyed by each add, so the badge pops when something lands in the bag. */}
+              {count > 0 && (
+                <span key={added} className={`cart-count ${added ? "is-bumped" : ""}`}>
+                  {count}
+                </span>
+              )}
             </Link>
           </div>
         </div>

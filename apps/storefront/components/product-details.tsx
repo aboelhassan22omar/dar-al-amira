@@ -1,8 +1,9 @@
 "use client";
 
-import { Heart, MessageCircle, Minus, Plus, ShoppingBag, Truck } from "lucide-react";
+import { Check, Heart, MessageCircle, Minus, Plus, ShoppingBag, Truck } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flyToBag } from "@/lib/motion";
 import { useCart } from "./cart-context";
 import { useStorefront } from "./storefront-provider";
 import {
@@ -37,6 +38,10 @@ export function ProductDetails({
 }) {
   const [quantity, setQuantity] = useState(1);
   const [busy, setBusy] = useState(false);
+  // "Added": the button turns gold with a tick for a moment, then goes back to "add".
+  const [justAdded, setJustAdded] = useState(false);
+  const addedTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(addedTimer.current), []);
   const { add } = useCart();
   const { locale, toggleWishlist, isWished, showNotice, settings, track } =
     useStorefront();
@@ -69,12 +74,16 @@ export function ProductDetails({
       )
     : null;
 
-  async function addToCart() {
+  async function addToCart(button: HTMLElement) {
     if (!variant) return;
     setBusy(true);
     const result = await add(variant.id, quantity);
     setBusy(false);
     if (result.ok) {
+      flyToBag(button, color?.hex);
+      setJustAdded(true);
+      window.clearTimeout(addedTimer.current);
+      addedTimer.current = window.setTimeout(() => setJustAdded(false), 1800);
       track("add_to_cart", { productId: product.id, variantId: variant.id, quantity, price });
       showNotice(ar ? `تمت إضافة ${name} إلى السلة` : `${name} added to cart`);
     } else
@@ -96,9 +105,23 @@ export function ProductDetails({
             </small>
           </span>
         </span>
-        <button className="btn btn-primary" disabled={unavailable || busy} onClick={() => void addToCart()}>
-          <ShoppingBag size={18} />
-          {soldOut ? soldOutLabel : unavailable ? (ar ? "غير متاح" : "Unavailable") : busy ? (ar ? "بتتضاف…" : "Adding") : ar ? "أضيفي للسلة" : "Add to bag"}
+        <button
+          className={`btn btn-primary add-btn ${justAdded ? "is-added" : ""} ${busy ? "is-busy" : ""}`}
+          disabled={unavailable || busy}
+          onClick={(event) => void addToCart(event.currentTarget)}
+        >
+          <span className="add-btn-face" key={justAdded ? "added" : "add"}>
+            {justAdded ? <Check size={19} strokeWidth={2.4} /> : <ShoppingBag size={18} />}
+            {soldOut
+              ? soldOutLabel
+              : unavailable
+                ? ar ? "غير متاح" : "Unavailable"
+                : busy
+                  ? ar ? "بتتضاف…" : "Adding"
+                  : justAdded
+                    ? ar ? "اتضافت للسلة" : "In your bag"
+                    : ar ? "أضيفي للسلة" : "Add to bag"}
+          </span>
         </button>
       </div>
       <span className="eyebrow">
@@ -224,24 +247,22 @@ export function ProductDetails({
           </button>
         </div>
         <button
-          className="btn btn-primary"
+          className={`btn btn-primary add-btn ${justAdded ? "is-added" : ""} ${busy ? "is-busy" : ""}`}
           disabled={unavailable || busy}
-          onClick={() => void addToCart()}
+          onClick={(event) => void addToCart(event.currentTarget)}
         >
-          <ShoppingBag size={19} />{" "}
-          {soldOut
-            ? soldOutLabel
-            : unavailable
-            ? ar
-              ? "غير متاح"
-              : "Unavailable"
-            : busy
-              ? ar
-                ? "جارٍ الإضافة"
-                : "Adding"
-              : ar
-                ? "أضيفي إلى السلة"
-                : "Add to cart"}
+          <span className="add-btn-face" key={justAdded ? "added" : "add"}>
+            {justAdded ? <Check size={19} strokeWidth={2.4} /> : <ShoppingBag size={19} />}
+            {soldOut
+              ? soldOutLabel
+              : unavailable
+                ? ar ? "غير متاح" : "Unavailable"
+                : busy
+                  ? ar ? "جارٍ الإضافة" : "Adding"
+                  : justAdded
+                    ? ar ? "اتضافت للسلة" : "In your bag"
+                    : ar ? "أضيفي إلى السلة" : "Add to cart"}
+          </span>
         </button>
       </div>
 
@@ -259,8 +280,8 @@ export function ProductDetails({
       )}
 
       <button
-        className="btn btn-secondary"
-        style={{ width: "100%", marginTop: 12 }}
+        className="btn btn-secondary wish-btn"
+        style={{ width: "100%", marginTop: 4 }}
         aria-pressed={isWished(product.id)}
         onClick={() => toggleWishlist(product.id, name)}
       >

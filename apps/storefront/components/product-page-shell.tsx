@@ -5,6 +5,7 @@ import { ProductReviews } from "./product-reviews";
 import { RelatedRail } from "./related-rail";
 import { useEffect, useMemo, useState } from "react";
 import { ProductDetails } from "./product-details";
+import { PairGallery } from "./pair-gallery";
 import { ProductVisual } from "./product-visual";
 import { useStorefront } from "./storefront-provider";
 import { colorPhotos,
@@ -105,9 +106,12 @@ export function ProductPageShell({
 
         <div className="pdp">
           {pair.length >= 2 ? (
-            <div className="gallery gallery-pair" aria-label={ar ? "صور المنتج من قدام ومن الضهر" : "Front and back"}>
+            <PairGallery
+              label={ar ? "صور المنتج من قدام ومن الضهر" : "Front and back"}
+              dotLabel={(index) => (ar ? `الصورة ${index + 1}` : `Photo ${index + 1}`)}
+            >
               {pair.map((image, index) => (
-                <figure key={image.url} className="pair-shot">
+                <figure key={index} className="pair-shot">
                   <ProductVisual
                     src={image.url}
                     alt={`${image.alt}${color ? ` — ${colorName(color, locale)}` : ""}`}
@@ -116,7 +120,7 @@ export function ProductPageShell({
                   <figcaption>{index === 0 ? (ar ? "من قدام" : "Front") : index === 1 ? (ar ? "من الضهر" : "Back") : ""}</figcaption>
                 </figure>
               ))}
-            </div>
+            </PairGallery>
           ) : (
           <div className="gallery">
             {current && (

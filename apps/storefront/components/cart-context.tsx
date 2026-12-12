@@ -23,6 +23,8 @@ const TOKEN_KEY = "amira-cart-token";
 type CartContextValue = {
   cart: Cart | null;
   count: number;
+  /** Goes up by one each time something is added, so badges can replay their pop (not on load). */
+  added: number;
   status: "idle" | "loading" | "ready" | "error";
   error: string | null;
   /** Sets the absolute quantity for a variant; 0 removes the line. */
@@ -59,6 +61,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<Cart | null>(null);
   const [status, setStatus] = useState<CartContextValue["status"]>("idle");
   const [error, setError] = useState<string | null>(null);
+  const [added, setAdded] = useState(0);
   const tokenRef = useRef<string | null>(null);
 
   /** Returns a usable cart token, creating a cart on the server if needed. */
@@ -171,6 +174,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     return {
       cart,
       count: cart?.itemCount ?? 0,
+      added,
       status,
       error,
       setQuantity,
@@ -180,6 +184,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         );
         const target = Math.min(20, (existing?.quantity ?? 0) + quantity);
         const result = await putQuantity(variantId, target);
+        if (result.ok) setAdded((current) => current + 1);
         if (result.ok && typeof navigator !== "undefined" && navigator.vibrate)
           navigator.vibrate(10);
         return result;
@@ -224,7 +229,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         setCart(null);
       },
     };
-  }, [cart, error, load, mutate, status]);
+  }, [added, cart, error, load, mutate, status]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

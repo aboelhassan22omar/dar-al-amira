@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { brand } from "@/brand.config";
 import { SearchView } from "@/components/search-view";
 import { buildQuery, serverFetchOptional } from "@/lib/api";
 import type { ProductListPayload } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "البحث",
-  description: "ابحثي في مجموعة دار الأميرة بالاسم أو اللون أو القسم.",
+  description: brand.seo.searchDescription,
   robots: { index: false, follow: true },
 };
 

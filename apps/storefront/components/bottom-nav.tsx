@@ -20,7 +20,7 @@ const links = [
 export function BottomNav() {
   const path = usePathname();
   const { locale, wishlist } = useStorefront();
-  const { count } = useCart();
+  const { count, added } = useCart();
   if (path.startsWith("/products/") || path.startsWith("/checkout")) return null;
   const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
@@ -31,8 +31,13 @@ export function BottomNav() {
         return (
           <Link key={href} href={href} className={isActive(href) ? "active" : ""} aria-current={isActive(href) ? "page" : undefined}>
             <span className="bottom-nav-icon">
+              <i className="bottom-nav-pill" aria-hidden="true" />
               <Icon aria-hidden="true" />
-              {badge > 0 && <b className="bottom-nav-badge">{badge}</b>}
+              {badge > 0 && (
+                <b key={href === "/cart" ? added : 0} className={`bottom-nav-badge ${href === "/cart" && added ? "is-bumped" : ""}`}>
+                  {badge}
+                </b>
+              )}
             </span>
             <span>{label}</span>
           </Link>

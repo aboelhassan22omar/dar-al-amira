@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { brand } from "@/brand.config";
 import { BrandLogo } from "./brand-logo";
 import { useStorefront } from "./storefront-provider";
 import { storeWhatsappNumbers, whatsappLink } from "@/lib/display";
@@ -41,13 +42,15 @@ export function SiteFooter({ categories }: { categories: Category[] }) {
           ))}
         </nav>
       </div>
-      <p className="container footer-tagline">أناقتك.. احتشامك.. سر جمالك</p>
+      <p className="container footer-tagline">{ar ? brand.tagline : brand.taglineEn}</p>
       <div className="container footer-legal">
         <small>© {new Date().getFullYear()} {store.name}</small>
         {/* dir="ltr": in the Arabic page the English credit would otherwise read "AUREXIS Powered by". */}
-        <a className="aurexis-credit" dir="ltr" href="https://aurexis.cc/" target="_blank" rel="noreferrer">
-          <span>Powered by</span> <strong>AUREXIS</strong>
-        </a>
+        {brand.credit && (
+          <a className="aurexis-credit" dir="ltr" href={brand.credit.href} target="_blank" rel="noreferrer">
+            <span>Powered by</span> <strong>{brand.credit.label}</strong>
+          </a>
+        )}
         <small>{ar ? "جميع الحقوق محفوظة" : "All rights reserved"}</small>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useReveal } from "@/lib/reveal";
 import Link from "next/link";
 import { useStorefront } from "./storefront-provider";
 import { colorPhotos, formatMoney, imageForVariant, productName } from "@/lib/display";
@@ -11,6 +12,7 @@ import type { Product } from "@/lib/types";
  */
 export function RelatedRail({ products }: { products: Product[] }) {
   const { locale, settings, track } = useStorefront();
+  const revealGroup = useReveal<HTMLElement>(true);
   const ar = locale === "ar";
   if (!products.length) return null;
   return (
@@ -18,7 +20,7 @@ export function RelatedRail({ products }: { products: Product[] }) {
       <h2 id="related-title" className="section-title">
         {ar ? "قد يعجبكِ أيضًا" : "You may also like"}
       </h2>
-      <ul className="related-rail">
+      <ul className="related-rail" ref={revealGroup}>
         {products.map((product) => {
           const mainColorId =
             product.variants.find((variant) => variant.id === product.images[0]?.variantId)?.colorId ?? product.colors[0]?.id ?? null;

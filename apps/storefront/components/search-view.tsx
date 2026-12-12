@@ -1,9 +1,11 @@
 "use client";
 
+import { useReveal } from "@/lib/reveal";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search as SearchIcon, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { brand } from "@/brand.config";
 import { ProductCard } from "./product-card";
 import { useStorefront } from "./storefront-provider";
 import { clientFetch } from "@/lib/api";
@@ -18,6 +20,7 @@ export function SearchView({
   payload: ProductListPayload | null;
 }) {
   const { locale, track } = useStorefront();
+  const revealGroup = useReveal<HTMLElement>(true);
   const router = useRouter();
   const [term, setTerm] = useState(query);
   const [suggestions, setSuggestions] = useState<{
@@ -73,16 +76,15 @@ export function SearchView({
           <label className="sr-only" htmlFor="search">
             {ar ? "البحث" : "Search"}
           </label>
-          <SearchIcon aria-hidden="true" />
+          <SearchIcon className="search-box-icon" aria-hidden="true" />
           <input
             id="search"
             autoFocus
             type="search"
             value={term}
             onChange={(event) => setTerm(event.target.value)}
-            placeholder={
-              ar ? "مثال: نقاب أسود، خمار زيتوني…" : "Try: black niqab, olive khimar…"
-            }
+            placeholder={ar ? brand.searchPlaceholder : brand.searchPlaceholderEn}
+            enterKeyHint="search"
           />
           <button className="btn btn-primary" type="submit">
             {ar ? "بحث" : "Search"}
@@ -123,7 +125,7 @@ export function SearchView({
               ? `${formatNumber(payload.total, locale)} نتيجة لـ «${query}»`
               : `${payload.total} results for “${query}”`}
           </p>
-          <section className="product-grid collection-grid">
+          <section className="product-grid collection-grid" ref={revealGroup}>
             {payload.items.map((product, index) => (
               <ProductCard key={product.id} product={product} eager={index < 4} />
             ))}

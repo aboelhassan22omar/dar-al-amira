@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CheckCircle2, MessageCircle } from "lucide-react";
+import { brand } from "@/brand.config";
 import { useStorefront } from "./storefront-provider";
 import { storeWhatsappNumbers, whatsappLink } from "@/lib/display";
 import { TransferBox, type TransferOrder } from "./transfer-box";
@@ -43,7 +44,7 @@ export function CheckoutSuccess({ order }: { order: string | undefined }) {
       <div className="empty-icon" style={{ color: "var(--success)" }}>
         <CheckCircle2 size={48} />
       </div>
-      <h1 className="section-title">{ar ? "شكرًا لاختياركِ دار الأميرة" : "Thank you for choosing Dar Al-Amira"}</h1>
+      <h1 className="section-title">{ar ? brand.thankYou : brand.thankYouEn}</h1>
       <p>
         {ar ? "رقم الطلب" : "Order number"}: <strong dir="ltr">{order ?? "—"}</strong>
       </p>

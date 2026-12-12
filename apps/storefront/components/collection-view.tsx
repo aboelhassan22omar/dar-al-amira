@@ -1,8 +1,10 @@
 "use client";
 
+import { useReveal } from "@/lib/reveal";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useTransition } from "react";
+import { brand } from "@/brand.config";
 import { ProductCard } from "./product-card";
 import { useStorefront } from "./storefront-provider";
 import { formatMoney, formatNumber, pick } from "@/lib/display";
@@ -23,6 +25,7 @@ export function CollectionView({
   intro?: string;
 }) {
   const { locale, track } = useStorefront();
+  const revealGroup = useReveal<HTMLElement>(true);
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -77,9 +80,7 @@ export function CollectionView({
         </h1>
         <p>
           {intro ??
-            (ar
-              ? "كل قطعة بلونها الحقيقي: من الأسود والكحلي إلى الموكا والعاجي والبنفسجي."
-              : "Lavender frames the experience, while the pieces arrive in your shades — from ink and mocha to ivory and sage.")}
+            (ar ? brand.collectionIntro : brand.collectionIntroEn)}
         </p>
       </header>
 
@@ -131,6 +132,8 @@ export function CollectionView({
       ) : (
         <section
           className={`product-grid collection-grid ${pending ? "is-pending" : ""}`}
+          ref={revealGroup}
+          aria-busy={pending}
         >
           {payload.items.map((product, index) => (
             <ProductCard key={product.id} product={product} eager={index < 4} />
@@ -144,6 +147,7 @@ export function CollectionView({
           aria-label={ar ? "تنقل الصفحات" : "Pagination"}
         >
           <button
+            className="btn btn-secondary"
             disabled={page <= 1}
             onClick={() => apply({ page: String(page - 1) })}
           >
@@ -155,6 +159,7 @@ export function CollectionView({
               : `Page ${page} of ${payload.pages}`}
           </span>
           <button
+            className="btn btn-secondary"
             disabled={page >= payload.pages}
             onClick={() => apply({ page: String(page + 1) })}
           >
