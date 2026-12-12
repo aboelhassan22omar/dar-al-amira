@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Heart, Moon, Search, ShoppingBag, Sun } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
+import { OfferBar } from "./offer-bar";
 import { useCart } from "./cart-context";
 import { useStorefront } from "./storefront-provider";
 import { pick } from "@/lib/display";
@@ -47,6 +48,7 @@ export function Header({ categories }: { categories: Category[] }) {
 
   return (
     <>
+      <OfferBar />
       {announcement.active && (announcement.textAr || announcement.textEn) && (
         <div className="announcement">{pick(locale, announcement.textAr, announcement.textEn)}</div>
       )}

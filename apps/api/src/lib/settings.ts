@@ -1,3 +1,4 @@
+import { shippingOfferRate } from "@amira/commerce";
 import { prisma } from "@amira/database";
 import {
   announcementSettingsSchema,
@@ -61,8 +62,10 @@ export async function readSettings(): Promise<Settings> {
       announcementSettingsSchema.parse({}),
     ),
     shipping: parse(shippingSettingsSchema, "shipping", {
-      defaultRate: 6500,
-      freeThreshold: 150000,
+      defaultRate: 11500,
+      freeThreshold: 0,
+      discount: 0,
+      tiers: [],
       currency: "EGP",
       zones: [],
     }),
@@ -90,7 +93,7 @@ export async function readShippingSettings(): Promise<ShippingSettings> {
   const parsed = shippingSettingsSchema.safeParse(row?.value ?? {});
   return parsed.success
     ? parsed.data
-    : { defaultRate: 6500, freeThreshold: 150000, currency: "EGP", zones: [] };
+    : { defaultRate: 11500, freeThreshold: 0, discount: 0, tiers: [], currency: "EGP", zones: [] };
 }
 
 /** The storefront only needs the public half of the settings. */
@@ -101,6 +104,8 @@ export function publicSettings(settings: Settings) {
     shipping: {
       defaultRate: settings.shipping.defaultRate,
       freeThreshold: settings.shipping.freeThreshold,
+      discount: settings.shipping.discount,
+      tiers: settings.shipping.tiers,
       currency: settings.shipping.currency,
       zones: settings.shipping.zones
         .filter((zone) => zone.active)
@@ -108,7 +113,10 @@ export function publicSettings(settings: Settings) {
           id: zone.id,
           name: zone.name,
           governorates: zone.governorates,
+          // A zone with cities is priced for those cities only (e.g. مدينتي inside القاهرة): the checkout lists them.
+          areas: zone.areas,
           rate: zone.rate,
+          offerRate: shippingOfferRate(zone.rate, settings.shipping.discount),
           minDays: zone.minDays,
           maxDays: zone.maxDays,
         })),

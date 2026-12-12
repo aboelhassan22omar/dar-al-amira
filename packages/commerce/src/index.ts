@@ -197,11 +197,28 @@ export type ShippingZoneRule = {
 export type ShippingConfig = {
   defaultRate: number;
   freeThreshold: number;
+  /** The shipping offer: piastres taken off every zone's price (owner, 2026-12-13: 10 EGP). */
+  discount?: number;
+  /**
+   * Order-value tiers (owner, 2026-12-13): from `minSubtotal` (piastres, the pieces before shipping)
+   * shipping costs `percent`% less than the zone price (100 = free). Applied on the zone price, not on
+   * top of `discount`; she always pays the lowest of the two.
+   */
+  tiers?: ShippingTier[];
   zones?: ShippingZoneRule[];
 };
 
+export type ShippingTier = { minSubtotal: number; percent: number };
+
 export type ShippingQuote = {
+  /** What she pays for shipping: the zone price less the offer (0 when free). */
   rate: number;
+  /** The zone price before the offer, shown struck through next to `rate`. */
+  originalRate: number;
+  /** originalRate - rate: what the offer (or free shipping) saves her. */
+  offerDiscount: number;
+  /** The order-value tier that set the price (its percent; 100 = free), or null for the flat offer. */
+  offerPercent: number | null;
   free: boolean;
   zoneId: string | null;
   zoneName: string | null;
@@ -246,6 +263,46 @@ export function resolveShippingZone(
   );
 }
 
+/** A zone price after the shipping offer; never below zero. */
+export function shippingOfferRate(rate: number, discount = 0) {
+  return Math.max(0, rate - Math.max(0, discount));
+}
+
+/**
+ * The zone price after an order-value tier's percent off (100 = free), down to a whole pound in her
+ * favour (75 -> 37, not 37.50: the store shows whole pounds).
+ */
+export function shippingTierRate(rate: number, percent: number) {
+  const exact = (rate * (100 - Math.min(Math.max(percent, 0), 100))) / 100;
+  return Math.max(0, Math.floor(exact / 100) * 100);
+}
+
+const sortedTiers = (tiers: ShippingTier[] = []) =>
+  tiers.filter((tier) => tier.percent > 0).sort((a, b) => a.minSubtotal - b.minSubtotal || a.percent - b.percent);
+
+/** The best tier the pieces' subtotal has reached, or null. */
+export function shippingTierFor(subtotal: number, tiers?: ShippingTier[]): ShippingTier | null {
+  return (
+    sortedTiers(tiers)
+      .filter((tier) => subtotal >= tier.minSubtotal)
+      .sort((a, b) => b.percent - a.percent)[0] ?? null
+  );
+}
+
+/**
+ * For the bag's nudge (no shipping price, only how far the next tier is): the tier reached and the next
+ * better one with what is still missing.
+ */
+export function shippingTierProgress(subtotal: number, tiers?: ShippingTier[]) {
+  const current = shippingTierFor(subtotal, tiers);
+  const next =
+    sortedTiers(tiers).find((tier) => tier.minSubtotal > subtotal && tier.percent > (current?.percent ?? 0)) ?? null;
+  return {
+    current,
+    next: next ? { ...next, remaining: next.minSubtotal - subtotal } : null,
+  };
+}
+
 export function quoteShipping(
   config: ShippingConfig,
   subtotal: number,
@@ -253,10 +310,18 @@ export function quoteShipping(
 ): ShippingQuote {
   const zone = destination ? resolveShippingZone(config, destination) : null;
   const baseRate = zone?.rate ?? config.defaultRate;
-  const free = config.freeThreshold > 0 && subtotal >= config.freeThreshold;
+  const flat = shippingOfferRate(baseRate, config.discount);
+  const tier = shippingTierFor(subtotal, config.tiers);
+  const tierRate = tier ? shippingTierRate(baseRate, tier.percent) : Number.POSITIVE_INFINITY;
+  const thresholdFree = config.freeThreshold > 0 && subtotal >= config.freeThreshold;
+  // The best price for her wins.
+  const rate = thresholdFree ? 0 : Math.min(flat, tierRate);
   return {
-    rate: free ? 0 : baseRate,
-    free,
+    rate,
+    originalRate: baseRate,
+    offerDiscount: baseRate - rate,
+    offerPercent: thresholdFree ? 100 : tier && tierRate <= flat ? tier.percent : null,
+    free: rate === 0,
     zoneId: zone?.id ?? null,
     zoneName: zone?.name ?? null,
     minDays: zone?.minDays ?? null,

@@ -409,6 +409,13 @@ export const announcementSettingsSchema = z.object({
 export const shippingSettingsSchema = z.object({
   defaultRate: money,
   freeThreshold: money,
+  /** The shipping offer: piastres off every zone's price, shown struck through at checkout. */
+  discount: money.default(0),
+  /** Order-value tiers: from minSubtotal (piastres, pieces before shipping) shipping is percent% off (100 = free). */
+  tiers: z
+    .array(z.object({ minSubtotal: money, percent: z.number().int().min(1).max(100) }))
+    .max(5)
+    .default([]),
   currency: z.string().trim().min(2).max(8).default("EGP"),
   zones: z.array(shippingZoneSchema).max(60).default([]),
 });

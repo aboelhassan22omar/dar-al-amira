@@ -3,6 +3,7 @@ import {
   couponRejectionMessages,
   freeShippingProgress,
   quoteShipping,
+  shippingTierProgress,
   validateCoupon,
   type CouponRejection,
   type PricingLine,
@@ -76,6 +77,8 @@ export type CartDto = {
   };
   freeShipping: ReturnType<typeof freeShippingProgress> & { threshold: number };
   shippingQuote: ShippingQuote;
+  /** The order-value shipping tiers for the bag's nudge: amounts to reach, never a shipping price. */
+  shippingOffer: ReturnType<typeof shippingTierProgress>;
   destination: Destination | null;
 };
 
@@ -228,6 +231,7 @@ export async function summariseCart(
       threshold: shippingSettings.freeThreshold,
     },
     shippingQuote: quote,
+    shippingOffer: shippingTierProgress(subtotal, shippingSettings.tiers),
     destination: destination ?? null,
   };
 }

@@ -282,6 +282,8 @@ model Order {
   subtotal       Int
   discount       Int                  @default(0)
   shipping       Int
+  /** What the shipping offer took off (owner, 2026-12-13): the zone price was shipping + shippingDiscount. */
+  shippingDiscount Int                @default(0)
   total          Int
   couponCode     String?
   items          OrderItem[]

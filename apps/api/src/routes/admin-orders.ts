@@ -270,6 +270,7 @@ export async function registerAdminOrderRoutes(app: FastifyInstance) {
           subtotal: order.subtotal,
           discount: order.discount,
           shipping: order.shipping,
+          shippingDiscount: order.shippingDiscount,
           total: order.total,
           currency: settings.shipping.currency,
         },

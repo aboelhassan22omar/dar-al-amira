@@ -22,6 +22,8 @@
   /* A gentle spring (small overshoot), for things that pop: badges, chosen chips, sheets. */
   --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 15.5%, 0.938 21.1%, 1.017 25.7%, 1.043 29.9%, 1.044 34.3%, 1.017 44.9%, 0.998 57.2%, 1);
   --bar-height: 66px;
+  /* The offer strip above the header (0 when the store has no shipping tiers). */
+  --offer-h: 0px;
   --shadow-soft: var(--shadow-2);
 }
 
@@ -431,6 +433,108 @@ main.container {
   font-size: 0.95rem;
 }
 
+/* ---------- Offer strip: the shipping tiers in a seamless marquee, above the header ---------- */
+:root:has(.offer-bar) {
+  --offer-h: 34px;
+}
+.offer-bar {
+  position: sticky;
+  top: 0;
+  z-index: 51;
+  height: var(--offer-h);
+  overflow: hidden;
+  contain: layout paint;
+  display: flex;
+  align-items: center;
+  color: var(--gold-bright);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background:
+    radial-gradient(120% 220% at 50% 0%, color-mix(in srgb, var(--plum), #fff 8%), transparent 70%),
+    var(--velvet);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--gold-soft), transparent 70%);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* A slow gold glint crosses the strip now and then. */
+.offer-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--gold-bright), transparent 72%) 50%, transparent 62%);
+  transform: translateX(-100%);
+  animation: offer-shine 7s var(--ease-in-out) 1.5s infinite;
+}
+.offer-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  will-change: transform;
+  animation: offer-marquee-rtl 46s linear infinite;
+}
+[dir="ltr"] .offer-track {
+  animation-name: offer-marquee-ltr;
+}
+.offer-bar:hover .offer-track,
+.offer-bar[data-held] .offer-track {
+  animation-play-state: paused;
+}
+.offer-run {
+  display: flex;
+  flex: none;
+}
+.offer-item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding-inline: 22px;
+}
+.offer-item::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-inline-start: 44px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  opacity: 0.8;
+}
+.offer-static {
+  display: none;
+}
+/* RTL reads from the right, so the lines travel rightwards; one copy's width per loop, no seam. */
+@keyframes offer-marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+@keyframes offer-marquee-ltr {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes offer-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  40%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes offer-fade {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+}
+
 /* ---------- Header: glass that frosts once the page slides under it ---------- */
 .announcement {
   background: var(--velvet);
@@ -442,7 +546,7 @@ main.container {
 }
 .site-header {
   position: sticky;
-  top: 0;
+  top: var(--offer-h);
   z-index: 50;
   background: color-mix(in srgb, var(--paper), transparent 18%);
   -webkit-backdrop-filter: saturate(1.6) blur(18px);
@@ -1439,7 +1543,7 @@ main.container {
 }
 .pdp-details {
   position: sticky;
-  top: 150px;
+  top: calc(150px + var(--offer-h));
   display: grid;
   gap: 18px;
 }
@@ -1791,7 +1895,7 @@ main.container {
 }
 .summary {
   position: sticky;
-  top: 150px;
+  top: calc(150px + var(--offer-h));
   display: grid;
   gap: 14px;
 }
@@ -1809,6 +1913,101 @@ main.container {
   padding-top: 14px;
   font-weight: 700;
   font-size: 1.2rem;
+}
+/* Shipping once the governorate is chosen: the zone price struck through, the offer price, a small label.
+   It wraps under the label on a narrow phone instead of squeezing the numbers. */
+.summary-row.shipping-row {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ship-price {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 8px;
+  margin-inline-start: auto;
+  animation: ship-price-in 380ms var(--ease-out) backwards;
+}
+.ship-offer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--success);
+  background: color-mix(in srgb, var(--success), transparent 88%);
+  animation: ship-offer-in 420ms var(--ease-out) 140ms backwards;
+}
+.ship-was {
+  position: relative;
+  text-decoration: none;
+  color: var(--ink-3);
+  font-size: 0.9em;
+}
+/* The strike draws across the old price, so the eye catches the drop. */
+.ship-was::after {
+  content: "";
+  position: absolute;
+  inset-inline: -2px;
+  top: 52%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: right center;
+  animation: ship-strike 360ms var(--ease-out) 120ms backwards;
+}
+[dir="ltr"] .ship-was::after {
+  transform-origin: left center;
+}
+.ship-now {
+  font-weight: 700;
+  color: var(--ink);
+}
+.success-receipt {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 360px);
+  margin-inline: auto;
+  padding: 16px 18px;
+  border-radius: var(--r-card);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-align: start;
+}
+/* The city choice slides in under the governorate when that governorate has cities with their own price. */
+.tier-nudge {
+  display: grid;
+  gap: 8px;
+}
+.tier-nudge > p {
+  animation: ship-price-in 380ms var(--ease-out) backwards;
+}
+.tier-nudge[data-done] > p {
+  color: var(--success);
+  font-weight: 600;
+}
+.field-reveal {
+  animation: ship-price-in 320ms var(--ease-out) backwards;
+}
+@keyframes ship-price-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes ship-offer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes ship-strike {
+  from {
+    transform: scaleX(0);
+  }
 }
 .cart-line {
   display: grid;
@@ -3079,7 +3278,7 @@ textarea::placeholder {
   /* Catalogue: the category chips stay reachable while scrolling. */
   .category-navigation {
     position: sticky;
-    top: 62px;
+    top: calc(62px + var(--offer-h));
     z-index: 40;
     margin-inline: calc(-1 * var(--gutter));
     padding: 8px var(--gutter);
@@ -3193,6 +3392,28 @@ textarea::placeholder {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  /* The offer strip stands still: its lines take turns in place with a slow fade. */
+  .offer-track {
+    display: none;
+  }
+  .offer-static {
+    display: grid;
+    width: 100%;
+    padding-inline: var(--gutter);
+    text-align: center;
+  }
+  .offer-static > span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    animation: offer-fade calc(var(--offer-count) * 5s) ease-in-out calc(var(--offer-index) * 5s) infinite !important;
+  }
+  .offer-static > span:only-child {
+    opacity: 1;
+    animation: none !important;
   }
   *,
   *::before,

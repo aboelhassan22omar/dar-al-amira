@@ -3,19 +3,18 @@
 import Link from "next/link";
 import { PackageCheck, RefreshCcw, Truck } from "lucide-react";
 import { useStorefront } from "@/components/storefront-provider";
-import { formatMoney, formatNumber } from "@/lib/display";
+import { formatNumber } from "@/lib/display";
 
 export default function ShippingPage() {
   const { locale, settings } = useStorefront();
   const ar = locale === "ar";
   const shipping = settings.shipping;
-  const currency = shipping.currency;
 
   const cards = ar
     ? [
         [
           "التوصيل",
-          "تظهر التكلفة والمدة بوضوح عند اختيار المحافظة. لا توجد رسوم مخفية.",
+          "تكلفة الشحن ومدته بتظهر بوضوح في صفحة إتمام الطلب أول ما تختاري المحافظة. مفيش رسوم مخفية.",
         ],
         ["تأكيد الطلب", "بنأكد معاكِ التفاصيل على واتساب قبل تجهيز وشحن الطلب."],
         [
@@ -43,13 +42,7 @@ export default function ShippingPage() {
     <main id="content" className="container route-enter">
       <header className="page-hero">
         <h1>{ar ? "الشحن والاستبدال" : "Shipping & exchanges"}</h1>
-        {shipping.freeThreshold > 0 && (
-          <p>
-            {ar
-              ? `الشحن مجاني للطلبات من ${formatMoney(shipping.freeThreshold, locale, currency)}.`
-              : `Free shipping on orders from ${formatMoney(shipping.freeThreshold, locale, currency)}.`}
-          </p>
-        )}
+        <p>{ar ? "الشحن لكل محافظات مصر." : "Shipping to every governorate in Egypt."}</p>
       </header>
 
       <section className="benefits info-grid">
@@ -65,18 +58,23 @@ export default function ShippingPage() {
         })}
       </section>
 
-      {/* The same zones the checkout quotes from, so the table can never disagree
-          with what a shopper is charged. */}
+      {/* Where she can order from and how long it takes, from the same zones the checkout quotes. No
+          amounts here (owner, 2026-12-13): the price, with the shipping offer, shows at checkout once she
+          picks her governorate. */}
       {shipping.zones.length > 0 && (
         <section className="panel">
-          <h2>{ar ? "تكلفة ومدة الشحن حسب المنطقة" : "Cost and time by region"}</h2>
+          <h2>{ar ? "مدة التوصيل حسب المنطقة" : "Delivery time by region"}</h2>
+          <p>
+            {ar
+              ? "الشحن لكل المحافظات. تكلفة الشحن بتظهرلكِ في صفحة إتمام الطلب أول ما تختاري محافظتكِ."
+              : "We ship to every governorate. The shipping cost shows at checkout as soon as you choose your governorate."}
+          </p>
           <div className="table-wrap">
             <table className="table">
               <thead>
                 <tr>
                   <th>{ar ? "المنطقة" : "Region"}</th>
-                  <th>{ar ? "المحافظات" : "Governorates"}</th>
-                  <th>{ar ? "التكلفة" : "Cost"}</th>
+                  <th>{ar ? "المحافظات والمدن" : "Governorates & cities"}</th>
                   <th>{ar ? "المدة" : "Time"}</th>
                 </tr>
               </thead>
@@ -84,8 +82,11 @@ export default function ShippingPage() {
                 {shipping.zones.map((zone) => (
                   <tr key={zone.id}>
                     <td>{zone.name}</td>
-                    <td>{zone.governorates.join("، ")}</td>
-                    <td>{formatMoney(zone.rate, locale, currency)}</td>
+                    <td>
+                      {zone.areas?.length
+                        ? `${zone.areas.join("، ")} (${zone.governorates.join("، ")})`
+                        : zone.governorates.join("، ")}
+                    </td>
                     <td>
                       {ar
                         ? `${formatNumber(zone.minDays, locale)}–${formatNumber(zone.maxDays, locale)} أيام عمل`
@@ -96,11 +97,6 @@ export default function ShippingPage() {
               </tbody>
             </table>
           </div>
-          <p className="field-hint">
-            {ar
-              ? `المناطق غير المدرجة تُشحن بالسعر الافتراضي ${formatMoney(shipping.defaultRate, locale, currency)}.`
-              : `Regions not listed ship at the default rate of ${formatMoney(shipping.defaultRate, locale, currency)}.`}
-          </p>
         </section>
       )}
 

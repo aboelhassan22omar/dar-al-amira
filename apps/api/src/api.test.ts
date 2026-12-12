@@ -219,7 +219,10 @@ describe("cart", () => {
     const body = json(response);
     expect(body.shippingQuote.zoneId).toBe("cairo");
     expect(body.summary.subtotal).toBe(unitPrice * 2);
-    expect(body.summary.shipping).toBe(5500);
+    // Cairo 75 EGP, less the 10 EGP shipping offer.
+    expect(body.shippingQuote).toMatchObject({ originalRate: 7500, rate: 6500, offerDiscount: 1000 });
+    expect(body.summary.shipping).toBe(6500);
+    expect(body.summary.total).toBe(unitPrice * 2 + 6500);
   });
 
   it("keeps a working coupon when the next code is wrong", async () => {
@@ -289,7 +292,10 @@ describe("checkout", () => {
     const order = json(response);
     createdOrderIds.push(order.orderId);
     expect(order.orderNumber).toMatch(/^MA-\d{8}-/);
-    expect(order.total).toBe(product.price * 2 + 5500);
+    expect(order.total).toBe(product.price * 2 + 6500);
+    expect(order).toMatchObject({ shipping: 6500, shippingDiscount: 1000 });
+    const stored = await prisma.order.findUniqueOrThrow({ where: { id: order.orderId } });
+    expect(stored).toMatchObject({ shipping: 6500, shippingDiscount: 1000 });
 
     const after = await prisma.productVariant.findUniqueOrThrow({
       where: { id: variant.id },

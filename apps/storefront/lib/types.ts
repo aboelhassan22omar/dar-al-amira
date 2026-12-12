@@ -129,12 +129,19 @@ export type Settings = {
   shipping: {
     defaultRate: number;
     freeThreshold: number;
+    /** The shipping offer, piastres off every zone (older API answers leave it out). */
+    discount?: number;
+    /** Order-value tiers: from minSubtotal (piastres) shipping is percent% off (100 = free). */
+    tiers?: { minSubtotal: number; percent: number }[];
     currency: string;
     zones: {
       id: string;
       name: string;
       governorates: string[];
+      /** Cities priced on their own inside the governorate (older API answers leave it out). */
+      areas?: string[];
       rate: number;
+      offerRate?: number;
       minDays: number;
       maxDays: number;
     }[];
@@ -259,11 +266,21 @@ export type Cart = {
   };
   shippingQuote: {
     rate: number;
+    /** The zone price before the shipping offer (shown struck through). */
+    originalRate?: number;
+    offerDiscount?: number;
+    /** The order-value tier that set the price (100 = free), or null for the flat offer. */
+    offerPercent?: number | null;
     free: boolean;
     zoneId: string | null;
     zoneName: string | null;
     minDays: number | null;
     maxDays: number | null;
+  };
+  /** How far the next order-value shipping tier is (older API answers leave it out). */
+  shippingOffer?: {
+    current: { minSubtotal: number; percent: number } | null;
+    next: { minSubtotal: number; percent: number; remaining: number } | null;
   };
   destination: { governorate: string; area?: string } | null;
 };
@@ -311,6 +328,8 @@ export type TrackedOrder = {
   subtotal: number;
   discount: number;
   shipping: number;
+  /** What the shipping offer took off: the full price was shipping + shippingDiscount. */
+  shippingDiscount?: number;
   paymentFee?: number;
   total: number;
   /** The live transfer number or address, only while a transfer is still owed. */

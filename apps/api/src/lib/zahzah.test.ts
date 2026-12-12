@@ -12,9 +12,10 @@ const order: OrderForNotification = {
   landmark: "جنب البنك",
   customerNotes: "  ",
   subtotal: 98_000,
-  shipping: 5_500,
+  // Cairo 75 EGP less the 10 EGP shipping offer: Zahzah gets what she pays, not the struck-through price.
+  shipping: 6_500,
   discount: 4_250,
-  total: 99_250,
+  total: 100_250,
   paymentMethod: "cod",
   items: [
     {
@@ -73,9 +74,9 @@ describe("Zahzah order.created payload", () => {
         },
       ],
       subtotalEgp: 980,
-      shippingEgp: 55,
+      shippingEgp: 65,
       discountEgp: 42.5,
-      totalEgp: 992.5,
+      totalEgp: 1002.5,
       paymentMethod: "cod",
       notes: null,
       adminUrl: "https://admin.example/orders?q=MA-20261211-ABC123",

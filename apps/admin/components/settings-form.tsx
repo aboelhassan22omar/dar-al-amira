@@ -54,6 +54,10 @@ const initial = {
   shipping: {
     defaultRate: 6500,
     freeThreshold: 150000,
+    /** The shipping offer: taken off every zone's price, shown struck through at checkout. */
+    discount: 0,
+    /** Order-value tiers: from minSubtotal (piastres) shipping is percent% off the zone price (100 = free). */
+    tiers: [] as { minSubtotal: number; percent: number }[],
     zones: [
       {
         id: "cairo",
@@ -316,7 +320,106 @@ export function SettingsForm() {
               }
             />
           </label>
+          <label className="field">
+            <span>خصم الشحن على كل المحافظات (جنيه)</span>
+            <input
+              type="number"
+              min="0"
+              value={(data.shipping.discount ?? 0) / 100}
+              onChange={(e) =>
+                setData({
+                  ...data,
+                  shipping: {
+                    ...data.shipping,
+                    discount: Math.max(0, Math.round(Number(e.target.value) * 100)),
+                  },
+                })
+              }
+            />
+            <small className="table-sub">
+              العميلة تشوف سعر المنطقة متشطب وجنبه السعر بعد الخصم في صفحة إتمام الطلب. 0 = من غير عرض.
+            </small>
+          </label>
         </div>
+        <h3>خصم الشحن حسب قيمة الطلب</h3>
+        <small className="table-sub">
+          على سعر المنطقة الأصلي، والعميلة بتدفع الأرخص بينه وبين خصم الشحن اللي فوق. 100٪ = شحن مجاني. الشريط
+          اللي فوق الموقع بيتكتب من هنا.
+        </small>
+        <div className="zone-list">
+          {(data.shipping.tiers ?? []).map((tier, index) => (
+            <article className="zone-row tier-row" key={index}>
+              <label className="field">
+                <span>لما المنتجات توصل (جنيه)</span>
+                <input
+                  type="number"
+                  min="0"
+                  value={tier.minSubtotal / 100}
+                  onChange={(e) =>
+                    setData({
+                      ...data,
+                      shipping: {
+                        ...data.shipping,
+                        tiers: data.shipping.tiers.map((item, i) =>
+                          i === index ? { ...item, minSubtotal: Math.max(0, Math.round(Number(e.target.value) * 100)) } : item,
+                        ),
+                      },
+                    })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span>خصم على الشحن (٪)</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="100"
+                  value={tier.percent}
+                  onChange={(e) =>
+                    setData({
+                      ...data,
+                      shipping: {
+                        ...data.shipping,
+                        tiers: data.shipping.tiers.map((item, i) =>
+                          i === index
+                            ? { ...item, percent: Math.min(100, Math.max(1, Math.round(Number(e.target.value)))) }
+                            : item,
+                        ),
+                      },
+                    })
+                  }
+                />
+              </label>
+              <button
+                className="icon-action danger"
+                aria-label="حذف الخصم"
+                onClick={() =>
+                  setData({
+                    ...data,
+                    shipping: { ...data.shipping, tiers: data.shipping.tiers.filter((_, i) => i !== index) },
+                  })
+                }
+              >
+                <Trash2 size={17} />
+              </button>
+            </article>
+          ))}
+        </div>
+        <button
+          className="btn btn-secondary"
+          onClick={() =>
+            setData({
+              ...data,
+              shipping: {
+                ...data.shipping,
+                tiers: [...(data.shipping.tiers ?? []), { minSubtotal: 100000, percent: 50 }],
+              },
+            })
+          }
+        >
+          <Plus size={17} /> إضافة خصم حسب قيمة الطلب
+        </button>
+        <h3>المناطق</h3>
         <div className="zone-list">
           {data.shipping.zones.map((zone) => (
             <article className="zone-row" key={zone.id}>

@@ -10,6 +10,9 @@ export type TransferOrder = {
   number: string;
   phone: string;
   total: number;
+  /** Shipping as charged and what the shipping offer took off (orders placed before 2026-12-13 lack them). */
+  shipping?: number;
+  shippingDiscount?: number;
   method: string;
   /** The number or InstaPay address, as the server gave it with the order. */
   to?: string | null;

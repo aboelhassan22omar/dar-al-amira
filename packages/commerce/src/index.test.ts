@@ -15,8 +15,12 @@ import {
   slugifyArabic,
   stockState,
   validateCoupon,
+  shippingOfferRate,
+  shippingTierProgress,
   type ShippingConfig,
 } from "./index";
+// The store's real shipping defaults (the same values the 202612130001 migration writes on production).
+import storeDefaults from "../../database/prisma/default-settings.json";
 
 const shipping: ShippingConfig = {
   defaultRate: 6500,
@@ -197,6 +201,112 @@ describe("shipping", () => {
     expect(quoteShipping(shipping, 150000, { governorate: "القاهرة" })).toMatchObject(
       { rate: 0, free: true, zoneId: "cairo" },
     ));
+});
+
+describe("the store's shipping prices and offer (owner's table, 2026-12-13)", () => {
+  const store = storeDefaults.shipping as ShippingConfig;
+  // [governorate, city or "", price in EGP before the 10 EGP offer]
+  const table: Array<[string, string, number]> = [
+    ["القاهرة", "", 75], ["القاهرة", "مدينة نصر", 75], ["الجيزة", "", 75], ["الجيزة", "الدقي", 75],
+    ["القاهرة", "مدينتي", 80], ["القاهرة", "العبور", 80], ["القاهرة", "الشروق", 80],
+    ["القاهرة", "مدينة بدر", 80], ["القاهرة", "مدينة المستقبل", 80],
+    ["الجيزة", "الحوامدية", 80], ["الجيزة", "البدرشين", 80],
+    ...["الإسكندرية", "الإسماعيلية", "بورسعيد", "السويس", "القليوبية", "المنوفية", "الغربية", "الشرقية",
+      "الدقهلية", "كفر الشيخ", "دمياط", "البحيرة"].map((g): [string, string, number] => [g, "", 80]),
+    ...["الفيوم", "بني سويف", "المنيا", "أسيوط", "سوهاج"].map((g): [string, string, number] => [g, "", 115]),
+    ...["قنا", "الأقصر", "أسوان", "الوادي الجديد", "البحر الأحمر"].map((g): [string, string, number] => [g, "", 155]),
+    ["مطروح", "مرسى مطروح", 155], ["مطروح", "الساحل الشمالي", 155],
+    ["جنوب سيناء", "", 185], ["جنوب سيناء", "شرم الشيخ", 185], ["جنوب سيناء", "دهب", 185], ["جنوب سيناء", "طور سيناء", 185],
+  ];
+
+  it("prices every governorate and city as in the owner's table, 10 EGP off", () => {
+    for (const [governorate, area, egp] of table)
+      expect(
+        quoteShipping(store, 50000, area ? { governorate, area } : { governorate }),
+        `${governorate} ${area}`,
+      ).toMatchObject({ originalRate: egp * 100, rate: (egp - 10) * 100, offerDiscount: 1000, free: false });
+  });
+
+  it("finds a city however it is spelled (العبور typed as العبور ، مدينتى…)", () => {
+    expect(quoteShipping(store, 0, { governorate: "القاهره", area: " مدينتى " }).originalRate).toBe(8000);
+  });
+
+  it("has no price for places outside the table: شمال سيناء, the rest of مطروح", () => {
+    expect(resolveShippingZone(store, { governorate: "شمال سيناء" })).toBeNull();
+    expect(resolveShippingZone(store, { governorate: "مطروح" })).toBeNull();
+    expect(resolveShippingZone(store, { governorate: "مطروح", area: "سيوة" })).toBeNull();
+  });
+
+  it("totals with the offer price, not the struck-through one", () => {
+    const quote = quoteShipping(store, 90000, { governorate: "القاهرة" });
+    expect(calculatePricing([{ unitPrice: 45000, quantity: 2 }], quote.rate)).toEqual({
+      subtotal: 90000,
+      discount: 0,
+      shipping: 6500,
+      total: 96500,
+    });
+    const sharm = quoteShipping(store, 30000, { governorate: "جنوب سيناء", area: "شرم الشيخ" });
+    expect(calculatePricing([{ unitPrice: 30000, quantity: 1 }], sharm.rate).total).toBe(30000 + 17500);
+  });
+
+  it("never takes the offer below zero, and no offer means the full price", () => {
+    expect(shippingOfferRate(500, 1000)).toBe(0);
+    expect(quoteShipping({ ...store, discount: 0 }, 1000, { governorate: "قنا" })).toMatchObject({
+      rate: 15500,
+      originalRate: 15500,
+      offerDiscount: 0,
+    });
+  });
+});
+
+describe("order-value shipping tiers (owner, 2026-12-13)", () => {
+  const store = storeDefaults.shipping as ShippingConfig;
+  const at = (egp: number, governorate: string, area?: string) =>
+    quoteShipping(store, egp * 100, area ? { governorate, area } : { governorate });
+
+  it("999 EGP: only the 10 EGP offer", () =>
+    expect(at(999, "الإسكندرية")).toMatchObject({ originalRate: 8000, rate: 7000, offerPercent: null, free: false }));
+
+  it("1000 and 1999 EGP: 50% off the zone price, not off the offer price", () => {
+    expect(at(1000, "الإسكندرية")).toMatchObject({ originalRate: 8000, rate: 4000, offerDiscount: 4000, offerPercent: 50 });
+    expect(at(1999, "الإسكندرية")).toMatchObject({ rate: 4000, offerPercent: 50 });
+  });
+
+  it("2000 EGP: shipping is free", () =>
+    expect(at(2000, "الإسكندرية")).toMatchObject({ rate: 0, offerDiscount: 8000, offerPercent: 100, free: true }));
+
+  it("per zone", () => {
+    expect(at(1200, "القاهرة").rate).toBe(3700); // 37.50, down to a whole pound
+    expect(at(1200, "القاهرة", "مدينتي").rate).toBe(4000);
+    expect(at(1500, "أسيوط").rate).toBe(5700);
+    expect(at(1000, "أسوان").rate).toBe(7700);
+    expect(at(1999, "جنوب سيناء", "دهب").rate).toBe(9200);
+    expect(at(2500, "جنوب سيناء", "شرم الشيخ").rate).toBe(0);
+    expect(at(500, "جنوب سيناء").rate).toBe(17500);
+  });
+
+  it("always charges the lowest: a tier that saves less than the offer loses", () => {
+    const tiny = { ...store, tiers: [{ minSubtotal: 0, percent: 5 }] };
+    expect(quoteShipping(tiny, 100, { governorate: "القاهرة" })).toMatchObject({ rate: 6500, offerPercent: null });
+  });
+
+  it("totals use the tier price", () => {
+    const quote = at(1000, "القاهرة");
+    expect(calculatePricing([{ unitPrice: 50000, quantity: 2 }], quote.rate).total).toBe(100000 + 3700);
+  });
+
+  it("tells the bag how far the next tier is, without any shipping price", () => {
+    expect(shippingTierProgress(77000, store.tiers)).toEqual({
+      current: null,
+      next: { minSubtotal: 100000, percent: 50, remaining: 23000 },
+    });
+    expect(shippingTierProgress(150000, store.tiers)).toEqual({
+      current: { minSubtotal: 100000, percent: 50 },
+      next: { minSubtotal: 200000, percent: 100, remaining: 50000 },
+    });
+    expect(shippingTierProgress(200000, store.tiers)).toEqual({ current: { minSubtotal: 200000, percent: 100 }, next: null });
+    expect(shippingTierProgress(200000, [])).toEqual({ current: null, next: null });
+  });
 });
 
 describe("inventory and badges", () => {

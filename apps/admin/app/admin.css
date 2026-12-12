@@ -414,6 +414,10 @@ body {
   grid-template-columns: 1fr 1.5fr 1.5fr 100px 44px;
   gap: 8px;
 }
+.zone-row.tier-row {
+  grid-template-columns: 1fr 1fr 44px;
+  align-items: end;
+}
 .zone-row input {
   min-width: 0;
   min-height: 44px;

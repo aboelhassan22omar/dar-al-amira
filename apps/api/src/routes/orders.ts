@@ -94,6 +94,7 @@ export async function registerOrderRoutes(app: FastifyInstance) {
         subtotal: order.subtotal,
         discount: order.discount,
         shipping: order.shipping,
+        shippingDiscount: order.shippingDiscount,
         paymentFee: order.paymentFee,
         total: order.total,
         // Shown only while a transfer is still owed, from the live settings.

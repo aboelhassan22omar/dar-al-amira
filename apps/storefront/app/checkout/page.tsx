@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Banknote, Smartphone, Truck, Zap } from "lucide-react";
 import { useCart } from "@/components/cart-context";
+import { ShippingPrice } from "@/components/shipping-price";
 import { useStorefront } from "@/components/storefront-provider";
 import { ApiError, clientFetch } from "@/lib/api";
 import { formatMoney, pick, tidyPhoneInput } from "@/lib/display";
@@ -15,6 +16,9 @@ import type { PaymentMethod, Settings } from "@/lib/types";
  * which returns the shipping quote and totals, and the same server recalculates
  * everything again when the order is placed.
  */
+/** The city choice for "somewhere else in this governorate", priced at the governorate's own price. */
+const OTHER_PLACE = "__other__";
+
 export default function CheckoutPage() {
   const { cart, quoteShipping, clearLocalToken, refresh, removeCoupon } = useCart();
   const { locale, settings, track } = useStorefront();
@@ -22,6 +26,8 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [governorate, setGovernorate] = useState("");
+  // A city priced on its own inside the governorate (مدينتي in القاهرة…), OTHER_PLACE, or "" before she picks.
+  const [city, setCity] = useState("");
   // Fees and methods are read fresh here: the page-wide settings can be a few minutes old,
   // and the total she sees must be the total the server charges.
   const [livePayment, setLivePayment] = useState<Settings["payment"] | null>(null);
@@ -49,6 +55,13 @@ export default function CheckoutPage() {
   const currency = settings.store.currency;
   const zones = settings.shipping.zones;
   const governorates = [...new Set(zones.flatMap((zone) => zone.governorates))];
+  // Cities with their own price are a list to pick from, shown only for the governorates that have them.
+  const cities = governorate
+    ? [...new Set(zones.filter((zone) => zone.areas?.length && zone.governorates.includes(governorate)).flatMap((zone) => zone.areas ?? []))]
+    : [];
+  // مطروح ships to its listed cities only: there is no "another place" price for it.
+  const wholeGovernorate = zones.some((zone) => !zone.areas?.length && zone.governorates.includes(governorate));
+  const cityChosen = cities.length > 0 && city !== "" && city !== OTHER_PLACE;
 
   // Once per visit to the checkout, not on every new shipping quote.
   const begun = useRef(false);
@@ -76,6 +89,8 @@ export default function CheckoutPage() {
     );
 
   const quote = cart.shippingQuote;
+  // A price shows once her place is in the shipping table (in مطروح: once she picked the city).
+  const priced = Boolean(governorate && quote.zoneId && (cities.length === 0 || city !== ""));
 
   return (
     <main id="content" className="container route-enter">
@@ -95,7 +110,14 @@ export default function CheckoutPage() {
           setSubmitting(true);
           setError(null);
           try {
-            const order = await clientFetch<{ orderNumber: string; total: number; paymentMethod: PaymentMethod; transferTo: string | null }>(
+            const order = await clientFetch<{
+              orderNumber: string;
+              total: number;
+              shipping: number;
+              shippingDiscount?: number;
+              paymentMethod: PaymentMethod;
+              transferTo: string | null;
+            }>(
               "/v1/checkout",
               {
                 method: "POST",
@@ -124,7 +146,15 @@ export default function CheckoutPage() {
             try {
               sessionStorage.setItem(
                 "amira-last-order",
-                JSON.stringify({ number: order.orderNumber, phone: values.get("phone"), total: order.total, method: order.paymentMethod, to: order.transferTo }),
+                JSON.stringify({
+                  number: order.orderNumber,
+                  phone: values.get("phone"),
+                  total: order.total,
+                  shipping: order.shipping,
+                  shippingDiscount: order.shippingDiscount ?? 0,
+                  method: order.paymentMethod,
+                  to: order.transferTo,
+                }),
               );
             } catch {
               /* private mode: the success page asks for nothing then */
@@ -212,6 +242,7 @@ export default function CheckoutPage() {
               value={governorate}
               onChange={(event) => {
                 setGovernorate(event.target.value);
+                setCity("");
                 if (event.target.value) void quoteShipping(event.target.value);
               }}
             >
@@ -226,19 +257,59 @@ export default function CheckoutPage() {
             </select>
           </div>
 
-          <div className="field">
-            <label htmlFor="area">{ar ? "المنطقة" : "Area"}</label>
-            <input
-              id="area"
-              name="area"
-              required
-              minLength={2}
-              onBlur={(event) => {
-                if (governorate && event.target.value)
-                  void quoteShipping(governorate, event.target.value);
-              }}
-            />
-          </div>
+          {cities.length > 0 && (
+            <div className="field field-reveal" key={governorate}>
+              <label htmlFor="city">{ar ? "المدينة / المنطقة" : "City / area"}</label>
+              <select
+                id="city"
+                required
+                value={city}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  setCity(next);
+                  void quoteShipping(governorate, next === OTHER_PLACE ? undefined : next);
+                }}
+              >
+                <option value="" disabled>
+                  {ar ? "اختاري المدينة" : "Choose your city"}
+                </option>
+                {cities.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+                {wholeGovernorate && (
+                  <option value={OTHER_PLACE}>{ar ? `مكان تاني في ${governorate}` : `Elsewhere in ${governorate}`}</option>
+                )}
+              </select>
+              {!wholeGovernorate && (
+                <small className="field-hint">
+                  {ar
+                    ? `بنشحن في ${governorate} للمدن دي بس. مكانكِ مش موجود؟ كلمينا على واتساب.`
+                    : `In ${governorate} we ship to these cities only. Not listed? Message us on WhatsApp.`}
+                </small>
+              )}
+            </div>
+          )}
+
+          {cityChosen ? (
+            // The city she picked is the area of the order.
+            <input type="hidden" name="area" value={city} />
+          ) : (
+            <div className="field">
+              <label htmlFor="area">{ar ? "المنطقة" : "Area"}</label>
+              <input
+                id="area"
+                name="area"
+                required
+                minLength={2}
+                onBlur={(event) => {
+                  if (governorate && event.target.value)
+                    void quoteShipping(governorate, event.target.value);
+                }}
+              />
+            </div>
+          )}
 
           <div className="field">
             <label htmlFor="address">
@@ -323,21 +394,24 @@ export default function CheckoutPage() {
               </strong>
             </div>
           )}
-          <div className="summary-row">
+          <div className="summary-row shipping-row">
             <span>{ar ? "الشحن" : "Shipping"}</span>
-            <span>
-              {governorate
-                ? cart.summary.shipping === 0
-                  ? ar
-                    ? "مجاني"
-                    : "Free"
-                  : formatMoney(cart.summary.shipping, locale, currency)
-                : ar
-                  ? "اختاري المحافظة"
-                  : "Choose a governorate"}
-            </span>
+            {priced ? (
+              <ShippingPrice
+                charged={cart.summary.shipping}
+                saved={quote.offerDiscount ?? 0}
+                tierPercent={quote.offerPercent ?? null}
+                locale={locale}
+                currency={currency}
+                animateKey={`${governorate}-${cart.summary.shipping}`}
+              />
+            ) : (
+              <span>
+                {governorate ? (ar ? "اختاري المدينة" : "Choose your city") : ar ? "اختاري المحافظة" : "Choose a governorate"}
+              </span>
+            )}
           </div>
-          {quote.zoneName && quote.minDays && quote.maxDays && (
+          {priced && quote.zoneName && quote.minDays && quote.maxDays && (
             <p className="shipping-hint">
               <Truck size={15} /> {quote.zoneName} —{" "}
               {ar
@@ -353,16 +427,16 @@ export default function CheckoutPage() {
           )}
           {/* Before the governorate the server's total holds a default shipping rate: leave it out. */}
           <div className="summary-row total">
-            <span>{governorate ? (ar ? "الإجمالي" : "Total") : ar ? "المجموع لحد دلوقتي" : "Total so far"}</span>
+            <span>{priced ? (ar ? "الإجمالي" : "Total") : ar ? "المجموع لحد دلوقتي" : "Total so far"}</span>
             <strong>
               {formatMoney(
-                (governorate ? cart.summary.total : cart.summary.subtotal - cart.summary.discount) + fee,
+                (priced ? cart.summary.total : cart.summary.subtotal - cart.summary.discount) + fee,
                 locale,
                 currency,
               )}
             </strong>
           </div>
-          {!governorate && (
+          {!priced && (
             <p className="shipping-hint">
               {ar ? "+ مصاريف الشحن. اختاري المحافظة وهيظهرلكِ الإجمالي النهائي." : "+ shipping. Choose your governorate to see the final total."}
             </p>
@@ -398,10 +472,10 @@ export default function CheckoutPage() {
         {/* Phone: the total and the confirm button stay at the bottom of the screen. */}
         <div className="confirm-bar">
           <span>
-            <small>{governorate ? (ar ? "الإجمالي" : "Total") : ar ? "لحد دلوقتي" : "So far"}</small>
+            <small>{priced ? (ar ? "الإجمالي" : "Total") : ar ? "لحد دلوقتي" : "So far"}</small>
             <b>
               {formatMoney(
-                (governorate ? cart.summary.total : cart.summary.subtotal - cart.summary.discount) + fee,
+                (priced ? cart.summary.total : cart.summary.subtotal - cart.summary.discount) + fee,
                 locale,
                 currency,
               )}

@@ -13,6 +13,7 @@ import {
 } from "@/lib/display";
 import type { TrackedOrder } from "@/lib/types";
 import { TransferBox } from "@/components/transfer-box";
+import { ShippingPrice } from "@/components/shipping-price";
 
 /**
  * Guest order tracking. Both the order number and the phone must match, so an
@@ -162,9 +163,14 @@ export default function TrackOrderPage() {
               <strong>− {formatMoney(order.discount, locale, currency)}</strong>
             </div>
           )}
-          <div className="summary-row">
+          <div className="summary-row shipping-row">
             <span>{ar ? "الشحن" : "Shipping"}</span>
-            <strong>{formatMoney(order.shipping, locale, currency)}</strong>
+            <ShippingPrice
+              charged={order.shipping}
+              saved={order.shippingDiscount ?? 0}
+              locale={locale}
+              currency={currency}
+            />
           </div>
           {(order.paymentFee ?? 0) > 0 && (
             <div className="summary-row">

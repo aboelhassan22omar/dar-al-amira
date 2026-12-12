@@ -30,6 +30,8 @@ type Detail = {
   subtotal: number;
   discount: number;
   shipping: number;
+  /** What the shipping offer took off (0 on orders placed before it). */
+  shippingDiscount?: number;
   paymentFee: number;
   total: number;
   couponCode: string | null;
@@ -308,7 +310,13 @@ function OrderDetail({ api, order, onChanged }: { api: string; order: Order; onC
         <dl className="totals">
           <dt>المنتجات</dt><dd>{money(detail.subtotal)}</dd>
           {detail.discount > 0 && (<><dt>خصم {detail.couponCode ?? ""}</dt><dd>− {money(detail.discount)}</dd></>)}
-          <dt>الشحن</dt><dd>{money(detail.shipping)}</dd>
+          <dt>الشحن</dt>
+          <dd>
+            {money(detail.shipping)}
+            {(detail.shippingDiscount ?? 0) > 0 && (
+              <small className="table-sub"> (بدل {money(detail.shipping + (detail.shippingDiscount ?? 0))}، عرض الشحن)</small>
+            )}
+          </dd>
           {detail.paymentFee > 0 && (<><dt>رسوم {METHOD[order.paymentMethod]}</dt><dd>{money(detail.paymentFee)}</dd></>)}
           <dt><b>الإجمالي</b></dt><dd><b>{money(detail.total)}</b></dd>
         </dl>

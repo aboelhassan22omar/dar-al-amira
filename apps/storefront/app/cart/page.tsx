@@ -47,7 +47,11 @@ export default function CartPage() {
       </main>
     );
 
-  const { summary, freeShipping } = cart;
+  const { summary, shippingOffer } = cart;
+  // Towards the next tier (the bar fills from the last one reached); full once the best one is reached.
+  const tierProgress = shippingOffer?.next
+    ? Math.min(100, Math.round((summary.subtotal / shippingOffer.next.minSubtotal) * 100))
+    : 100;
 
   return (
     <main id="content" className="container route-enter">
@@ -127,34 +131,39 @@ export default function CartPage() {
         <aside className="panel summary">
           <h2>{ar ? "ملخص الطلب" : "Order summary"}</h2>
 
-          {freeShipping.threshold > 0 && (
-            <>
-              <p>
+          {/* The order-value shipping tiers as a nudge: what is missing for the next one, never a shipping price. */}
+          {shippingOffer && (shippingOffer.next || shippingOffer.current) && (
+            <div className="tier-nudge" data-done={shippingOffer.current?.percent === 100 || undefined}>
+              <p key={`${shippingOffer.current?.percent ?? 0}-${shippingOffer.next?.percent ?? 0}`}>
                 <Truck size={15} />{" "}
-                {freeShipping.reached
+                {shippingOffer.next
                   ? ar
-                    ? "أصبح الشحن مجانيًا لطلبكِ"
-                    : "Your order now ships free"
-                  : ar
-                    ? `باقي ${formatMoney(freeShipping.remaining, locale, currency)} للشحن المجاني`
-                    : `${formatMoney(freeShipping.remaining, locale, currency)} away from free shipping`}
+                    ? `${shippingOffer.current ? `عندكِ خصم ${formatNumber(shippingOffer.current.percent, locale)}٪ على الشحن. ` : ""}فاضلك ${formatMoney(shippingOffer.next.remaining, locale, currency)} و${
+                        shippingOffer.next.percent >= 100
+                          ? "تاخدي شحن مجاني"
+                          : `تاخدي خصم ${formatNumber(shippingOffer.next.percent, locale)}٪ على الشحن`
+                      }`
+                    : `${formatMoney(shippingOffer.next.remaining, locale, currency)} away from ${
+                        shippingOffer.next.percent >= 100 ? "free shipping" : `${shippingOffer.next.percent}% off shipping`
+                      }`
+                  : shippingOffer.current?.percent === 100
+                    ? ar
+                      ? "مبروك! الشحن مجاني 🎉"
+                      : "Congrats! Shipping is free 🎉"
+                    : ar
+                      ? `مبروك! عندكِ خصم ${formatNumber(shippingOffer.current?.percent ?? 0, locale)}٪ على الشحن 🎉`
+                      : `Congrats! ${shippingOffer.current?.percent ?? 0}% off shipping 🎉`}
               </p>
               <div
                 className="shipping-progress"
                 role="progressbar"
-                aria-valuenow={freeShipping.percent}
+                aria-valuenow={tierProgress}
                 aria-valuemin={0}
                 aria-valuemax={100}
               >
-                <i
-                  style={
-                    {
-                      "--progress": `${freeShipping.percent}%`,
-                    } as React.CSSProperties
-                  }
-                />
+                <i style={{ "--progress": `${tierProgress}%` } as React.CSSProperties} />
               </div>
-            </>
+            </div>
           )}
 
           <form
@@ -221,33 +230,19 @@ export default function CartPage() {
               </strong>
             </div>
           )}
+          {/* No shipping amount before the checkout (owner, 2026-12-13): the bag shows the pieces only,
+              and the price (with the shipping offer) appears once she picks her governorate there. */}
           <div className="summary-row">
             <span>{ar ? "الشحن" : "Shipping"}</span>
-            <span>
-              {cart.destination
-                ? summary.shipping === 0
-                  ? ar
-                    ? "مجاني"
-                    : "Free"
-                  : formatMoney(summary.shipping, locale, currency)
-                : ar
-                  ? "يُحسب حسب المحافظة"
-                  : "Calculated by governorate"}
-            </span>
+            <span>{ar ? "بيتحسب في الخطوة الجاية" : "Calculated at checkout"}</span>
           </div>
-          {/* Until a governorate is chosen the server's total holds a default shipping rate:
-              show the pieces only, and say shipping comes on top. */}
           <div className="summary-row total">
-            <span>{cart.destination ? (ar ? "الإجمالي" : "Total") : ar ? "المجموع لحد دلوقتي" : "Total so far"}</span>
-            <strong>
-              {formatMoney(cart.destination ? summary.total : summary.subtotal - summary.discount, locale, currency)}
-            </strong>
+            <span>{ar ? "المجموع لحد دلوقتي" : "Total so far"}</span>
+            <strong>{formatMoney(summary.subtotal - summary.discount, locale, currency)}</strong>
           </div>
-          {!cart.destination && (
-            <p className="shipping-hint">
-              {ar ? "+ مصاريف الشحن، وبتتحسب لما تختاري المحافظة في الخطوة الجاية." : "+ shipping, calculated from your governorate at checkout."}
-            </p>
-          )}
+          <p className="shipping-hint">
+            {ar ? "+ مصاريف الشحن، وبتتحسب لما تختاري المحافظة في الخطوة الجاية." : "+ shipping, calculated from your governorate at checkout."}
+          </p>
 
           {cart.items.some((item) => item.soldOut) ? (
             // A sold-out line would be refused at checkout: say it here instead.

@@ -46,100 +46,162 @@
       {
         "id": "cairo",
         "name": "القاهرة والجيزة",
-        "rate": 5500,
+        "rate": 7500,
         "areas": [],
         "active": true,
-        "maxDays": 3,
         "minDays": 1,
+        "maxDays": 3,
         "governorates": [
           "القاهرة",
           "الجيزة"
         ]
       },
       {
-        "id": "alexandria",
-        "name": "الإسكندرية",
-        "rate": 6000,
-        "areas": [],
+        "id": "cairo-new-cities",
+        "name": "مدن القاهرة الجديدة",
+        "rate": 8000,
+        "areas": [
+          "مدينتي",
+          "العبور",
+          "الشروق",
+          "مدينة بدر",
+          "مدينة المستقبل"
+        ],
         "active": true,
-        "maxDays": 4,
         "minDays": 2,
+        "maxDays": 4,
         "governorates": [
-          "الإسكندرية"
+          "القاهرة"
         ]
       },
       {
-        "id": "delta",
-        "name": "الدلتا",
-        "rate": 6500,
+        "id": "giza-outskirts",
+        "name": "أطراف الجيزة",
+        "rate": 8000,
+        "areas": [
+          "الحوامدية",
+          "البدرشين"
+        ],
+        "active": true,
+        "minDays": 2,
+        "maxDays": 4,
+        "governorates": [
+          "الجيزة"
+        ]
+      },
+      {
+        "id": "lower",
+        "name": "وجه بحري",
+        "rate": 8000,
         "areas": [],
         "active": true,
-        "maxDays": 4,
         "minDays": 2,
+        "maxDays": 4,
         "governorates": [
+          "الإسكندرية",
+          "الإسماعيلية",
+          "بورسعيد",
+          "السويس",
           "القليوبية",
-          "الدقهلية",
-          "الشرقية",
-          "الغربية",
           "المنوفية",
+          "الغربية",
+          "الشرقية",
+          "الدقهلية",
           "كفر الشيخ",
           "دمياط",
           "البحيرة"
         ]
       },
       {
-        "id": "canal",
-        "name": "القناة",
-        "rate": 7000,
-        "areas": [],
-        "active": true,
-        "maxDays": 5,
-        "minDays": 2,
-        "governorates": [
-          "بورسعيد",
-          "الإسماعيلية",
-          "السويس"
-        ]
-      },
-      {
         "id": "upper",
-        "name": "الصعيد",
-        "rate": 8000,
+        "name": "وجه قبلي",
+        "rate": 11500,
         "areas": [],
         "active": true,
-        "maxDays": 6,
         "minDays": 3,
+        "maxDays": 6,
         "governorates": [
           "الفيوم",
           "بني سويف",
           "المنيا",
           "أسيوط",
-          "سوهاج",
-          "قنا",
-          "الأقصر",
-          "أسوان"
+          "سوهاج"
         ]
       },
       {
-        "id": "frontier",
-        "name": "المحافظات الحدودية",
-        "rate": 9500,
+        "id": "south",
+        "name": "جنوب الصعيد والمحافظات البعيدة",
+        "rate": 15500,
         "areas": [],
         "active": true,
-        "maxDays": 8,
         "minDays": 4,
+        "maxDays": 7,
         "governorates": [
-          "مطروح",
-          "البحر الأحمر",
-          "شمال سيناء",
-          "جنوب سيناء",
-          "الوادي الجديد"
+          "قنا",
+          "الأقصر",
+          "أسوان",
+          "الوادي الجديد",
+          "البحر الأحمر"
+        ]
+      },
+      {
+        "id": "matrouh",
+        "name": "مرسى مطروح والساحل الشمالي",
+        "rate": 15500,
+        "areas": [
+          "مرسى مطروح",
+          "الساحل الشمالي"
+        ],
+        "active": true,
+        "minDays": 4,
+        "maxDays": 7,
+        "governorates": [
+          "مطروح"
+        ]
+      },
+      {
+        "id": "south-sinai",
+        "name": "جنوب سيناء",
+        "rate": 18500,
+        "areas": [],
+        "active": true,
+        "minDays": 4,
+        "maxDays": 8,
+        "governorates": [
+          "جنوب سيناء"
+        ]
+      },
+      {
+        "id": "south-sinai-cities",
+        "name": "مدن جنوب سيناء",
+        "rate": 18500,
+        "areas": [
+          "شرم الشيخ",
+          "دهب",
+          "طور سيناء"
+        ],
+        "active": true,
+        "minDays": 4,
+        "maxDays": 8,
+        "governorates": [
+          "جنوب سيناء"
         ]
       }
     ],
+    "tiers": [
+      {
+        "minSubtotal": 100000,
+        "percent": 50
+      },
+      {
+        "minSubtotal": 200000,
+        "percent": 100
+      }
+    ],
     "currency": "EGP",
-    "defaultRate": 6500,
-    "freeThreshold": 150000
+    "discount": 1000,
+    "defaultRate": 11500,
+    "freeThreshold": 0
   },
   "store": {
     "name": "دار الأميرة",

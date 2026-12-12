@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { brand } from "@/brand.config";
 import { useStorefront } from "./storefront-provider";
-import { storeWhatsappNumbers, whatsappLink } from "@/lib/display";
+import { formatMoney, storeWhatsappNumbers, whatsappLink } from "@/lib/display";
+import { ShippingPrice } from "./shipping-price";
 import { TransferBox, type TransferOrder } from "./transfer-box";
 
 /**
@@ -48,6 +49,24 @@ export function CheckoutSuccess({ order }: { order: string | undefined }) {
       <p>
         {ar ? "رقم الطلب" : "Order number"}: <strong dir="ltr">{order ?? "—"}</strong>
       </p>
+
+      {last && last.shipping !== undefined && (
+        <div className="success-receipt">
+          <div className="summary-row shipping-row">
+            <span>{ar ? "الشحن" : "Shipping"}</span>
+            <ShippingPrice
+              charged={last.shipping}
+              saved={last.shippingDiscount ?? 0}
+              locale={locale}
+              currency={settings.shipping.currency}
+            />
+          </div>
+          <div className="summary-row total">
+            <span>{ar ? "الإجمالي" : "Total"}</span>
+            <strong>{formatMoney(last.total, locale, settings.shipping.currency)}</strong>
+          </div>
+        </div>
+      )}
 
       {transfer && last ? (
         <TransferBox order={last} />

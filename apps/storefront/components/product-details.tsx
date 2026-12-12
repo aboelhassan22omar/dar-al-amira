@@ -58,7 +58,8 @@ export function ProductDetails({
   const unavailable = !variant || soldOut;
   const soldOutLabel = ar ? "خلصان" : "Sold out";
   const freeThreshold = settings.shipping.freeThreshold;
-  const remainingForFree = Math.max(0, freeThreshold - price * quantity);
+  // No shipping amount before the checkout (owner, 2026-12-13): only say so when this piece already ships free.
+  const qualifiesForFree = freeThreshold > 0 && price * quantity >= freeThreshold;
   // «اسألي على واتساب»: the message names the piece (and the colour she is looking at) with its link.
   const askNumber = storeWhatsappNumbers(settings.store)[0];
   const askLink = askNumber
@@ -266,16 +267,9 @@ export function ProductDetails({
         </button>
       </div>
 
-      {freeThreshold > 0 && (
+      {qualifiesForFree && (
         <p className="shipping-hint">
-          <Truck size={16} />{" "}
-          {remainingForFree === 0
-            ? ar
-              ? "هذه القطعة تؤهلك للشحن المجاني"
-              : "This piece qualifies for free shipping"
-            : ar
-              ? `أضيفي ${formatMoney(remainingForFree, locale, currency)} للشحن المجاني`
-              : `Add ${formatMoney(remainingForFree, locale, currency)} for free shipping`}
+          <Truck size={16} /> {ar ? "هذه القطعة تؤهلك للشحن المجاني" : "This piece qualifies for free shipping"}
         </p>
       )}
 

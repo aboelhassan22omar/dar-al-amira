@@ -4,6 +4,7 @@ import {
   couponRejectionMessages,
   orderNumber,
   quoteShipping,
+  resolveShippingZone,
   validateCoupon,
 } from "@amira/commerce";
 import { prisma, ProductStatus } from "@amira/database";
@@ -33,6 +34,16 @@ export async function registerCheckoutRoutes(app: FastifyInstance) {
             : null;
       if (fee === null)
         throw badRequest("طريقة الدفع دي مش متاحة دلوقتي، اختاري طريقة تانية", "PAYMENT_METHOD_UNAVAILABLE");
+      // Only places in the owner's shipping table can be ordered to (e.g. شمال سيناء is not in it, and in
+      // مطروح only مرسى مطروح and الساحل الشمالي): never charge a made-up default price.
+      if (
+        shippingSettings.zones.some((zone) => zone.active) &&
+        !resolveShippingZone(shippingSettings, { governorate: input.governorate, area: input.area })
+      )
+        throw badRequest(
+          "الشحن للمكان ده مش متاح من الموقع، كلمينا على واتساب ونتفق على التوصيل",
+          "SHIPPING_UNAVAILABLE",
+        );
 
       const order = await prisma.$transaction(
         async (tx) => {
@@ -183,6 +194,7 @@ export async function registerCheckoutRoutes(app: FastifyInstance) {
               subtotal: totals.subtotal,
               discount: totals.discount,
               shipping: totals.shipping,
+              shippingDiscount: quote.offerDiscount,
               paymentFee: fee,
               total: totals.total + fee,
               couponCode,
@@ -254,6 +266,7 @@ export async function registerCheckoutRoutes(app: FastifyInstance) {
         subtotal: order.subtotal,
         discount: order.discount,
         shipping: order.shipping,
+        shippingDiscount: order.shippingDiscount,
         paymentFee: order.paymentFee,
         status: order.status,
         paymentMethod: order.paymentMethod,
