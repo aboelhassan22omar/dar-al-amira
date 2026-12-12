@@ -208,7 +208,9 @@ export async function summariseCart(
       quantity: item.quantity,
       lineTotal: unitPrice * item.quantity,
       maxQuantity: 20,
-      soldOut: item.variant.soldOut || !item.variant.active,
+      // Hidden by the owner (a sold-out colour, a switched-off option, or the whole product taken off
+      // the store): it stays visible in the bag, marked, and the checkout refuses it.
+      soldOut: item.variant.soldOut || !item.variant.active || item.variant.product.status !== "ACTIVE",
     };
   });
 

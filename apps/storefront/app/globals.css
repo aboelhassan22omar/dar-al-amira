@@ -1393,6 +1393,59 @@ textarea::placeholder {
 .facebook-channel {
   border-top: 2px solid #2d5bbf;
 }
+.instagram-channel {
+  border-top: 2px solid #b4416f;
+}
+.tiktok-channel {
+  border-top: 2px solid var(--ink);
+}
+/* WhatsApp, the shop's one contact channel: a small velvet seal in the corner (gold hairline, like the logo). */
+.whatsapp-float {
+  position: fixed;
+  z-index: 55;
+  inset-inline-end: 20px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--velvet);
+  color: #6fdc9b;
+  border: 1px solid var(--gold-soft);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+.whatsapp-float:hover {
+  background: var(--velvet-2);
+  transform: translateY(-2px);
+}
+.whatsapp-float:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+.whatsapp-float svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.8;
+}
+.ask-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--plum);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.order-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 .order-tracking,
 .auth-form {
   max-width: 560px;
@@ -1610,6 +1663,13 @@ textarea::placeholder {
   }
   .toast {
     bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  /* Above the bottom navigation. */
+  .whatsapp-float {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    inset-inline-end: 14px;
+    width: 48px;
+    height: 48px;
   }
 }
 @media (max-width: 520px) {

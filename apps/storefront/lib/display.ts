@@ -1,3 +1,4 @@
+import { normalizeEgyptianMobile, toLatinDigits, whatsappUrl } from "@amira/validation/phone";
 import type { BadgeKey, Color, Product, Variant } from "./types";
 
 export type Locale = "ar" | "en";
@@ -142,9 +143,25 @@ export const orderStatusText: Record<string, { ar: string; en: string }> = {
 export const statusLabel = (status: string, locale: Locale) =>
   orderStatusText[status]?.[locale] ?? status;
 
-/** Digits only, so a stored number like "+20 100 000 0000" still builds a link. */
-export const whatsappLink = (phone: string, message?: string) => {
-  const digits = phone.replace(/\D/g, "");
-  if (!digits) return null;
-  return `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+/**
+ * A wa.me chat link for a number typed the Egyptian way (01027106957, +20…, Arabic digits…), or null
+ * when it is not an Egyptian mobile. wa.me needs 201xxxxxxxxx: `wa.me/01027106957` does not open a chat.
+ */
+export const whatsappLink = (phone: string | null | undefined, message?: string) => whatsappUrl(phone, message);
+
+/** A phone field tidies itself as she types: Arabic digits become 0-9, spaces and dashes go (01027106957). */
+export const tidyPhoneInput = (event: { currentTarget: HTMLInputElement }) => {
+  const input = event.currentTarget;
+  const tidy = toLatinDigits(input.value).replace(/[\s-]/g, "");
+  if (tidy !== input.value) input.value = tidy;
+};
+
+/** The store's WhatsApp numbers that make a working link: the main one first, a second only when set. */
+export const storeWhatsappNumbers = (store: { whatsapp: string; whatsappSecondary: string }) => {
+  const numbers: string[] = [];
+  for (const number of [store.whatsapp, store.whatsappSecondary]) {
+    const canonical = normalizeEgyptianMobile(number);
+    if (canonical && !numbers.some((entry) => normalizeEgyptianMobile(entry) === canonical)) numbers.push(number.trim());
+  }
+  return numbers;
 };

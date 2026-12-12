@@ -6,7 +6,8 @@ import { CartProvider } from "@/components/cart-context";
 import { Header } from "@/components/header";
 import { SiteFooter } from "@/components/site-footer";
 import { StorefrontProvider } from "@/components/storefront-provider";
-import { serverFetchOptional } from "@/lib/api";
+import { WhatsappFloat } from "@/components/whatsapp-float";
+import { serverFetchOptional, siteUrl } from "@/lib/api";
 import type { Category, Settings } from "@/lib/types";
 
 // Self-hosted by Next at build time. Aref Ruqaa carries only the name (the calligraphy of the poster),
@@ -26,6 +27,8 @@ const fallbackSettings: Settings = {
     phone: "",
     email: "",
     facebook: "",
+    instagram: "",
+    tiktok: "",
   },
   announcement: { active: false, textAr: "", textEn: "" },
   payment: { cod: { fee: 0 }, vodafoneCash: null, instapay: null },
@@ -66,9 +69,7 @@ export async function generateMetadata(): Promise<Metadata> {
       revalidate: 300,
     })) ?? fallbackSettings;
   return {
-    metadataBase: new URL(
-      process.env.STOREFRONT_URL ?? "http://localhost:3000",
-    ),
+    metadataBase: new URL(siteUrl()),
     title: {
       default: settings.seo.defaultTitle,
       template: settings.seo.titleTemplate,
@@ -140,6 +141,7 @@ export default async function RootLayout({
             {children}
             <SiteFooter categories={categories} />
             <BottomNav />
+            <WhatsappFloat />
           </CartProvider>
         </StorefrontProvider>
       </body>

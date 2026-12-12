@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { rankRecommendations } from "@amira/commerce";
+import { rankRecommendations, sortByColorPreference, sortPhotosByColorPreference } from "@amira/commerce";
 import {
   prisma,
   ProductStatus,
@@ -89,8 +89,22 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
         prisma.product.findFirst({
           where: { ...activeProducts, categoryId: category.id },
           orderBy: [{ featured: "desc" }, { position: "asc" }, { publishedAt: "asc" }],
-          select: { images: { orderBy: { position: "asc" }, take: 2, select: { url: true } } },
+          select: {
+            images: {
+              orderBy: { position: "asc" },
+              take: 60,
+              select: { url: true, variant: { select: { active: true, color: { select: { id: true, nameAr: true } } } } },
+            },
+          },
         }),
+      ),
+    );
+    // The arch shows a calm colour, never a loud one (owner, 2026-12-12), like the product's own cover.
+    const coverPhotos = covers.map((cover) =>
+      sortPhotosByColorPreference(cover?.images ?? [], (image) =>
+        image.variant?.active && image.variant.color
+          ? { key: image.variant.color.id, nameAr: image.variant.color.nameAr }
+          : null,
       ),
     );
 
@@ -100,8 +114,8 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
         ...toCategoryDto(category),
         // Veils show the back photo: from the front the niqab hides the veil (owner, 2026-12-10).
         coverUrl:
-          (category.slug === "veil" ? covers[index]?.images[1]?.url : undefined) ??
-          covers[index]?.images[0]?.url ??
+          (category.slug === "veil" ? coverPhotos[index]?.[1]?.url : undefined) ??
+          coverPhotos[index]?.[0]?.url ??
           null,
       })),
       sections: {
@@ -110,7 +124,8 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
         newArrivals: newArrivals.map(toProductDto),
         onSale: saleItems.map(toProductDto),
       },
-      colors: colors.map((color) => ({
+      // Colour filters and swatches: calm colours first, loud ones last (owner, 2026-12-12).
+      colors: sortByColorPreference(colors, (color) => color.nameAr).map((color) => ({
         internalName: color.internalName,
         nameAr: color.nameAr,
         nameEn: color.nameEn,
@@ -153,7 +168,7 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
       orderBy: { position: "asc" },
     });
     return {
-      colors: colors.map((color) => ({
+      colors: sortByColorPreference(colors, (color) => color.nameAr).map((color) => ({
         id: color.id,
         internalName: color.internalName,
         nameAr: color.nameAr,
@@ -264,7 +279,7 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
             nameEn: category.nameEn,
             count: category._count.products,
           })),
-        colors: colorFacets.map((color) => ({
+        colors: sortByColorPreference(colorFacets, (color) => color.nameAr).map((color) => ({
           internalName: color.internalName,
           nameAr: color.nameAr,
           nameEn: color.nameEn,

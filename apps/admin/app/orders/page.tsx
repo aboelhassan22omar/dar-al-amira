@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { Check, ChevronDown, ImageOff, MessageCircle, Search, X } from "lucide-react";
+import { whatsappUrl } from "@amira/validation/phone";
 
 type Order = {
   id: string;
@@ -57,11 +58,6 @@ const PAYMENT: Record<string, { label: string; tone: string }> = {
 
 const money = (piasters: number) =>
   new Intl.NumberFormat("ar-EG", { style: "currency", currency: "EGP", maximumFractionDigits: 0 }).format(piasters / 100);
-/** Any Egyptian mobile (01…, 1…, +201…, 00201…) -> 201xxxxxxxxx for a wa.me link. */
-const waNumber = (phone: string) => {
-  const digits = phone.replace(/\D/g, "");
-  return `20${digits.slice(-10)}`;
-};
 
 export default function Orders() {
   const api = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4100";
@@ -70,6 +66,25 @@ export default function Orders() {
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState("جارٍ تحميل الطلبات...");
   const [open, setOpen] = useState<string | null>(null);
+  // /orders?q=<order number> (the link in a new-order notification) opens that order straight away.
+  const [linked, setLinked] = useState<string | null>(null);
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q")?.trim();
+    if (q) {
+      setQuery(q);
+      setLinked(q.toUpperCase());
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!linked) return;
+    const match = items.find((order) => order.number.toUpperCase() === linked);
+    if (match) {
+      setOpen(match.id);
+      setLinked(null);
+    }
+  }, [items, linked]);
 
   const load = useCallback(async () => {
     const params = new URLSearchParams({ limit: "100" });
@@ -257,7 +272,16 @@ function OrderDetail({ api, order, onChanged }: { api: string; order: Order; onC
         <dl>
           <dt>اسم العميلة</dt><dd>{order.customerName}</dd>
           {detail.recipientName && (<><dt>اللي هيستلم</dt><dd>{detail.recipientName}</dd></>)}
-          <dt>الموبايل</dt><dd dir="ltr">{order.phone}</dd>
+          <dt>الموبايل</dt>
+          <dd dir="ltr">
+            {whatsappUrl(order.phone) ? (
+              <a href={whatsappUrl(order.phone)!} target="_blank" rel="noreferrer" aria-label={`واتساب ${order.phone}`}>
+                <MessageCircle size={14} /> {order.phone}
+              </a>
+            ) : (
+              order.phone
+            )}
+          </dd>
           {detail.alternatePhone && (<><dt>موبايل تاني</dt><dd dir="ltr">{detail.alternatePhone}</dd></>)}
           <dt>المحافظة</dt><dd>{order.governorate}</dd>
           <dt>المنطقة</dt><dd>{order.area}</dd>
@@ -312,7 +336,7 @@ function OrderDetail({ api, order, onChanged }: { api: string; order: Order; onC
               </button>
               <a
                 className="btn btn-secondary"
-                href={`https://wa.me/${waNumber(order.phone)}?text=${encodeURIComponent(notPaidText)}`}
+                href={whatsappUrl(order.phone, notPaidText) ?? undefined}
                 target="_blank"
                 rel="noreferrer"
               >

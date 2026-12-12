@@ -17,10 +17,10 @@ export default function ShippingPage() {
           "التوصيل",
           "تظهر التكلفة والمدة بوضوح عند اختيار المحافظة. لا توجد رسوم مخفية.",
         ],
-        ["تأكيد الطلب", "نتواصل لتأكيد التفاصيل قبل تجهيز وشحن الطلب."],
+        ["تأكيد الطلب", "بنأكد معاكِ التفاصيل على واتساب قبل تجهيز وشحن الطلب."],
         [
-          "الاستبدال",
-          "تُراجع حالة القطعة وطلب الاستبدال عبر الدعم وفق السياسة المعلنة.",
+          "الاستبدال والأسئلة",
+          "لو حابة تستبدلي قطعة أو عندك أي سؤال، ابعتيلنا على واتساب ونتفق سوا على كل التفاصيل.",
         ],
       ]
     : [
@@ -30,11 +30,11 @@ export default function ShippingPage() {
         ],
         [
           "Order confirmation",
-          "We contact you to confirm details before preparing and shipping the order.",
+          "We confirm the details with you on WhatsApp before preparing and shipping the order.",
         ],
         [
-          "Exchange",
-          "Exchange requests are reviewed with support under the published policy.",
+          "Exchanges & questions",
+          "To exchange a piece or ask anything, message us on WhatsApp and we will arrange the details together.",
         ],
       ];
   const icons = [Truck, PackageCheck, RefreshCcw];
@@ -42,7 +42,7 @@ export default function ShippingPage() {
   return (
     <main id="content" className="container route-enter">
       <header className="page-hero">
-        <h1>{ar ? "الشحن والاستبدال" : "Shipping & returns"}</h1>
+        <h1>{ar ? "الشحن والاستبدال" : "Shipping & exchanges"}</h1>
         {shipping.freeThreshold > 0 && (
           <p>
             {ar

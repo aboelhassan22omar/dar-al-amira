@@ -11,6 +11,7 @@ import { checkoutSchema } from "@amira/validation";
 import { badRequest, conflict } from "../lib/errors.js";
 import { currentCustomer } from "../lib/session.js";
 import { paymentFee, readSettings, readShippingSettings } from "../lib/settings.js";
+import { notifyOrderCreated } from "../lib/zahzah.js";
 
 export async function registerCheckoutRoutes(app: FastifyInstance) {
   app.post(
@@ -230,6 +231,9 @@ export async function registerCheckoutRoutes(app: FastifyInstance) {
         },
         { isolationLevel: "Serializable", timeout: 15_000 },
       );
+
+      // The marketing system hears about the order in the background (never delays or fails this answer).
+      notifyOrderCreated(order.id, request.log);
 
       await prisma.analyticsEvent.create({
         data: {

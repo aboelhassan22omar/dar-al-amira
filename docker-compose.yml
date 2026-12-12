@@ -115,6 +115,7 @@ services:
       args:
         APP: storefront
         NEXT_PUBLIC_API_URL: http://localhost:${API_PORT:-4100}
+        NEXT_PUBLIC_STOREFRONT_URL: http://localhost:${STOREFRONT_PORT:-3100}
     restart: unless-stopped
     environment:
       NEXT_PUBLIC_API_URL: http://localhost:${API_PORT:-4100}

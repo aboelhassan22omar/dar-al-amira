@@ -1,13 +1,16 @@
 import type { MetadataRoute } from "next";
-import { serverFetchOptional } from "@/lib/api";
+import { serverFetchOptional, siteUrl } from "@/lib/api";
 import type { Category, ProductListPayload } from "@/lib/types";
 
 /**
  * The sitemap is generated from the live catalogue, so an archived product stops
  * being advertised and a new one is listed without a code change.
  */
+// Built when asked for: the API is not running while the image builds, and the build has no STOREFRONT_URL.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.STOREFRONT_URL ?? "http://localhost:3000";
+  const base = siteUrl();
 
   const [products, categoryPayload] = await Promise.all([
     serverFetchOptional<ProductListPayload>("/v1/products?limit=100", {

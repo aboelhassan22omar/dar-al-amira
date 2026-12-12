@@ -245,7 +245,8 @@ export async function registerAdminOrderRoutes(app: FastifyInstance) {
         issuedAt: order.createdAt.toISOString(),
         store: {
           name: settings.store.name,
-          phone: settings.store.phone,
+          // WhatsApp is the shop's only contact number (owner, 2026-12-11); the old call number is not shown.
+          whatsapp: settings.store.whatsapp,
           email: settings.store.email,
         },
         customer: {

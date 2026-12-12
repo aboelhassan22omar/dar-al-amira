@@ -18,9 +18,14 @@
   ],
   "price": 47000,
   "featured": true,
-  "stockPerVariant": 20,
   "options": [],
   "colors": [
+    {
+      "internalName": "brown",
+      "nameAr": "بني",
+      "nameEn": "Brown",
+      "hex": "#5b3b35"
+    },
     {
       "internalName": "cafe",
       "nameAr": "كافيه",
@@ -28,10 +33,28 @@
       "hex": "#ac8f89"
     },
     {
-      "internalName": "grey",
-      "nameAr": "رمادي",
-      "nameEn": "Grey",
-      "hex": "#6a7285"
+      "internalName": "light-cafe",
+      "nameAr": "كافيه فاتح",
+      "nameEn": "Light café",
+      "hex": "#b9b0a2"
+    },
+    {
+      "internalName": "beige",
+      "nameAr": "بيج",
+      "nameEn": "Beige",
+      "hex": "#dfd9cd"
+    },
+    {
+      "internalName": "creamy",
+      "nameAr": "كريمي",
+      "nameEn": "Cream",
+      "hex": "#f1ece4"
+    },
+    {
+      "internalName": "black",
+      "nameAr": "أسود",
+      "nameEn": "Black",
+      "hex": "#222022"
     },
     {
       "internalName": "navy",
@@ -46,34 +69,16 @@
       "hex": "#60633c"
     },
     {
-      "internalName": "creamy",
-      "nameAr": "كريمي",
-      "nameEn": "Cream",
-      "hex": "#f1ece4"
-    },
-    {
-      "internalName": "wine",
-      "nameAr": "نبيتي",
-      "nameEn": "Wine",
-      "hex": "#841b32"
-    },
-    {
-      "internalName": "black",
-      "nameAr": "أسود",
-      "nameEn": "Black",
-      "hex": "#222022"
-    },
-    {
       "internalName": "royal-green",
       "nameAr": "أخضر ملكي",
       "nameEn": "Royal green",
       "hex": "#31472d"
     },
     {
-      "internalName": "lavender",
-      "nameAr": "لافندر",
-      "nameEn": "Lavender",
-      "hex": "#c29ac8"
+      "internalName": "grey",
+      "nameAr": "رمادي",
+      "nameEn": "Grey",
+      "hex": "#6a7285"
     },
     {
       "internalName": "white",
@@ -82,25 +87,31 @@
       "hex": "#f4f6f7"
     },
     {
-      "internalName": "brown",
-      "nameAr": "بني",
-      "nameEn": "Brown",
-      "hex": "#5b3b35"
+      "internalName": "wine",
+      "nameAr": "نبيتي",
+      "nameEn": "Wine",
+      "hex": "#841b32"
     },
     {
-      "internalName": "beige",
-      "nameAr": "بيج",
-      "nameEn": "Beige",
-      "hex": "#dfd9cd"
-    },
-    {
-      "internalName": "light-cafe",
-      "nameAr": "كافيه فاتح",
-      "nameEn": "Light café",
-      "hex": "#b9b0a2"
+      "internalName": "lavender",
+      "nameAr": "لافندر",
+      "nameEn": "Lavender",
+      "hex": "#c29ac8"
     }
   ],
   "photos": [
+    {
+      "file": "brown",
+      "dir": "generated",
+      "color": "brown",
+      "alt": "الطقم المثلث خمار ونقاب من قدام، لون بني"
+    },
+    {
+      "file": "brown-back",
+      "dir": "generated",
+      "color": "brown",
+      "alt": "الطقم المثلث من الضهر، لون بني"
+    },
     {
       "file": "cafe",
       "dir": "generated",
@@ -114,16 +125,52 @@
       "alt": "الطقم المثلث من الضهر، لون كافيه"
     },
     {
-      "file": "grey",
+      "file": "light-cafe",
       "dir": "generated",
-      "color": "grey",
-      "alt": "الطقم المثلث خمار ونقاب من قدام، لون رمادي"
+      "color": "light-cafe",
+      "alt": "الطقم المثلث خمار ونقاب من قدام، لون كافيه فاتح"
     },
     {
-      "file": "grey-back",
+      "file": "light-cafe-back",
       "dir": "generated",
-      "color": "grey",
-      "alt": "الطقم المثلث من الضهر، لون رمادي"
+      "color": "light-cafe",
+      "alt": "الطقم المثلث من الضهر، لون كافيه فاتح"
+    },
+    {
+      "file": "beige",
+      "dir": "generated",
+      "color": "beige",
+      "alt": "الطقم المثلث خمار ونقاب من قدام، لون بيج"
+    },
+    {
+      "file": "beige-back",
+      "dir": "generated",
+      "color": "beige",
+      "alt": "الطقم المثلث من الضهر، لون بيج"
+    },
+    {
+      "file": "creamy",
+      "dir": "generated",
+      "color": "creamy",
+      "alt": "الطقم المثلث خمار ونقاب من قدام، لون كريمي"
+    },
+    {
+      "file": "creamy-back",
+      "dir": "generated",
+      "color": "creamy",
+      "alt": "الطقم المثلث من الضهر، لون كريمي"
+    },
+    {
+      "file": "black",
+      "dir": "generated",
+      "color": "black",
+      "alt": "الطقم المثلث خمار ونقاب من قدام، لون أسود"
+    },
+    {
+      "file": "black-back",
+      "dir": "generated",
+      "color": "black",
+      "alt": "الطقم المثلث من الضهر، لون أسود"
     },
     {
       "file": "navy",
@@ -150,42 +197,6 @@
       "alt": "الطقم المثلث من الضهر، لون زيتي"
     },
     {
-      "file": "creamy",
-      "dir": "generated",
-      "color": "creamy",
-      "alt": "الطقم المثلث خمار ونقاب من قدام، لون كريمي"
-    },
-    {
-      "file": "creamy-back",
-      "dir": "generated",
-      "color": "creamy",
-      "alt": "الطقم المثلث من الضهر، لون كريمي"
-    },
-    {
-      "file": "wine",
-      "dir": "generated",
-      "color": "wine",
-      "alt": "الطقم المثلث خمار ونقاب من قدام، لون نبيتي"
-    },
-    {
-      "file": "wine-back",
-      "dir": "generated",
-      "color": "wine",
-      "alt": "الطقم المثلث من الضهر، لون نبيتي"
-    },
-    {
-      "file": "black",
-      "dir": "generated",
-      "color": "black",
-      "alt": "الطقم المثلث خمار ونقاب من قدام، لون أسود"
-    },
-    {
-      "file": "black-back",
-      "dir": "generated",
-      "color": "black",
-      "alt": "الطقم المثلث من الضهر، لون أسود"
-    },
-    {
       "file": "royal-green",
       "dir": "generated",
       "color": "royal-green",
@@ -198,16 +209,16 @@
       "alt": "الطقم المثلث من الضهر، لون أخضر ملكي"
     },
     {
-      "file": "lavender",
+      "file": "grey",
       "dir": "generated",
-      "color": "lavender",
-      "alt": "الطقم المثلث خمار ونقاب من قدام، لون لافندر"
+      "color": "grey",
+      "alt": "الطقم المثلث خمار ونقاب من قدام، لون رمادي"
     },
     {
-      "file": "lavender-back",
+      "file": "grey-back",
       "dir": "generated",
-      "color": "lavender",
-      "alt": "الطقم المثلث من الضهر، لون لافندر"
+      "color": "grey",
+      "alt": "الطقم المثلث من الضهر، لون رمادي"
     },
     {
       "file": "white",
@@ -222,40 +233,28 @@
       "alt": "الطقم المثلث من الضهر، لون أبيض"
     },
     {
-      "file": "brown",
+      "file": "wine",
       "dir": "generated",
-      "color": "brown",
-      "alt": "الطقم المثلث خمار ونقاب من قدام، لون بني"
+      "color": "wine",
+      "alt": "الطقم المثلث خمار ونقاب من قدام، لون نبيتي"
     },
     {
-      "file": "brown-back",
+      "file": "wine-back",
       "dir": "generated",
-      "color": "brown",
-      "alt": "الطقم المثلث من الضهر، لون بني"
+      "color": "wine",
+      "alt": "الطقم المثلث من الضهر، لون نبيتي"
     },
     {
-      "file": "beige",
+      "file": "lavender",
       "dir": "generated",
-      "color": "beige",
-      "alt": "الطقم المثلث خمار ونقاب من قدام، لون بيج"
+      "color": "lavender",
+      "alt": "الطقم المثلث خمار ونقاب من قدام، لون لافندر"
     },
     {
-      "file": "beige-back",
+      "file": "lavender-back",
       "dir": "generated",
-      "color": "beige",
-      "alt": "الطقم المثلث من الضهر، لون بيج"
-    },
-    {
-      "file": "light-cafe",
-      "dir": "generated",
-      "color": "light-cafe",
-      "alt": "الطقم المثلث خمار ونقاب من قدام، لون كافيه فاتح"
-    },
-    {
-      "file": "light-cafe-back",
-      "dir": "generated",
-      "color": "light-cafe",
-      "alt": "الطقم المثلث من الضهر، لون كافيه فاتح"
+      "color": "lavender",
+      "alt": "الطقم المثلث من الضهر، لون لافندر"
     }
   ]
 }

@@ -1,33 +1,5 @@
 [
   {
-    "url": "/products/royal-giant-cape/navy.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "navy",
-    "alt": "الكاب الملكي العملاق من قدام، لون كحلي"
-  },
-  {
-    "url": "/products/royal-giant-cape/navy-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "navy",
-    "alt": "الكاب الملكي العملاق من الضهر، لون كحلي"
-  },
-  {
-    "url": "/products/royal-giant-cape/lead-grey.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "lead-grey",
-    "alt": "الكاب الملكي العملاق من قدام، لون رصاصي"
-  },
-  {
-    "url": "/products/royal-giant-cape/lead-grey-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "lead-grey",
-    "alt": "الكاب الملكي العملاق من الضهر، لون رصاصي"
-  },
-  {
     "url": "/products/royal-giant-cape/brown.webp",
     "width": 1200,
     "height": 1600,
@@ -54,5 +26,33 @@
     "height": 1600,
     "color": "cafe",
     "alt": "الكاب الملكي العملاق من الضهر، لون كافيه"
+  },
+  {
+    "url": "/products/royal-giant-cape/navy.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "navy",
+    "alt": "الكاب الملكي العملاق من قدام، لون كحلي"
+  },
+  {
+    "url": "/products/royal-giant-cape/navy-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "navy",
+    "alt": "الكاب الملكي العملاق من الضهر، لون كحلي"
+  },
+  {
+    "url": "/products/royal-giant-cape/lead-grey.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "lead-grey",
+    "alt": "الكاب الملكي العملاق من قدام، لون رصاصي"
+  },
+  {
+    "url": "/products/royal-giant-cape/lead-grey-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "lead-grey",
+    "alt": "الكاب الملكي العملاق من الضهر، لون رصاصي"
   }
 ]

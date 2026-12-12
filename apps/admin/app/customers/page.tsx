@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { MessageCircle, Search } from "lucide-react";
+import { whatsappUrl } from "@amira/validation/phone";
 
 type Customer = {
   id: string;
@@ -17,8 +18,6 @@ const money = (piasters: number) =>
   new Intl.NumberFormat("ar-EG", { style: "currency", currency: "EGP", maximumFractionDigits: 0 }).format(piasters / 100);
 const day = (iso: string) =>
   new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeZone: "Africa/Cairo" }).format(new Date(iso));
-/** Any Egyptian mobile -> 201xxxxxxxxx for a wa.me link. */
-const waNumber = (phone: string) => `20${phone.replace(/\D/g, "").slice(-10)}`;
 
 /** Everyone who ordered: how many orders, how much in total (cancelled and returned left out), and when. */
 export default function Customers() {
@@ -87,18 +86,20 @@ export default function Customers() {
                       <b>{customer.name}</b>
                     </td>
                     <td>
-                      <a dir="ltr" href={`tel:${customer.phone}`}>
-                        {customer.phone}
-                      </a>{" "}
-                      <a
-                        className="table-sub"
-                        href={`https://wa.me/${waNumber(customer.phone)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`واتساب ${customer.name}`}
-                      >
-                        <MessageCircle size={14} />
-                      </a>
+                      {/* WhatsApp only (owner, 2026-12-11): the number opens a chat, never a call. */}
+                      {whatsappUrl(customer.phone) ? (
+                        <a
+                          dir="ltr"
+                          href={whatsappUrl(customer.phone)!}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`واتساب ${customer.name}: ${customer.phone}`}
+                        >
+                          <MessageCircle size={14} /> {customer.phone}
+                        </a>
+                      ) : (
+                        <span dir="ltr">{customer.phone}</span>
+                      )}
                     </td>
                     <td>{customer.orderCount.toLocaleString("ar-EG")}</td>
                     <td>{money(customer.lifetimeValue)}</td>

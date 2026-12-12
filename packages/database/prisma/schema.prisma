@@ -183,11 +183,12 @@ model ProductVariant {
   size              String?
   sku               String         @unique
   priceAdjustment   Int            @default(0)
+  /// Not used: the shop does not track stock (owner, 2026-12-11). Kept so old rows and exports stay valid.
   stock             Int            @default(0)
   lowStockThreshold Int            @default(3)
   active            Boolean        @default(true)
   /// The owner marked this colour/option as sold out (admin, 2026-12-10). Separate from `active`
-  /// (re-importing a product keeps it) and from `stock` (a placeholder count for now).
+  /// (re-importing a product keeps it). The only way a colour stops being sold, besides archiving the product.
   soldOut           Boolean        @default(false)
   images            ProductImage[]
   cartItems         CartItem[]

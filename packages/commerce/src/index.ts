@@ -4,6 +4,8 @@
  * only) in the storefront. Money is always integer piastres.
  */
 
+export * from "./colors";
+
 export type PricingLine = {
   unitPrice: number;
   quantity: number;

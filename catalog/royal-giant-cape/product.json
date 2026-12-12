@@ -18,21 +18,8 @@
   ],
   "price": 55000,
   "featured": true,
-  "stockPerVariant": 20,
   "options": [],
   "colors": [
-    {
-      "internalName": "navy",
-      "nameAr": "كحلي",
-      "nameEn": "Navy",
-      "hex": "#1d3361"
-    },
-    {
-      "internalName": "lead-grey",
-      "nameAr": "رصاصي",
-      "nameEn": "Lead grey",
-      "hex": "#798faf"
-    },
     {
       "internalName": "brown",
       "nameAr": "بني",
@@ -44,33 +31,21 @@
       "nameAr": "كافيه",
       "nameEn": "Café",
       "hex": "#938788"
+    },
+    {
+      "internalName": "navy",
+      "nameAr": "كحلي",
+      "nameEn": "Navy",
+      "hex": "#1d3361"
+    },
+    {
+      "internalName": "lead-grey",
+      "nameAr": "رصاصي",
+      "nameEn": "Lead grey",
+      "hex": "#798faf"
     }
   ],
   "photos": [
-    {
-      "file": "navy",
-      "dir": "generated",
-      "color": "navy",
-      "alt": "الكاب الملكي العملاق من قدام، لون كحلي"
-    },
-    {
-      "file": "navy-back",
-      "dir": "generated",
-      "color": "navy",
-      "alt": "الكاب الملكي العملاق من الضهر، لون كحلي"
-    },
-    {
-      "file": "lead-grey",
-      "dir": "generated",
-      "color": "lead-grey",
-      "alt": "الكاب الملكي العملاق من قدام، لون رصاصي"
-    },
-    {
-      "file": "lead-grey-back",
-      "dir": "generated",
-      "color": "lead-grey",
-      "alt": "الكاب الملكي العملاق من الضهر، لون رصاصي"
-    },
     {
       "file": "brown",
       "dir": "generated",
@@ -94,6 +69,38 @@
       "dir": "generated",
       "color": "cafe",
       "alt": "الكاب الملكي العملاق من الضهر، لون كافيه"
+    },
+    {
+      "file": "navy",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "الكاب الملكي العملاق من قدام، لون كحلي"
+    },
+    {
+      "file": "navy-back",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "الكاب الملكي العملاق من الضهر، لون كحلي"
+    },
+    {
+      "file": "lead-grey",
+      "dir": "generated",
+      "color": "lead-grey",
+      "alt": "الكاب الملكي العملاق من قدام، لون رصاصي"
+    },
+    {
+      "file": "lead-grey-back",
+      "dir": "generated",
+      "color": "lead-grey",
+      "alt": "الكاب الملكي العملاق من الضهر، لون رصاصي"
     }
+  ],
+  "watermarked": [
+    "1-front-taupe",
+    "2-closeup-taupe",
+    "3-back-taupe",
+    "4-side-back-greyblue",
+    "5-front-navy",
+    "6-front-petrol-navy"
   ]
 }

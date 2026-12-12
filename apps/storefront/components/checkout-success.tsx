@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, MessageCircle } from "lucide-react";
 import { useStorefront } from "./storefront-provider";
+import { storeWhatsappNumbers, whatsappLink } from "@/lib/display";
 import { TransferBox, type TransferOrder } from "./transfer-box";
 
 /**
@@ -13,8 +14,17 @@ import { TransferBox, type TransferOrder } from "./transfer-box";
  * the tracking page, which asks for the phone and shows the same box.
  */
 export function CheckoutSuccess({ order }: { order: string | undefined }) {
-  const { locale } = useStorefront();
+  const { locale, settings, track } = useStorefront();
   const ar = locale === "ar";
+  const whatsappNumber = storeWhatsappNumbers(settings.store)[0];
+  // Questions about the order (or an exchange later) go to WhatsApp, with the order number already written.
+  const askLink =
+    whatsappNumber && order
+      ? whatsappLink(
+          whatsappNumber,
+          ar ? `السلام عليكم، بخصوص طلبي رقم ${order}` : `Hello, about my order ${order}`,
+        )
+      : null;
   const [last, setLast] = useState<TransferOrder | null>(null);
 
   useEffect(() => {
@@ -55,6 +65,19 @@ export function CheckoutSuccess({ order }: { order: string | undefined }) {
         </Link>
         .
       </p>
+
+      {askLink && (
+        <a
+          className="btn btn-secondary order-whatsapp"
+          href={askLink}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => track("whatsapp_click", { place: "order_success" })}
+        >
+          <MessageCircle size={18} aria-hidden="true" />
+          {ar ? "اسألي عن طلبك على واتساب" : "Ask about your order on WhatsApp"}
+        </a>
+      )}
 
       <Link className="btn btn-secondary" href="/products">
         {ar ? "متابعة التسوق" : "Continue shopping"}

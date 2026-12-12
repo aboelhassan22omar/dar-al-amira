@@ -30,6 +30,8 @@ type Product = {
   status: "ACTIVE" | "DRAFT" | "ARCHIVED";
   images: { id: string; url: string; alt: string; variantId: string | null; position: number }[];
   variants: Variant[];
+  /** Colour ids in the store's order (calm colours first), from the API. */
+  colorOrder?: string[];
 };
 type Category = { id: string; nameAr: string };
 type Form = {
@@ -83,7 +85,7 @@ const toForm = (product: Product): Form => ({
 });
 
 /**
- * One colour per row, in the order of the product's photos (the order the storefront shows).
+ * One colour per row, in the order the storefront shows (calm colours first, then the photos' order).
  * A product's variants are its colours, and for some khimars each colour comes with and without niqab.
  */
 function groupColors(product: Product): ColorGroup[] {
@@ -112,7 +114,13 @@ function groupColors(product: Product): ColorGroup[] {
   }
   for (const group of groups.values())
     group.variants.sort((a, b) => (a.size ?? "").localeCompare(b.size ?? "", "ar") || a.sku.localeCompare(b.sku));
-  return [...groups.values()].sort((a, b) => (rank.get(a.key) ?? 1e4) - (rank.get(b.key) ?? 1e4));
+  const storeRank = (key: string) => {
+    const index = product.colorOrder?.indexOf(key) ?? -1;
+    return index < 0 ? 1e4 : index;
+  };
+  return [...groups.values()].sort(
+    (a, b) => storeRank(a.key) - storeRank(b.key) || (rank.get(a.key) ?? 1e4) - (rank.get(b.key) ?? 1e4),
+  );
 }
 
 export default function EditProduct() {

@@ -109,6 +109,9 @@ export type StoreSettings = {
   phone: string;
   email: string;
   facebook: string;
+  /** Optional links, shown only when the owner sets them. */
+  instagram?: string;
+  tiktok?: string;
 };
 
 /** Enabled payment methods only (null = turned off by the owner). Fees in piasters. */

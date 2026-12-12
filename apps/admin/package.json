@@ -10,6 +10,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@amira/validation": "workspace:*",
     "lucide-react": "^0.542.0",
     "next": "15.5.2",
     "react": "19.1.1",

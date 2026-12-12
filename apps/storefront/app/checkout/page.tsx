@@ -7,7 +7,7 @@ import { Banknote, Smartphone, Truck, Zap } from "lucide-react";
 import { useCart } from "@/components/cart-context";
 import { useStorefront } from "@/components/storefront-provider";
 import { ApiError, clientFetch } from "@/lib/api";
-import { formatMoney, pick } from "@/lib/display";
+import { formatMoney, pick, tidyPhoneInput } from "@/lib/display";
 import type { PaymentMethod, Settings } from "@/lib/types";
 
 /**
@@ -177,12 +177,14 @@ export default function CheckoutPage() {
               inputMode="tel"
               autoComplete="tel"
               required
+              placeholder="01xxxxxxxxx"
+              onInput={tidyPhoneInput}
               pattern="(?:\+20|0020|0)?1[0125][0-9]{8}"
             />
             <small className="field-hint">
               {ar
-                ? "نتصل بكِ لتأكيد الطلب قبل الشحن."
-                : "We call to confirm before shipping."}
+                ? "رقمك اللي عليه واتساب: هنبعتلكِ عليه نأكد الطلب قبل الشحن."
+                : "Your WhatsApp number: we message you there to confirm before shipping."}
             </small>
           </div>
 
@@ -195,6 +197,7 @@ export default function CheckoutPage() {
               name="alternatePhone"
               dir="ltr"
               inputMode="tel"
+              onInput={tidyPhoneInput}
             />
           </div>
 
@@ -387,9 +390,9 @@ export default function CheckoutPage() {
           <p className="field-hint">
             {ar
               ? chosen?.id === "cod"
-                ? "مش هتدفعي حاجة دلوقتي. طلبكِ هيتسجل وهنكلمكِ نأكد."
+                ? "مش هتدفعي حاجة دلوقتي. طلبكِ هيتسجل وهنبعتلكِ على واتساب نأكد."
                 : "بعد تأكيد الطلب هتظهرلكِ بيانات التحويل، وترفعي صورة التحويل."
-              : "Nothing is charged now. Your order is recorded immediately and we call to confirm."}
+              : "Nothing is charged now. Your order is recorded immediately and we confirm it on WhatsApp."}
           </p>
         </aside>
         {/* Phone: the total and the confirm button stay at the bottom of the screen. */}

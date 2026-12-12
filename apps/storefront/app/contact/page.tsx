@@ -1,62 +1,76 @@
 "use client";
 
-import { Facebook, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, MessageCircle, Music2 } from "lucide-react";
 import { useStorefront } from "@/components/storefront-provider";
-import { whatsappLink } from "@/lib/display";
+import { storeWhatsappNumbers, whatsappLink } from "@/lib/display";
 
+/** WhatsApp is the only way to reach the shop (owner, 2026-12-11); the pages below show only what is set. */
 export default function ContactPage() {
   const { locale, settings, track } = useStorefront();
   const ar = locale === "ar";
   const store = settings.store;
-  const whatsappNumbers = [
-    store.whatsapp || "01027106957",
-    store.whatsappSecondary || "01000000000",
-  ].filter((number, index, values) => number && values.indexOf(number) === index);
-  const facebook = store.facebook || "https://www.facebook.com/share/1CPtoaaukm/";
+  const whatsappNumbers = storeWhatsappNumbers(store);
+  const socials = [
+    { key: "facebook", url: store.facebook, Icon: Facebook, title: ar ? "فيسبوك" : "Facebook", label: ar ? "دار الأميرة على فيسبوك" : "Dar Al-Amira on Facebook" },
+    { key: "instagram", url: store.instagram, Icon: Instagram, title: ar ? "إنستجرام" : "Instagram", label: ar ? "دار الأميرة على إنستجرام" : "Dar Al-Amira on Instagram" },
+    { key: "tiktok", url: store.tiktok, Icon: Music2, title: ar ? "تيك توك" : "TikTok", label: ar ? "دار الأميرة على تيك توك" : "Dar Al-Amira on TikTok" },
+  ].filter((social) => Boolean(social.url?.trim()));
 
   return (
     <main id="content" className="container route-enter contact-page">
       <header className="page-hero contact-hero">
         <h1>{ar ? "تواصلي معنا" : "Contact us"}</h1>
-        <p>{ar ? "اختاري واتساب أو فيسبوك وسنرد عليكِ في أقرب وقت." : "Choose WhatsApp or Facebook and we will reply shortly."}</p>
+        <p>
+          {ar
+            ? "ابعتيلنا على واتساب في أي سؤال عن قطعة أو مقاس أو استبدال، وهنرد عليكِ في أقرب وقت."
+            : "Message us on WhatsApp about a piece, a size or an exchange, and we will reply shortly."}
+        </p>
       </header>
 
       <section className="contact-channels" aria-label={ar ? "طرق التواصل" : "Contact channels"}>
-        <article className="channel-card whatsapp-channel">
-          <div className="channel-icon"><MessageCircle aria-hidden="true" /></div>
-          <div>
-            <h2>{ar ? "واتساب" : "WhatsApp"}</h2>
-            <p>{ar ? "اضغطي على الرقم لبدء المحادثة" : "Tap a number to start chatting"}</p>
-          </div>
-          <div className="channel-actions">
-            {whatsappNumbers.map((number) => (
-              <a
-                href={whatsappLink(number, ar ? "السلام عليكم، أريد الاستفسار عن منتج" : "Hello, I have a product question") ?? "#"}
-                target="_blank"
-                rel="noreferrer"
-                dir="ltr"
-                key={number}
-                onClick={() => track("whatsapp_click")}
-              >
-                <MessageCircle size={18} aria-hidden="true" /> {number}
-              </a>
-            ))}
-          </div>
-        </article>
+        {whatsappNumbers.length > 0 && (
+          <article className="channel-card whatsapp-channel">
+            <div className="channel-icon"><MessageCircle aria-hidden="true" /></div>
+            <div>
+              <h2>{ar ? "واتساب" : "WhatsApp"}</h2>
+              <p>{ar ? "اضغطي على الرقم وابدئي المحادثة" : "Tap a number to start chatting"}</p>
+            </div>
+            <div className="channel-actions">
+              {whatsappNumbers.map((number) => (
+                <a
+                  href={whatsappLink(number, ar ? "السلام عليكم، عايزة أسأل عن قطعة" : "Hello, I have a question about a piece") ?? "#"}
+                  target="_blank"
+                  rel="noreferrer"
+                  dir="ltr"
+                  key={number}
+                  onClick={() => track("whatsapp_click", { place: "contact" })}
+                >
+                  <MessageCircle size={18} aria-hidden="true" /> {number}
+                </a>
+              ))}
+            </div>
+          </article>
+        )}
 
-        <article className="channel-card facebook-channel">
-          <div className="channel-icon"><Facebook aria-hidden="true" /></div>
-          <div>
-            <h2>{ar ? "فيسبوك" : "Facebook"}</h2>
-            <p>{ar ? "تابعي الجديد والعروض وتواصلي معنا" : "Follow new arrivals and offers"}</p>
-          </div>
-          <div className="channel-actions">
-            <a href={facebook} target="_blank" rel="noreferrer">
-              <Facebook size={18} aria-hidden="true" />
-              {ar ? "دار الأميرة على فيسبوك" : "Dar Al-Amira on Facebook"}
-            </a>
-          </div>
-        </article>
+        {socials.map(({ key, url, Icon, title, label }) => (
+          <article className={`channel-card ${key}-channel`} key={key}>
+            <div className="channel-icon"><Icon aria-hidden="true" /></div>
+            <div>
+              <h2>{title}</h2>
+              <p>{ar ? "تابعي الجديد والعروض" : "Follow new pieces and offers"}</p>
+            </div>
+            <div className="channel-actions">
+              <a href={url} target="_blank" rel="noreferrer">
+                <Icon size={18} aria-hidden="true" />
+                {label}
+              </a>
+            </div>
+          </article>
+        ))}
+
+        {whatsappNumbers.length === 0 && socials.length === 0 && (
+          <p className="field-hint">{ar ? "طرق التواصل هتظهر هنا قريب." : "Contact details will appear here soon."}</p>
+        )}
       </section>
     </main>
   );

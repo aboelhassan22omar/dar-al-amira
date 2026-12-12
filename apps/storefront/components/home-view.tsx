@@ -252,7 +252,7 @@ export function HomeView({
       <section className="section contact-line">
         <div className="container">
           <h2 className="section-title">{ar ? "محتاجة مساعدة في الاختيار؟" : "Need help choosing?"}</h2>
-          <p>{ar ? "كلمينا على واتساب أو فيسبوك، ونساعدكِ تختاري المقاس واللون." : "Message us on WhatsApp or Facebook."}</p>
+          <p>{ar ? "ابعتيلنا على واتساب، ونساعدكِ تختاري المقاس واللون." : "Message us on WhatsApp."}</p>
           <Link className="btn btn-secondary" href="/contact">
             {ar ? "تواصلي معنا" : "Contact us"} <Arrow size={16} />
           </Link>

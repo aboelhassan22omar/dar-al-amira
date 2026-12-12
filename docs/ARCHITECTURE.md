@@ -14,11 +14,11 @@ PostgreSQL يحفظ الأسعار بقروش صحيحة. Product ↔ Variant �
 
 ## الطلب والدفع
 
-COD adapter هو التنفيذ الافتراضي. checkout يتحقق بـZod، يعيد تحميل السلة والمتغيرات والكوبون والإعدادات، يحسب على الخادم، ويخفض المخزون بشرط `stock >= quantity` داخل transaction Serializable. adapters المستقبلية تنشئ intent خارج transaction ثم تؤكد webhook موقّع idempotent.
+COD adapter هو التنفيذ الافتراضي. checkout يتحقق بـZod، يعيد تحميل السلة والمتغيرات والكوبون والإعدادات، يحسب على الخادم داخل transaction Serializable. المخزون مش بيتعد (صاحب المتجر بيخفي اللون أو المنتج اللي خلص بنفسه)، فالطلب بيترفض بس لو اللون «خلصان» أو المنتج مش نشط. adapters المستقبلية تنشئ intent خارج transaction ثم تؤكد webhook موقّع idempotent.
 
 ## التخزين والبحث
 
-S3 presigned upload صالح خمس دقائق مع allow-list للصور وحد 12MB. ينبغي worker لإنشاء AVIF/WebP/thumbnails وفحص magic bytes قبل الإنتاج. البحث الحالي PostgreSQL ويغطي الاسم والفئات والوسوم والألوان؛ يمكن وضع Meilisearch/OpenSearch خلف contract لاحقًا.
+رفع الصور برابط موقّع صالح خمس دقائق مع allow-list للصور وحد 12MB: S3 لو `S3_BUCKET` متحدد، وإلا ديسك الـAPI (`MEDIA_DIR`) مع فحص magic bytes، والصور بتتعرض على `/media/...`. ينبغي worker لإنشاء AVIF/WebP/thumbnails وفحص magic bytes قبل الإنتاج. البحث الحالي PostgreSQL ويغطي الاسم والفئات والوسوم والألوان؛ يمكن وضع Meilisearch/OpenSearch خلف contract لاحقًا.
 
 ## النشر والمراقبة
 

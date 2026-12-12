@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, Minus, Plus, ShoppingBag, Truck } from "lucide-react";
+import { Heart, MessageCircle, Minus, Plus, ShoppingBag, Truck } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "./cart-context";
@@ -12,7 +12,10 @@ import {
   pick,
   productName,
   sizesForColor,
+  storeWhatsappNumbers,
+  whatsappLink,
 } from "@/lib/display";
+import { siteUrl } from "@/lib/api";
 import type { Product, Variant } from "@/lib/types";
 
 export function ProductDetails({
@@ -51,6 +54,20 @@ export function ProductDetails({
   const soldOutLabel = ar ? "خلصان" : "Sold out";
   const freeThreshold = settings.shipping.freeThreshold;
   const remainingForFree = Math.max(0, freeThreshold - price * quantity);
+  // «اسألي على واتساب»: the message names the piece (and the colour she is looking at) with its link.
+  const askNumber = storeWhatsappNumbers(settings.store)[0];
+  const askLink = askNumber
+    ? whatsappLink(
+        askNumber,
+        [
+          ar ? `السلام عليكم، عايزة أسأل عن: ${product.nameAr}` : `Hello, I have a question about: ${name}`,
+          [color ? colorName(color, locale) : "", variant?.size ?? ""].filter(Boolean).join(" - "),
+          `${siteUrl()}/products/${product.slug}`,
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      )
+    : null;
 
   async function addToCart() {
     if (!variant) return;
@@ -260,6 +277,19 @@ export function ProductDetails({
             : "Save to wishlist"}
       </button>
 
+      {askLink && (
+        <a
+          className="ask-whatsapp"
+          href={askLink}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => track("whatsapp_click", { place: "product", productId: product.id })}
+        >
+          <MessageCircle size={18} aria-hidden="true" />
+          {ar ? "اسألي على واتساب" : "Ask on WhatsApp"}
+        </a>
+      )}
+
       <div className="accordion">
         <details open>
           <summary>{ar ? "الخامة والتفاصيل" : "Fabric & details"}</summary>
@@ -300,11 +330,11 @@ export function ProductDetails({
           </details>
         )}
         <details>
-          <summary>{ar ? "الشحن والاستبدال" : "Shipping & returns"}</summary>
+          <summary>{ar ? "الشحن والاستبدال" : "Shipping & exchanges"}</summary>
           <p>
             {ar
-              ? "تُحسب تكلفة الشحن ومدته حسب المحافظة قبل تأكيد الطلب، وتختاري طريقة الدفع في صفحة الطلب."
-              : "Shipping cost and timing are calculated by governorate before you confirm; you choose how to pay at checkout."}
+              ? "تُحسب تكلفة الشحن ومدته حسب المحافظة قبل تأكيد الطلب، وتختاري طريقة الدفع في صفحة الطلب. الاستبدال وأي سؤال بنتفق عليه على واتساب."
+              : "Shipping cost and timing are calculated by governorate before you confirm; you choose how to pay at checkout. Exchanges and questions are arranged on WhatsApp."}
           </p>
           <Link className="text-link" href="/shipping">
             {ar ? "تفاصيل الشحن" : "Shipping details"}

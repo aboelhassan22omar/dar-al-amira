@@ -23,6 +23,9 @@ importers:
 
   apps/admin:
     dependencies:
+      '@amira/validation':
+        specifier: workspace:*
+        version: link:../../packages/validation
       lucide-react:
         specifier: ^0.542.0
         version: 0.542.0(react@19.1.1)

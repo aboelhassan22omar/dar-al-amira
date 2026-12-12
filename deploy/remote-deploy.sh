@@ -59,11 +59,18 @@ if [ ! -s .env ]; then
       echo "API_IMAGE="
       echo "STOREFRONT_IMAGE="
       echo "ADMIN_IMAGE="
+      # Optional: the new-order notification to Zahzah (marketing). Empty = off.
+      echo "ZAHZAH_ORDER_WEBHOOK_URL="
+      echo "ZAHZAH_ORDER_WEBHOOK_SECRET="
     } > .env.new
   )
   mv .env.new .env
 fi
 chmod 600 .env
+# Optional settings added after the first deploy: written empty (off) when missing, never overwritten.
+for name in ZAHZAH_ORDER_WEBHOOK_URL ZAHZAH_ORDER_WEBHOOK_SECRET; do
+  grep -qE "^$name=" .env || printf '%s=\n' "$name" >> .env
+done
 
 current() { grep -E "^$1=" .env | tail -n1 | cut -d= -f2- || true; }
 set_var() {

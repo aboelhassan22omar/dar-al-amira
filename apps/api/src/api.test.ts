@@ -1,11 +1,12 @@
 /**
  * Integration tests. These run against a real PostgreSQL instance (the one from
  * `docker compose up -d postgres`) with the development seed applied, because the
- * behaviour worth testing here — Serializable checkout, conditional stock
- * decrements, coupon re-validation — only exists in the database.
+ * behaviour worth testing here — Serializable checkout, the owner's sold-out switch,
+ * coupon re-validation — only exists in the database. Stock is not tracked
+ * (owner, 2026-12-11): quantities never block or change anything.
  *
  * Everything the suite creates is namespaced with a timestamp and removed again,
- * and stock touched by a checkout is restored, so the suite can run repeatedly.
+ * so the suite can run repeatedly.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
@@ -87,7 +88,7 @@ describe("public catalogue", () => {
     expect(body.facets.colors.length).toBeGreaterThan(0);
   });
 
-  it("filters by colour and stock together", async () => {
+  it("filters by colour and availability together", async () => {
     const response = await app.inject({
       method: "GET",
       url: "/v1/products?color=plum&inStock=true",
@@ -96,12 +97,12 @@ describe("public catalogue", () => {
     for (const product of body.items)
       expect(
         product.variants.some(
-          (variant: { colorId: string; stock: number }) => variant.stock > 0,
+          (variant: { colorId: string; available: boolean }) => variant.available,
         ),
       ).toBe(true);
   });
 
-  it("exposes sizes, stock state and a price range on the product page", async () => {
+  it("exposes sizes, availability and a price range on the product page", async () => {
     const response = await app.inject({
       method: "GET",
       url: "/v1/products/khimar-layl-plum",
@@ -112,7 +113,8 @@ describe("public catalogue", () => {
     expect(body.product.priceRange.max).toBeGreaterThan(
       body.product.priceRange.min,
     );
-    expect(body.product.variants[0]).toHaveProperty("stockState");
+    expect(body.product.variants[0]).toHaveProperty("available");
+    expect(body.product.variants[0]).not.toHaveProperty("stock");
     expect(body.related.length).toBeGreaterThan(0);
   });
 
@@ -157,29 +159,38 @@ describe("cart", () => {
     expect(body.items[0].maxQuantity).toBeGreaterThan(0);
   });
 
-  it("refuses more than the stock on hand", async () => {
-    // A deliberately scarce variant from the seed: two pieces left.
-    const scarce = await prisma.productVariant.findFirstOrThrow({
-      where: { stock: { gt: 0, lt: 5 }, active: true },
+  it("ignores stock counts and refuses only what the owner marked sold out", async () => {
+    // A stock count of 0 means nothing: the piece can still be ordered.
+    const zero = await prisma.productVariant.findFirstOrThrow({
+      where: { active: true, soldOut: false, product: { status: "ACTIVE" } },
     });
-    const response = await app.inject({
+    await prisma.productVariant.update({ where: { id: zero.id }, data: { stock: 0 } });
+    restoreStock.push({ id: zero.id, stock: zero.stock });
+    const added = await app.inject({
       method: "PUT",
       url: `/v1/carts/${token}/items`,
-      payload: { variantId: scarce.id, quantity: scarce.stock + 1 },
+      payload: { variantId: zero.id, quantity: 5 },
     });
-    expect(response.statusCode).toBe(409);
-    expect(json(response).code).toBe("INSUFFICIENT_STOCK");
+    expect(added.statusCode).toBe(200);
+    await app.inject({
+      method: "PUT",
+      url: `/v1/carts/${token}/items`,
+      payload: { variantId: zero.id, quantity: 0 },
+    });
 
-    const sold = await prisma.productVariant.findFirstOrThrow({
-      where: { stock: 0 },
-    });
-    const outOfStock = await app.inject({
-      method: "PUT",
-      url: `/v1/carts/${token}/items`,
-      payload: { variantId: sold.id, quantity: 1 },
-    });
-    expect(outOfStock.statusCode).toBe(409);
-    expect(json(outOfStock).code).toBe("OUT_OF_STOCK");
+    // The owner's switch is what stops a colour being sold.
+    await prisma.productVariant.update({ where: { id: zero.id }, data: { soldOut: true } });
+    try {
+      const soldOut = await app.inject({
+        method: "PUT",
+        url: `/v1/carts/${token}/items`,
+        payload: { variantId: zero.id, quantity: 1 },
+      });
+      expect(soldOut.statusCode).toBe(409);
+      expect(json(soldOut).code).toBe("SOLD_OUT");
+    } finally {
+      await prisma.productVariant.update({ where: { id: zero.id }, data: { soldOut: false } });
+    }
   });
 
   it("quotes shipping per governorate", async () => {
@@ -229,7 +240,7 @@ describe("cart", () => {
 });
 
 describe("checkout", () => {
-  it("decrements stock, records history and refuses a replay", async () => {
+  it("leaves stock alone, records history and refuses a replay", async () => {
     const product = await prisma.product.findFirstOrThrow({
       where: { slug: "niqab-sukun-navy" },
       include: { variants: { where: { active: true } } },
@@ -266,7 +277,7 @@ describe("checkout", () => {
     const after = await prisma.productVariant.findUniqueOrThrow({
       where: { id: variant.id },
     });
-    expect(after.stock).toBe(variant.stock - 2);
+    expect(after.stock).toBe(variant.stock);
 
     const history = await prisma.orderStatusHistory.findMany({
       where: { orderId: order.orderId },
@@ -363,7 +374,7 @@ describe("admin", () => {
     const body = json(dashboard);
     expect(body.revenueSeries).toHaveLength(7);
     expect(body.ordersTotal).toBeGreaterThan(0);
-    expect(body.lowStockCount).toBeGreaterThanOrEqual(0);
+    expect(body).not.toHaveProperty("lowStockCount");
   });
 
   it("rejects a wrong password with one generic message", async () => {
@@ -480,7 +491,7 @@ describe("admin", () => {
     expect(json(adjusted).variant.state).toBe("low-stock");
   });
 
-  it("walks an order forward and returns stock when cancelled", async () => {
+  it("walks an order forward and cancels it without touching stock", async () => {
     const orderId = createdOrderIds[0]!;
     const before = await prisma.orderItem.findFirstOrThrow({
       where: { orderId },
@@ -521,7 +532,7 @@ describe("admin", () => {
         where: { id: before.variantId },
       })
     ).stock;
-    expect(stockAfter).toBe(stockBefore + before.quantity);
+    expect(stockAfter).toBe(stockBefore);
 
     const terminal = await app.inject({
       method: "PATCH",

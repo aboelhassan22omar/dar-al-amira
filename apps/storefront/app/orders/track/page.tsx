@@ -9,6 +9,7 @@ import {
   formatMoney,
   formatNumber,
   statusLabel,
+  tidyPhoneInput,
 } from "@/lib/display";
 import type { TrackedOrder } from "@/lib/types";
 import { TransferBox } from "@/components/transfer-box";
@@ -86,6 +87,8 @@ export default function TrackOrderPage() {
             dir="ltr"
             inputMode="tel"
             required
+            placeholder="01xxxxxxxxx"
+            onInput={tidyPhoneInput}
             pattern="(?:\+20|0020|0)?1[0125][0-9]{8}"
           />
         </div>

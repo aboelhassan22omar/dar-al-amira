@@ -19,8 +19,9 @@ shipping reaches every governorate of Egypt.
 ## Surfaces
 - Storefront (`apps/storefront`, Next.js): Persuade on the home page, Operate from catalogue to checkout.
 - Admin (`apps/admin`): Operate. Analytics comes next.
-- API (`apps/api`, Fastify + Prisma/Postgres): prices and stock are always read on the server.
+- API (`apps/api`, Fastify + Prisma/Postgres): prices are always read on the server. Stock is not counted:
+  the owner hides a sold-out colour or product herself.
 
 ## Status
-The catalogue in the database is development sample data; the real products, photos and links come from
-the owner. Not deployed yet: production URL and admin URL come after the storefront is approved.
+Live at https://al-amira.aurexis.cc with the owner's real products and photos (`catalog/<slug>`).
+Customers reach the shop on WhatsApp only.

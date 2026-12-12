@@ -1,4 +1,10 @@
-import { deriveBadge, discountPercent, type BadgeKey } from "@amira/commerce";
+import {
+  deriveBadge,
+  discountPercent,
+  sortByColorPreference,
+  sortPhotosByColorPreference,
+  type BadgeKey,
+} from "@amira/commerce";
 import type { Prisma } from "@amira/database";
 
 /**
@@ -112,14 +118,29 @@ export function toColorDto(color: {
 }
 
 export function toProductDto(product: ProductRow): ProductDto {
-  // Each product keeps its own colour order: the order of its photos, which follows the owner's chart
-  // (colours are shared between products, so their global position is another product's order).
-  const colorRank = new Map<string, number>();
-  for (const [index, image] of product.images.entries()) {
-    const colorId = product.variants.find((variant) => variant.id === image.variantId)?.colorId;
-    if (colorId && !colorRank.has(colorId)) colorRank.set(colorId, index);
+  // Calm colours first, loud ones last (owner, 2026-12-12), whatever order the photos were saved in:
+  // the first photo is the cover on cards, the product page, the home page and the share picture.
+  // Within the same rank a product keeps the order of its photos (colours are shared between products,
+  // so their global position is another product's order). Applies to products added in the admin too.
+  const colorOfImage = (image: { variantId: string | null }) => {
+    const color = product.variants.find((variant) => variant.id === image.variantId)?.color;
+    return color ? { key: color.id, nameAr: color.nameAr } : null;
+  };
+  const images = sortPhotosByColorPreference(product.images, colorOfImage);
+  const photoRank = new Map<string, number>();
+  for (const [index, image] of images.entries()) {
+    const color = colorOfImage(image);
+    if (color && !photoRank.has(color.key)) photoRank.set(color.key, index);
   }
-  const rank = (colorId: string | null) => (colorId ? (colorRank.get(colorId) ?? 10_000) : 10_000);
+  const productColors = new Map<string, { id: string; nameAr: string }>();
+  for (const variant of product.variants) if (variant.color) productColors.set(variant.color.id, variant.color);
+  const colorOrder = new Map(
+    sortByColorPreference(
+      [...productColors.values()].sort((a, b) => (photoRank.get(a.id) ?? 10_000) - (photoRank.get(b.id) ?? 10_000)),
+      (color) => color.nameAr,
+    ).map((color, index) => [color.id, index]),
+  );
+  const rank = (colorId: string | null) => (colorId ? (colorOrder.get(colorId) ?? 10_000) : 10_000);
   const ordered = [...product.variants].sort(
     (a, b) => rank(a.colorId) - rank(b.colorId) || a.priceAdjustment - b.priceAdjustment || a.sku.localeCompare(b.sku),
   );
@@ -181,7 +202,7 @@ export function toProductDto(product: ProductRow): ProductDto {
       nameEn: product.category.nameEn,
       accent: product.category.accent,
     },
-    images: product.images.map((image) => ({
+    images: images.map((image) => ({
       id: image.id,
       url: image.url,
       alt: image.alt,

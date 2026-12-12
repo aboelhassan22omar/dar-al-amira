@@ -1,87 +1,17 @@
 [
   {
-    "url": "/products/khimar-malaysian-set/wine.webp",
+    "url": "/products/khimar-malaysian-set/brown.webp",
     "width": 1200,
     "height": 1600,
-    "color": "wine",
-    "alt": "الطقم الماليزي شريطة من قدام، لون نبيتي"
+    "color": "brown",
+    "alt": "الطقم الماليزي شريطة من قدام، لون بني"
   },
   {
-    "url": "/products/khimar-malaysian-set/wine-back.webp",
+    "url": "/products/khimar-malaysian-set/brown-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "wine",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون نبيتي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/black.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "black",
-    "alt": "الطقم الماليزي شريطة من قدام، لون أسود"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/black-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "black",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون أسود"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/lavender.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "lavender",
-    "alt": "الطقم الماليزي شريطة من قدام، لون لافندر"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/lavender-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "lavender",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون لافندر"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/mauve-light.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "mauve-light",
-    "alt": "الطقم الماليزي شريطة من قدام، لون موف فاتح"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/mauve-light-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "mauve-light",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون موف فاتح"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/cashmere.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "cashmere",
-    "alt": "الطقم الماليزي شريطة من قدام، لون كشمير"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/cashmere-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "cashmere",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون كشمير"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/cashmere-dark.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "cashmere-dark",
-    "alt": "الطقم الماليزي شريطة من قدام، لون كشمير غامق"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/cashmere-dark-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "cashmere-dark",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون كشمير غامق"
+    "color": "brown",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون بني"
   },
   {
     "url": "/products/khimar-malaysian-set/cafe-dark.webp",
@@ -126,18 +56,18 @@
     "alt": "الطقم الماليزي شريطة من الضهر، لون هافان"
   },
   {
-    "url": "/products/khimar-malaysian-set/creamy.webp",
+    "url": "/products/khimar-malaysian-set/camel.webp",
     "width": 1200,
     "height": 1600,
-    "color": "creamy",
-    "alt": "الطقم الماليزي شريطة من قدام، لون كريمي"
+    "color": "camel",
+    "alt": "الطقم الماليزي شريطة من قدام، لون جملي"
   },
   {
-    "url": "/products/khimar-malaysian-set/creamy-back.webp",
+    "url": "/products/khimar-malaysian-set/camel-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "creamy",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون كريمي"
+    "color": "camel",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون جملي"
   },
   {
     "url": "/products/khimar-malaysian-set/beige-light.webp",
@@ -154,32 +84,18 @@
     "alt": "الطقم الماليزي شريطة من الضهر، لون بيج فاتح"
   },
   {
-    "url": "/products/khimar-malaysian-set/brown.webp",
+    "url": "/products/khimar-malaysian-set/creamy.webp",
     "width": 1200,
     "height": 1600,
-    "color": "brown",
-    "alt": "الطقم الماليزي شريطة من قدام، لون بني"
+    "color": "creamy",
+    "alt": "الطقم الماليزي شريطة من قدام، لون كريمي"
   },
   {
-    "url": "/products/khimar-malaysian-set/brown-back.webp",
+    "url": "/products/khimar-malaysian-set/creamy-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "brown",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون بني"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/camel.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "camel",
-    "alt": "الطقم الماليزي شريطة من قدام، لون جملي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/camel-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "camel",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون جملي"
+    "color": "creamy",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون كريمي"
   },
   {
     "url": "/products/khimar-malaysian-set/off-white.webp",
@@ -196,102 +112,46 @@
     "alt": "الطقم الماليزي شريطة من الضهر، لون أوف وايت"
   },
   {
-    "url": "/products/khimar-malaysian-set/white.webp",
+    "url": "/products/khimar-malaysian-set/black.webp",
     "width": 1200,
     "height": 1600,
-    "color": "white",
-    "alt": "الطقم الماليزي شريطة من قدام، لون أبيض"
+    "color": "black",
+    "alt": "الطقم الماليزي شريطة من قدام، لون أسود"
   },
   {
-    "url": "/products/khimar-malaysian-set/white-back.webp",
+    "url": "/products/khimar-malaysian-set/black-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "white",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون أبيض"
+    "color": "black",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون أسود"
   },
   {
-    "url": "/products/khimar-malaysian-set/cashmere-light.webp",
+    "url": "/products/khimar-malaysian-set/navy.webp",
     "width": 1200,
     "height": 1600,
-    "color": "cashmere-light",
-    "alt": "الطقم الماليزي شريطة من قدام، لون كشمير فاتح"
+    "color": "navy",
+    "alt": "الطقم الماليزي شريطة من قدام، لون كحلي"
   },
   {
-    "url": "/products/khimar-malaysian-set/cashmere-light-back.webp",
+    "url": "/products/khimar-malaysian-set/navy-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "cashmere-light",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون كشمير فاتح"
+    "color": "navy",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون كحلي"
   },
   {
-    "url": "/products/khimar-malaysian-set/royal-blue.webp",
+    "url": "/products/khimar-malaysian-set/olive.webp",
     "width": 1200,
     "height": 1600,
-    "color": "royal-blue",
-    "alt": "الطقم الماليزي شريطة من قدام، لون زهري"
+    "color": "olive",
+    "alt": "الطقم الماليزي شريطة من قدام، لون زيتي"
   },
   {
-    "url": "/products/khimar-malaysian-set/royal-blue-back.webp",
+    "url": "/products/khimar-malaysian-set/olive-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "royal-blue",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون زهري"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/teal.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "teal",
-    "alt": "الطقم الماليزي شريطة من قدام، لون جنزاري"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/teal-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "teal",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون جنزاري"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/petrol.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "petrol",
-    "alt": "الطقم الماليزي شريطة من قدام، لون بترولي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/petrol-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "petrol",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون بترولي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/sky-blue.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "sky-blue",
-    "alt": "الطقم الماليزي شريطة من قدام، لون سماوي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/sky-blue-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "sky-blue",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون سماوي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/mauve-dark.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "mauve-dark",
-    "alt": "الطقم الماليزي شريطة من قدام، لون موف غامق"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/mauve-dark-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "mauve-dark",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون موف غامق"
+    "color": "olive",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون زيتي"
   },
   {
     "url": "/products/khimar-malaysian-set/olive-green.webp",
@@ -306,6 +166,20 @@
     "height": 1600,
     "color": "olive-green",
     "alt": "الطقم الماليزي شريطة من الضهر، لون زيتوني"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/royal-green.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "royal-green",
+    "alt": "الطقم الماليزي شريطة من قدام، لون أخضر ملكي"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/royal-green-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "royal-green",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون أخضر ملكي"
   },
   {
     "url": "/products/khimar-malaysian-set/grey.webp",
@@ -336,6 +210,174 @@
     "alt": "الطقم الماليزي شريطة من الضهر، لون رصاصي فاتح"
   },
   {
+    "url": "/products/khimar-malaysian-set/mauve-dark.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "mauve-dark",
+    "alt": "الطقم الماليزي شريطة من قدام، لون موف غامق"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/mauve-dark-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "mauve-dark",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون موف غامق"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/mauve-light.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "mauve-light",
+    "alt": "الطقم الماليزي شريطة من قدام، لون موف فاتح"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/mauve-light-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "mauve-light",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون موف فاتح"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/cashmere-dark.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "cashmere-dark",
+    "alt": "الطقم الماليزي شريطة من قدام، لون كشمير غامق"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/cashmere-dark-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "cashmere-dark",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون كشمير غامق"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/white.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "white",
+    "alt": "الطقم الماليزي شريطة من قدام، لون أبيض"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/white-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "white",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون أبيض"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/teal.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "teal",
+    "alt": "الطقم الماليزي شريطة من قدام، لون جنزاري"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/teal-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "teal",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون جنزاري"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/petrol.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "petrol",
+    "alt": "الطقم الماليزي شريطة من قدام، لون بترولي"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/petrol-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "petrol",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون بترولي"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/wine.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "wine",
+    "alt": "الطقم الماليزي شريطة من قدام، لون نبيتي"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/wine-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "wine",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون نبيتي"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/lavender.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "lavender",
+    "alt": "الطقم الماليزي شريطة من قدام، لون لافندر"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/lavender-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "lavender",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون لافندر"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/cashmere.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "cashmere",
+    "alt": "الطقم الماليزي شريطة من قدام، لون كشمير"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/cashmere-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "cashmere",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون كشمير"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/cashmere-light.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "cashmere-light",
+    "alt": "الطقم الماليزي شريطة من قدام، لون كشمير فاتح"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/cashmere-light-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "cashmere-light",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون كشمير فاتح"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/royal-blue.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "royal-blue",
+    "alt": "الطقم الماليزي شريطة من قدام، لون زهري"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/royal-blue-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "royal-blue",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون زهري"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/sky-blue.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "sky-blue",
+    "alt": "الطقم الماليزي شريطة من قدام، لون سماوي"
+  },
+  {
+    "url": "/products/khimar-malaysian-set/sky-blue-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "sky-blue",
+    "alt": "الطقم الماليزي شريطة من الضهر، لون سماوي"
+  },
+  {
     "url": "/products/khimar-malaysian-set/baby-blue.webp",
     "width": 1200,
     "height": 1600,
@@ -362,47 +404,5 @@
     "height": 1600,
     "color": "mint",
     "alt": "الطقم الماليزي شريطة من الضهر، لون منت"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/navy.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "navy",
-    "alt": "الطقم الماليزي شريطة من قدام، لون كحلي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/navy-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "navy",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون كحلي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/royal-green.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "royal-green",
-    "alt": "الطقم الماليزي شريطة من قدام، لون أخضر ملكي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/royal-green-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "royal-green",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون أخضر ملكي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/olive.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "olive",
-    "alt": "الطقم الماليزي شريطة من قدام، لون زيتي"
-  },
-  {
-    "url": "/products/khimar-malaysian-set/olive-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "olive",
-    "alt": "الطقم الماليزي شريطة من الضهر، لون زيتي"
   }
 ]

@@ -11,6 +11,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { PrismaClient, ProductStatus } from "@prisma/client";
+// Plain TypeScript with no imports, shared with the API: the owner's colour order (calm first).
+import { sortByColorPreference, sortPhotosByColorPreference } from "../../commerce/src/colors";
 
 type Spec = {
   slug: string;
@@ -29,17 +31,36 @@ type Spec = {
   featured?: boolean;
   /** Hidden from the store until the owner sends what is missing (a price, for example). */
   draft?: boolean;
-  stockPerVariant: number;
+  /** Ignored: stock is not tracked (owner, 2026-12-11). Older product.json files may still carry it. */
+  stockPerVariant?: number;
   options: { label: string | null; skuSuffix: string; priceAdjustment: number }[];
   colors: { internalName: string; nameAr: string; nameEn?: string; hex: string }[];
+  /**
+   * Source photos (file names in photos/, without extension) that carry another shop's watermark
+   * («الحور العين», «المحجبات مول»…): kept as references for the generated photos, never shown on the store.
+   */
+  watermarked?: string[];
 };
 type Photo = { url: string; width: number; height: number; color: string | null; alt: string };
 
 const folder = path.resolve(process.argv.slice(2).find((arg) => !arg.startsWith("--")) ?? "");
 const spec = JSON.parse(readFileSync(path.join(folder, "product.json"), "utf8")) as Spec;
 const manifestPath = path.resolve(folder, "../../apps/storefront/public/products", spec.slug, "manifest.json");
-const photos = JSON.parse(readFileSync(manifestPath, "utf8")) as Photo[];
-if (!photos.length) throw new Error(`No processed photos in ${manifestPath}`);
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Photo[];
+if (!manifest.length) throw new Error(`No processed photos in ${manifestPath}`);
+// Another shop's watermark never reaches the store (owner, 2026-12-12).
+const watermarked = new Set(spec.watermarked ?? []);
+const foreign = manifest.find((photo) => watermarked.has(path.basename(photo.url).replace(/\.[^.]+$/, "")));
+if (foreign) throw new Error(`${foreign.url} carries another shop's watermark (product.json "watermarked") and must not be in the store`);
+// Calm colours first, loud ones last (owner, 2026-12-12): the first photo is the product's cover.
+const colorName = new Map(spec.colors.map((color) => [color.internalName, color.nameAr]));
+const photos = sortPhotosByColorPreference(manifest, (photo) =>
+  photo.color ? { key: photo.color, nameAr: colorName.get(photo.color) ?? null } : null,
+);
+const colors = sortByColorPreference(spec.colors, (color) => color.nameAr);
+// Chroma-key sources (_CHROMA_SOURCE_*_DO_NOT_UPLOAD*) are working files, never store photos.
+const unshippable = photos.find((photo) => /_CHROMA_SOURCE_|DO_NOT_UPLOAD/.test(photo.url));
+if (unshippable) throw new Error(`${unshippable.url} is a chroma-key source and must not be in the store`);
 
 const db = new PrismaClient();
 
@@ -55,7 +76,7 @@ async function main() {
   if (!category) throw new Error(`Category "${spec.category}" does not exist`);
 
   const colorIds = new Map<string, string>();
-  for (const [position, color] of spec.colors.entries()) {
+  for (const [position, color] of colors.entries()) {
     const row = await db.color.upsert({
       where: { internalName: color.internalName },
       update: { nameAr: color.nameAr, nameEn: color.nameEn ?? null, hex: color.hex },
@@ -92,7 +113,7 @@ async function main() {
   const inSpec: string[] = [];
   // A product without options (one price, like a set) gets one variant per colour.
   const options = spec.options.length ? spec.options : [{ label: null as string | null, skuSuffix: "STD", priceAdjustment: 0 }];
-  for (const color of spec.colors)
+  for (const color of colors)
     for (const option of options) {
       const sku = `${spec.sku}-${color.internalName.toUpperCase()}-${option.skuSuffix}`;
       inSpec.push(sku);
@@ -105,7 +126,7 @@ async function main() {
           size: option.label,
           sku,
           priceAdjustment: option.priceAdjustment,
-          stock: spec.stockPerVariant,
+          // No stock count: the owner hides a sold-out colour (or the product) herself in the admin.
         },
       });
       if (!variantByColor.has(color.internalName)) variantByColor.set(color.internalName, variant.id);

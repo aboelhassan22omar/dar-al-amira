@@ -1,6 +1,6 @@
 # Production on the server (/opt/dar-al-amira). Images come from GHCR, built by .github/workflows/cd.yml.
 # Every port listens on the server itself only; the host nginx publishes:
-#   https://al-amira.aurexis.cc   -> storefront, and /v1/ -> api
+#   https://al-amira.aurexis.cc   -> storefront, and /v1/ and /media/ (product photos) -> api
 #   https://mtue2oarbo.aurexis.cc   -> admin (an address nobody would guess, never indexed)
 # Settings and secrets are in .env next to this file (made on the first deploy by deploy/remote-deploy.sh).
 name: dar-al-amira
@@ -61,8 +61,16 @@ services:
       <<: *api-environment
       # Used once, when there is no admin account yet; after that she changes it from the admin.
       ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-}
+      # Product photos uploaded from the admin: no S3 account, they stay on their own volume and are
+      # served at https://<store>/media/... (nginx passes /media/ to the API).
+      MEDIA_DIR: /data/media
+      PUBLIC_API_URL: https://${STORE_DOMAIN}
+      # New-order notification to the marketing system (Zahzah). Empty = off.
+      ZAHZAH_ORDER_WEBHOOK_URL: ${ZAHZAH_ORDER_WEBHOOK_URL:-}
+      ZAHZAH_ORDER_WEBHOOK_SECRET: ${ZAHZAH_ORDER_WEBHOOK_SECRET:-}
     volumes:
       - payment_proofs:/data/uploads
+      - product_media:/data/media
     depends_on:
       db-init:
         condition: service_completed_successfully
@@ -116,3 +124,4 @@ services:
 volumes:
   postgres_data:
   payment_proofs:
+  product_media:

@@ -22,6 +22,11 @@ out_dir = folder.parent.parent / "apps" / "storefront" / "public" / "products" /
 out_dir.mkdir(parents=True, exist_ok=True)
 
 
+def never_shipped(name: str) -> bool:
+    """Chroma-key sources (_CHROMA_SOURCE_*_DO_NOT_UPLOAD*) only feed generate-photos.mjs: never the store."""
+    return name.startswith("_CHROMA_SOURCE_") or "DO_NOT_UPLOAD" in name
+
+
 def find(stem: str, sub: str = "photos") -> Path:
     for ext in ("jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG"):
         candidate = folder / sub / f"{stem}.{ext}"
@@ -43,8 +48,15 @@ def hide(image: Image.Image, box: list[int]) -> Image.Image:
     return image
 
 
+# Source photos with another shop's watermark (owner, 2026-12-12): references only, never the store.
+watermarked = set(spec.get("watermarked", []))
+
 manifest = []
 for photo in spec["photos"]:
+    if never_shipped(photo["file"]):
+        raise SystemExit(f"{photo['file']} is a chroma-key source and is never put in the store")
+    if photo["file"] in watermarked:
+        raise SystemExit(f"{photo['file']} carries another shop's watermark and is never put in the store")
     source = find(photo["file"], photo.get("dir", "photos"))
     image = ImageOps.exif_transpose(Image.open(source)).convert("RGB")
     for box in photo.get("hide", []):

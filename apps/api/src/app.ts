@@ -16,6 +16,7 @@ import { registerCartRoutes } from "./routes/cart.js";
 import { registerCatalogRoutes } from "./routes/catalog.js";
 import { registerCheckoutRoutes } from "./routes/checkout.js";
 import { registerHealthRoutes } from "./routes/health.js";
+import { registerMediaRoutes } from "./routes/media.js";
 import { registerOrderRoutes } from "./routes/orders.js";
 import { registerReviewRoutes } from "./routes/reviews.js";
 
@@ -118,6 +119,7 @@ export async function buildApp(
   await registerCartRoutes(app);
   await registerCheckoutRoutes(app);
   await registerOrderRoutes(app);
+  await registerMediaRoutes(app);
   await registerReviewRoutes(app);
   await registerAnalyticsRoutes(app);
   await registerAdminAuthRoutes(app);

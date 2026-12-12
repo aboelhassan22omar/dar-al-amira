@@ -7,6 +7,14 @@
 export const publicApiBase =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4100";
 
+/**
+ * The store's own public address (sitemap, robots, canonical links). STOREFRONT_URL is set where the
+ * server runs; NEXT_PUBLIC_STOREFRONT_URL is written into the build, so a page rendered without the
+ * runtime variable still names the real domain, never localhost.
+ */
+export const siteUrl = () =>
+  (process.env.STOREFRONT_URL || process.env.NEXT_PUBLIC_STOREFRONT_URL || "http://localhost:3000").replace(/\/$/, "");
+
 const serverApiBase =
   process.env.API_INTERNAL_URL ?? process.env.API_URL ?? publicApiBase;
 

@@ -7,7 +7,6 @@ import {
   ClipboardList,
   PackageCheck,
   PackagePlus,
-  PackageX,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -23,7 +22,6 @@ type DashboardData = {
   pending: number;
   inFulfilment: number;
   transfersToReview: number;
-  lowStockCount: number;
   revenueSeries: Array<{ date: string; total: number }>;
   recentOrders: Array<{
     id: string;
@@ -120,13 +118,6 @@ export default function Dashboard() {
           count: data.inFulfilment,
           label: "طلبات متأكدة ولسه ماتشحنتش",
           none: "مفيش طلبات مستنية شحن",
-        },
-        {
-          href: "/products",
-          icon: PackageX,
-          count: data.lowStockCount,
-          label: "مقاسات قربت تخلص أو خلصت",
-          none: "المخزون كويس",
         },
       ]
     : [];

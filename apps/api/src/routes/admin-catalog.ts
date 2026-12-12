@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { productSuggestions, stockState } from "@amira/commerce";
+import { productSuggestions, sortByColorPreference, stockState } from "@amira/commerce";
 import { prisma, ProductStatus, type Prisma } from "@amira/database";
 import { createStorage } from "@amira/storage";
 import {
@@ -44,7 +44,20 @@ const toAdminProduct = (product: AdminProductRow) => ({
       variant.active && stockState(variant.stock, variant.lowStockThreshold) !== "in-stock",
   ).length,
   soldCount: product._count.orderItems,
+  /** The product's colours in the order the store shows them (calm first, owner 2026-12-12). */
+  colorOrder: storeColorOrder(product),
 });
+
+/** Colour ids in the store's order: by the product's photos, then calm colours first, loud ones last. */
+function storeColorOrder(product: AdminProductRow): string[] {
+  const colors = new Map<string, { id: string; nameAr: string }>();
+  for (const image of product.images) {
+    const color = product.variants.find((variant) => variant.id === image.variantId)?.color;
+    if (color && !colors.has(color.id)) colors.set(color.id, color);
+  }
+  for (const variant of product.variants) if (variant.color && !colors.has(variant.color.id)) colors.set(variant.color.id, variant.color);
+  return sortByColorPreference([...colors.values()], (color) => color.nameAr).map((color) => color.id);
+}
 
 export async function registerAdminCatalogRoutes(app: FastifyInstance) {
   /* ------------------------------------------------------------- products */
@@ -636,7 +649,8 @@ export async function registerAdminCatalogRoutes(app: FastifyInstance) {
       orderBy: { position: "asc" },
       include: { _count: { select: { variants: true } } },
     });
-    return { colors };
+    // The admin's colour pickers list calm colours first, like the store (owner, 2026-12-12).
+    return { colors: sortByColorPreference(colors, (color) => color.nameAr) };
   });
 
   app.post("/v1/admin/colors", async (request, reply) => {
@@ -801,8 +815,9 @@ export async function registerAdminCatalogRoutes(app: FastifyInstance) {
   });
 
   /**
-   * Uploads go straight from the browser to object storage with a short-lived
-   * signed URL; the API validates type and size but never proxies the bytes.
+   * Uploads go straight from the browser to a short-lived signed URL: the S3 bucket when one is
+   * configured, otherwise the API's own disk (routes/media.ts). Type and size are checked here and
+   * again when the bytes arrive.
    */
   app.post("/v1/admin/media/upload-url", async (request) => {
     await requireRole(request, MANAGERS);

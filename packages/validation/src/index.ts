@@ -1,13 +1,18 @@
 import { z } from "zod";
+import { toLatinDigits } from "./phone";
+
+export * from "./phone";
 
 /**
  * Every request contract the storefront, the admin app and the API share lives
  * here, so a field can only drift in one place. Money is always integer piastres.
  */
 
+/** Typed the Egyptian way (01xxxxxxxxx); Arabic-Indic digits, spaces and dashes are tidied first. */
 export const egyptianPhone = z
   .string()
   .trim()
+  .overwrite((value) => toLatinDigits(value).replace(/[\s-]/g, ""))
   .regex(/^(?:\+20|0020|0)?1[0125]\d{8}$/, "أدخلي رقم هاتف مصريًا صحيحًا");
 
 export const money = z.number().int().nonnegative();
@@ -384,9 +389,13 @@ export const storeSettingsSchema = z.object({
   /** Contact channels stay empty until the owner confirms a verified number. */
   whatsapp: z.string().trim().max(20).default(""),
   whatsappSecondary: z.string().trim().max(20).default(""),
+  /** Kept for old saved settings; WhatsApp is the only contact channel (owner, 2026-12-11), so nothing shows it. */
   phone: z.string().trim().max(20).default(""),
   email: z.string().trim().max(160).default(""),
   facebook: z.string().trim().max(300).default(""),
+  /** Optional: shown in the footer and on the contact page only when set. */
+  instagram: z.string().trim().max(300).default(""),
+  tiktok: z.string().trim().max(300).default(""),
 });
 
 export const announcementSettingsSchema = z.object({

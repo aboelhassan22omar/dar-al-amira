@@ -1,5 +1,19 @@
 [
   {
+    "url": "/products/khimar-triangular-set/brown.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "brown",
+    "alt": "الطقم المثلث خمار ونقاب من قدام، لون بني"
+  },
+  {
+    "url": "/products/khimar-triangular-set/brown-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "brown",
+    "alt": "الطقم المثلث من الضهر، لون بني"
+  },
+  {
     "url": "/products/khimar-triangular-set/cafe.webp",
     "width": 1200,
     "height": 1600,
@@ -14,18 +28,60 @@
     "alt": "الطقم المثلث من الضهر، لون كافيه"
   },
   {
-    "url": "/products/khimar-triangular-set/grey.webp",
+    "url": "/products/khimar-triangular-set/light-cafe.webp",
     "width": 1200,
     "height": 1600,
-    "color": "grey",
-    "alt": "الطقم المثلث خمار ونقاب من قدام، لون رمادي"
+    "color": "light-cafe",
+    "alt": "الطقم المثلث خمار ونقاب من قدام، لون كافيه فاتح"
   },
   {
-    "url": "/products/khimar-triangular-set/grey-back.webp",
+    "url": "/products/khimar-triangular-set/light-cafe-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "grey",
-    "alt": "الطقم المثلث من الضهر، لون رمادي"
+    "color": "light-cafe",
+    "alt": "الطقم المثلث من الضهر، لون كافيه فاتح"
+  },
+  {
+    "url": "/products/khimar-triangular-set/beige.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "beige",
+    "alt": "الطقم المثلث خمار ونقاب من قدام، لون بيج"
+  },
+  {
+    "url": "/products/khimar-triangular-set/beige-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "beige",
+    "alt": "الطقم المثلث من الضهر، لون بيج"
+  },
+  {
+    "url": "/products/khimar-triangular-set/creamy.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "creamy",
+    "alt": "الطقم المثلث خمار ونقاب من قدام، لون كريمي"
+  },
+  {
+    "url": "/products/khimar-triangular-set/creamy-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "creamy",
+    "alt": "الطقم المثلث من الضهر، لون كريمي"
+  },
+  {
+    "url": "/products/khimar-triangular-set/black.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "black",
+    "alt": "الطقم المثلث خمار ونقاب من قدام، لون أسود"
+  },
+  {
+    "url": "/products/khimar-triangular-set/black-back.webp",
+    "width": 1200,
+    "height": 1600,
+    "color": "black",
+    "alt": "الطقم المثلث من الضهر، لون أسود"
   },
   {
     "url": "/products/khimar-triangular-set/navy.webp",
@@ -56,48 +112,6 @@
     "alt": "الطقم المثلث من الضهر، لون زيتي"
   },
   {
-    "url": "/products/khimar-triangular-set/creamy.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "creamy",
-    "alt": "الطقم المثلث خمار ونقاب من قدام، لون كريمي"
-  },
-  {
-    "url": "/products/khimar-triangular-set/creamy-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "creamy",
-    "alt": "الطقم المثلث من الضهر، لون كريمي"
-  },
-  {
-    "url": "/products/khimar-triangular-set/wine.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "wine",
-    "alt": "الطقم المثلث خمار ونقاب من قدام، لون نبيتي"
-  },
-  {
-    "url": "/products/khimar-triangular-set/wine-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "wine",
-    "alt": "الطقم المثلث من الضهر، لون نبيتي"
-  },
-  {
-    "url": "/products/khimar-triangular-set/black.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "black",
-    "alt": "الطقم المثلث خمار ونقاب من قدام، لون أسود"
-  },
-  {
-    "url": "/products/khimar-triangular-set/black-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "black",
-    "alt": "الطقم المثلث من الضهر، لون أسود"
-  },
-  {
     "url": "/products/khimar-triangular-set/royal-green.webp",
     "width": 1200,
     "height": 1600,
@@ -112,18 +126,18 @@
     "alt": "الطقم المثلث من الضهر، لون أخضر ملكي"
   },
   {
-    "url": "/products/khimar-triangular-set/lavender.webp",
+    "url": "/products/khimar-triangular-set/grey.webp",
     "width": 1200,
     "height": 1600,
-    "color": "lavender",
-    "alt": "الطقم المثلث خمار ونقاب من قدام، لون لافندر"
+    "color": "grey",
+    "alt": "الطقم المثلث خمار ونقاب من قدام، لون رمادي"
   },
   {
-    "url": "/products/khimar-triangular-set/lavender-back.webp",
+    "url": "/products/khimar-triangular-set/grey-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "lavender",
-    "alt": "الطقم المثلث من الضهر، لون لافندر"
+    "color": "grey",
+    "alt": "الطقم المثلث من الضهر، لون رمادي"
   },
   {
     "url": "/products/khimar-triangular-set/white.webp",
@@ -140,45 +154,31 @@
     "alt": "الطقم المثلث من الضهر، لون أبيض"
   },
   {
-    "url": "/products/khimar-triangular-set/brown.webp",
+    "url": "/products/khimar-triangular-set/wine.webp",
     "width": 1200,
     "height": 1600,
-    "color": "brown",
-    "alt": "الطقم المثلث خمار ونقاب من قدام، لون بني"
+    "color": "wine",
+    "alt": "الطقم المثلث خمار ونقاب من قدام، لون نبيتي"
   },
   {
-    "url": "/products/khimar-triangular-set/brown-back.webp",
+    "url": "/products/khimar-triangular-set/wine-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "brown",
-    "alt": "الطقم المثلث من الضهر، لون بني"
+    "color": "wine",
+    "alt": "الطقم المثلث من الضهر، لون نبيتي"
   },
   {
-    "url": "/products/khimar-triangular-set/beige.webp",
+    "url": "/products/khimar-triangular-set/lavender.webp",
     "width": 1200,
     "height": 1600,
-    "color": "beige",
-    "alt": "الطقم المثلث خمار ونقاب من قدام، لون بيج"
+    "color": "lavender",
+    "alt": "الطقم المثلث خمار ونقاب من قدام، لون لافندر"
   },
   {
-    "url": "/products/khimar-triangular-set/beige-back.webp",
+    "url": "/products/khimar-triangular-set/lavender-back.webp",
     "width": 1200,
     "height": 1600,
-    "color": "beige",
-    "alt": "الطقم المثلث من الضهر، لون بيج"
-  },
-  {
-    "url": "/products/khimar-triangular-set/light-cafe.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "light-cafe",
-    "alt": "الطقم المثلث خمار ونقاب من قدام، لون كافيه فاتح"
-  },
-  {
-    "url": "/products/khimar-triangular-set/light-cafe-back.webp",
-    "width": 1200,
-    "height": 1600,
-    "color": "light-cafe",
-    "alt": "الطقم المثلث من الضهر، لون كافيه فاتح"
+    "color": "lavender",
+    "alt": "الطقم المثلث من الضهر، لون لافندر"
   }
 ]

@@ -18,116 +18,13 @@
   ],
   "price": 39000,
   "featured": true,
-  "stockPerVariant": 20,
   "options": [],
   "colors": [
-    {
-      "internalName": "royal-green",
-      "nameAr": "أخضر ملكي",
-      "nameEn": "Royal green",
-      "hex": "#115152"
-    },
-    {
-      "internalName": "black",
-      "nameAr": "أسود",
-      "nameEn": "Black",
-      "hex": "#242224"
-    },
-    {
-      "internalName": "lead-grey",
-      "nameAr": "رصاصي",
-      "nameEn": "Lead grey",
-      "hex": "#657289"
-    },
-    {
-      "internalName": "creamy",
-      "nameAr": "كريمي",
-      "nameEn": "Cream",
-      "hex": "#e0d0ca"
-    },
-    {
-      "internalName": "navy",
-      "nameAr": "كحلي",
-      "nameEn": "Navy",
-      "hex": "#1e2b50"
-    },
-    {
-      "internalName": "baby-blue",
-      "nameAr": "بيبي بلو",
-      "nameEn": "Baby blue",
-      "hex": "#aad5f7"
-    },
-    {
-      "internalName": "oudi",
-      "nameAr": "عودي",
-      "nameEn": "Oud brown",
-      "hex": "#aa5e50"
-    },
-    {
-      "internalName": "lavender",
-      "nameAr": "لافندر",
-      "nameEn": "Lavender",
-      "hex": "#9b7497"
-    },
-    {
-      "internalName": "olive",
-      "nameAr": "زيتي",
-      "nameEn": "Olive",
-      "hex": "#393525"
-    },
-    {
-      "internalName": "cashmere",
-      "nameAr": "كشمير",
-      "nameEn": "Cashmere",
-      "hex": "#ac6474"
-    },
     {
       "internalName": "brown",
       "nameAr": "بني",
       "nameEn": "Brown",
       "hex": "#5e372a"
-    },
-    {
-      "internalName": "petrol",
-      "nameAr": "بترولي",
-      "nameEn": "Petrol",
-      "hex": "#5482b7"
-    },
-    {
-      "internalName": "off-white",
-      "nameAr": "أوف وايت",
-      "nameEn": "Off-white",
-      "hex": "#eef0ec"
-    },
-    {
-      "internalName": "cocoa",
-      "nameAr": "كاكاوي",
-      "nameEn": "Cocoa",
-      "hex": "#6f5d5a"
-    },
-    {
-      "internalName": "royal-blue",
-      "nameAr": "زهري",
-      "nameEn": "Royal blue",
-      "hex": "#16348e"
-    },
-    {
-      "internalName": "white",
-      "nameAr": "أبيض",
-      "nameEn": "White",
-      "hex": "#f6f7f9"
-    },
-    {
-      "internalName": "grey",
-      "nameAr": "رمادي",
-      "nameEn": "Grey",
-      "hex": "#5f6272"
-    },
-    {
-      "internalName": "camel",
-      "nameAr": "جملي",
-      "nameEn": "Camel",
-      "hex": "#815441"
     },
     {
       "internalName": "dark-brown",
@@ -136,28 +33,130 @@
       "hex": "#342220"
     },
     {
-      "internalName": "beige",
-      "nameAr": "بيج",
-      "nameEn": "Beige",
-      "hex": "#e9e1df"
-    },
-    {
       "internalName": "cafe",
       "nameAr": "كافيه",
       "nameEn": "Café",
       "hex": "#826960"
     },
     {
-      "internalName": "mint",
-      "nameAr": "منت",
-      "nameEn": "Mint",
-      "hex": "#8abdbd"
+      "internalName": "cocoa",
+      "nameAr": "كاكاوي",
+      "nameEn": "Cocoa",
+      "hex": "#6f5d5a"
+    },
+    {
+      "internalName": "camel",
+      "nameAr": "جملي",
+      "nameEn": "Camel",
+      "hex": "#815441"
+    },
+    {
+      "internalName": "oudi",
+      "nameAr": "عودي",
+      "nameEn": "Oud brown",
+      "hex": "#aa5e50"
+    },
+    {
+      "internalName": "beige",
+      "nameAr": "بيج",
+      "nameEn": "Beige",
+      "hex": "#e9e1df"
+    },
+    {
+      "internalName": "creamy",
+      "nameAr": "كريمي",
+      "nameEn": "Cream",
+      "hex": "#e0d0ca"
+    },
+    {
+      "internalName": "off-white",
+      "nameAr": "أوف وايت",
+      "nameEn": "Off-white",
+      "hex": "#eef0ec"
+    },
+    {
+      "internalName": "black",
+      "nameAr": "أسود",
+      "nameEn": "Black",
+      "hex": "#242224"
+    },
+    {
+      "internalName": "navy",
+      "nameAr": "كحلي",
+      "nameEn": "Navy",
+      "hex": "#1e2b50"
+    },
+    {
+      "internalName": "olive",
+      "nameAr": "زيتي",
+      "nameEn": "Olive",
+      "hex": "#393525"
+    },
+    {
+      "internalName": "royal-green",
+      "nameAr": "أخضر ملكي",
+      "nameEn": "Royal green",
+      "hex": "#115152"
+    },
+    {
+      "internalName": "grey",
+      "nameAr": "رمادي",
+      "nameEn": "Grey",
+      "hex": "#5f6272"
+    },
+    {
+      "internalName": "lead-grey",
+      "nameAr": "رصاصي",
+      "nameEn": "Lead grey",
+      "hex": "#657289"
     },
     {
       "internalName": "mauve-dark",
       "nameAr": "موف غامق",
       "nameEn": "Dark mauve",
       "hex": "#351f49"
+    },
+    {
+      "internalName": "petrol",
+      "nameAr": "بترولي",
+      "nameEn": "Petrol",
+      "hex": "#5482b7"
+    },
+    {
+      "internalName": "white",
+      "nameAr": "أبيض",
+      "nameEn": "White",
+      "hex": "#f6f7f9"
+    },
+    {
+      "internalName": "baby-blue",
+      "nameAr": "بيبي بلو",
+      "nameEn": "Baby blue",
+      "hex": "#aad5f7"
+    },
+    {
+      "internalName": "lavender",
+      "nameAr": "لافندر",
+      "nameEn": "Lavender",
+      "hex": "#9b7497"
+    },
+    {
+      "internalName": "cashmere",
+      "nameAr": "كشمير",
+      "nameEn": "Cashmere",
+      "hex": "#ac6474"
+    },
+    {
+      "internalName": "royal-blue",
+      "nameAr": "زهري",
+      "nameEn": "Royal blue",
+      "hex": "#16348e"
+    },
+    {
+      "internalName": "mint",
+      "nameAr": "منت",
+      "nameEn": "Mint",
+      "hex": "#8abdbd"
     },
     {
       "internalName": "turquoise",
@@ -167,126 +166,6 @@
     }
   ],
   "photos": [
-    {
-      "file": "royal-green",
-      "dir": "generated",
-      "color": "royal-green",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون أخضر ملكي"
-    },
-    {
-      "file": "royal-green-back",
-      "dir": "generated",
-      "color": "royal-green",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون أخضر ملكي"
-    },
-    {
-      "file": "black",
-      "dir": "generated",
-      "color": "black",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون أسود"
-    },
-    {
-      "file": "black-back",
-      "dir": "generated",
-      "color": "black",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون أسود"
-    },
-    {
-      "file": "lead-grey",
-      "dir": "generated",
-      "color": "lead-grey",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون رصاصي"
-    },
-    {
-      "file": "lead-grey-back",
-      "dir": "generated",
-      "color": "lead-grey",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون رصاصي"
-    },
-    {
-      "file": "creamy",
-      "dir": "generated",
-      "color": "creamy",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون كريمي"
-    },
-    {
-      "file": "creamy-back",
-      "dir": "generated",
-      "color": "creamy",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون كريمي"
-    },
-    {
-      "file": "navy",
-      "dir": "generated",
-      "color": "navy",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون كحلي"
-    },
-    {
-      "file": "navy-back",
-      "dir": "generated",
-      "color": "navy",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون كحلي"
-    },
-    {
-      "file": "baby-blue",
-      "dir": "generated",
-      "color": "baby-blue",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون بيبي بلو"
-    },
-    {
-      "file": "baby-blue-back",
-      "dir": "generated",
-      "color": "baby-blue",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون بيبي بلو"
-    },
-    {
-      "file": "oudi",
-      "dir": "generated",
-      "color": "oudi",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون عودي"
-    },
-    {
-      "file": "oudi-back",
-      "dir": "generated",
-      "color": "oudi",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون عودي"
-    },
-    {
-      "file": "lavender",
-      "dir": "generated",
-      "color": "lavender",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون لافندر"
-    },
-    {
-      "file": "lavender-back",
-      "dir": "generated",
-      "color": "lavender",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون لافندر"
-    },
-    {
-      "file": "olive",
-      "dir": "generated",
-      "color": "olive",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون زيتي"
-    },
-    {
-      "file": "olive-back",
-      "dir": "generated",
-      "color": "olive",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون زيتي"
-    },
-    {
-      "file": "cashmere",
-      "dir": "generated",
-      "color": "cashmere",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون كشمير"
-    },
-    {
-      "file": "cashmere-back",
-      "dir": "generated",
-      "color": "cashmere",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون كشمير"
-    },
     {
       "file": "brown",
       "dir": "generated",
@@ -298,90 +177,6 @@
       "dir": "generated",
       "color": "brown",
       "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون بني"
-    },
-    {
-      "file": "petrol",
-      "dir": "generated",
-      "color": "petrol",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون بترولي"
-    },
-    {
-      "file": "petrol-back",
-      "dir": "generated",
-      "color": "petrol",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون بترولي"
-    },
-    {
-      "file": "off-white",
-      "dir": "generated",
-      "color": "off-white",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون أوف وايت"
-    },
-    {
-      "file": "off-white-back",
-      "dir": "generated",
-      "color": "off-white",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون أوف وايت"
-    },
-    {
-      "file": "cocoa",
-      "dir": "generated",
-      "color": "cocoa",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون كاكاوي"
-    },
-    {
-      "file": "cocoa-back",
-      "dir": "generated",
-      "color": "cocoa",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون كاكاوي"
-    },
-    {
-      "file": "royal-blue",
-      "dir": "generated",
-      "color": "royal-blue",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون زهري"
-    },
-    {
-      "file": "royal-blue-back",
-      "dir": "generated",
-      "color": "royal-blue",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون زهري"
-    },
-    {
-      "file": "white",
-      "dir": "generated",
-      "color": "white",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون أبيض"
-    },
-    {
-      "file": "white-back",
-      "dir": "generated",
-      "color": "white",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون أبيض"
-    },
-    {
-      "file": "grey",
-      "dir": "generated",
-      "color": "grey",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون رمادي"
-    },
-    {
-      "file": "grey-back",
-      "dir": "generated",
-      "color": "grey",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون رمادي"
-    },
-    {
-      "file": "camel",
-      "dir": "generated",
-      "color": "camel",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون جملي"
-    },
-    {
-      "file": "camel-back",
-      "dir": "generated",
-      "color": "camel",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون جملي"
     },
     {
       "file": "dark-brown",
@@ -396,18 +191,6 @@
       "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون بني غامق"
     },
     {
-      "file": "beige",
-      "dir": "generated",
-      "color": "beige",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون بيج"
-    },
-    {
-      "file": "beige-back",
-      "dir": "generated",
-      "color": "beige",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون بيج"
-    },
-    {
       "file": "cafe",
       "dir": "generated",
       "color": "cafe",
@@ -420,16 +203,148 @@
       "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون كافيه"
     },
     {
-      "file": "mint",
+      "file": "cocoa",
       "dir": "generated",
-      "color": "mint",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون منت"
+      "color": "cocoa",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون كاكاوي"
     },
     {
-      "file": "mint-back",
+      "file": "cocoa-back",
       "dir": "generated",
-      "color": "mint",
-      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون منت"
+      "color": "cocoa",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون كاكاوي"
+    },
+    {
+      "file": "camel",
+      "dir": "generated",
+      "color": "camel",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون جملي"
+    },
+    {
+      "file": "camel-back",
+      "dir": "generated",
+      "color": "camel",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون جملي"
+    },
+    {
+      "file": "oudi",
+      "dir": "generated",
+      "color": "oudi",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون عودي"
+    },
+    {
+      "file": "oudi-back",
+      "dir": "generated",
+      "color": "oudi",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون عودي"
+    },
+    {
+      "file": "beige",
+      "dir": "generated",
+      "color": "beige",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون بيج"
+    },
+    {
+      "file": "beige-back",
+      "dir": "generated",
+      "color": "beige",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون بيج"
+    },
+    {
+      "file": "creamy",
+      "dir": "generated",
+      "color": "creamy",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون كريمي"
+    },
+    {
+      "file": "creamy-back",
+      "dir": "generated",
+      "color": "creamy",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون كريمي"
+    },
+    {
+      "file": "off-white",
+      "dir": "generated",
+      "color": "off-white",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون أوف وايت"
+    },
+    {
+      "file": "off-white-back",
+      "dir": "generated",
+      "color": "off-white",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون أوف وايت"
+    },
+    {
+      "file": "black",
+      "dir": "generated",
+      "color": "black",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون أسود"
+    },
+    {
+      "file": "black-back",
+      "dir": "generated",
+      "color": "black",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون أسود"
+    },
+    {
+      "file": "navy",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون كحلي"
+    },
+    {
+      "file": "navy-back",
+      "dir": "generated",
+      "color": "navy",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون كحلي"
+    },
+    {
+      "file": "olive",
+      "dir": "generated",
+      "color": "olive",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون زيتي"
+    },
+    {
+      "file": "olive-back",
+      "dir": "generated",
+      "color": "olive",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون زيتي"
+    },
+    {
+      "file": "royal-green",
+      "dir": "generated",
+      "color": "royal-green",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون أخضر ملكي"
+    },
+    {
+      "file": "royal-green-back",
+      "dir": "generated",
+      "color": "royal-green",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون أخضر ملكي"
+    },
+    {
+      "file": "grey",
+      "dir": "generated",
+      "color": "grey",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون رمادي"
+    },
+    {
+      "file": "grey-back",
+      "dir": "generated",
+      "color": "grey",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون رمادي"
+    },
+    {
+      "file": "lead-grey",
+      "dir": "generated",
+      "color": "lead-grey",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون رصاصي"
+    },
+    {
+      "file": "lead-grey-back",
+      "dir": "generated",
+      "color": "lead-grey",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون رصاصي"
     },
     {
       "file": "mauve-dark",
@@ -444,6 +359,90 @@
       "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون موف غامق"
     },
     {
+      "file": "petrol",
+      "dir": "generated",
+      "color": "petrol",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون بترولي"
+    },
+    {
+      "file": "petrol-back",
+      "dir": "generated",
+      "color": "petrol",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون بترولي"
+    },
+    {
+      "file": "white",
+      "dir": "generated",
+      "color": "white",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون أبيض"
+    },
+    {
+      "file": "white-back",
+      "dir": "generated",
+      "color": "white",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون أبيض"
+    },
+    {
+      "file": "baby-blue",
+      "dir": "generated",
+      "color": "baby-blue",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون بيبي بلو"
+    },
+    {
+      "file": "baby-blue-back",
+      "dir": "generated",
+      "color": "baby-blue",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون بيبي بلو"
+    },
+    {
+      "file": "lavender",
+      "dir": "generated",
+      "color": "lavender",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون لافندر"
+    },
+    {
+      "file": "lavender-back",
+      "dir": "generated",
+      "color": "lavender",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون لافندر"
+    },
+    {
+      "file": "cashmere",
+      "dir": "generated",
+      "color": "cashmere",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون كشمير"
+    },
+    {
+      "file": "cashmere-back",
+      "dir": "generated",
+      "color": "cashmere",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون كشمير"
+    },
+    {
+      "file": "royal-blue",
+      "dir": "generated",
+      "color": "royal-blue",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون زهري"
+    },
+    {
+      "file": "royal-blue-back",
+      "dir": "generated",
+      "color": "royal-blue",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون زهري"
+    },
+    {
+      "file": "mint",
+      "dir": "generated",
+      "color": "mint",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من قدام، لون منت"
+    },
+    {
+      "file": "mint-back",
+      "dir": "generated",
+      "color": "mint",
+      "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون منت"
+    },
+    {
       "file": "turquoise",
       "dir": "generated",
       "color": "turquoise",
@@ -455,5 +454,11 @@
       "color": "turquoise",
       "alt": "طقم الطرحة بدون دبابيس (النينجا) من الضهر، لون تركواز"
     }
+  ],
+  "watermarked": [
+    "1-front-navy",
+    "2-front-blue",
+    "3-front-brown",
+    "4-back-brown"
   ]
 }

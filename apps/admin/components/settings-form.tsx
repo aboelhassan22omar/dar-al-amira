@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, MessageCircle, Plus, Save, Trash2, Truck, Wallet } from "lucide-react";
+import { normalizeEgyptianMobile } from "@amira/validation/phone";
 
 type Zone = {
   id: string;
@@ -37,16 +38,18 @@ const initial = {
     vodafoneCash: { enabled: false, fee: 0, number: "" },
     instapay: { enabled: false, fee: 0, address: "" },
   } as Record<PayKey, { enabled: boolean; fee: number; number?: string; address?: string }>,
+  // Empty until the saved settings arrive: nothing made up here can ever be saved over the real ones.
   store: {
-    whatsapp: "201000000000",
+    whatsapp: "",
     whatsappSecondary: "",
-    phone: "201000000000",
-    facebook: "https://facebook.com/mohajabat.alamira",
-  },
+    facebook: "",
+    instagram: "",
+    tiktok: "",
+  } as Record<string, string>,
   announcement: {
-    active: true,
-    textAr: "شحن مجاني للطلبات المختارة",
-    textEn: "Free shipping on selected orders",
+    active: false,
+    textAr: "",
+    textEn: "",
   },
   shipping: {
     defaultRate: 6500,
@@ -82,8 +85,19 @@ const initial = {
   },
 };
 
+/** The contact fields; WhatsApp is the only way customers reach the shop (owner, 2026-12-11). */
+const CONTACT_FIELDS: { key: string; label: string; placeholder: string; phone?: boolean }[] = [
+  { key: "whatsapp", label: "رقم واتساب الأساسي", placeholder: "01027106957", phone: true },
+  { key: "whatsappSecondary", label: "رقم واتساب تاني (لو فيه)", placeholder: "01xxxxxxxxx", phone: true },
+  { key: "facebook", label: "رابط صفحة فيسبوك", placeholder: "https://www.facebook.com/..." },
+  { key: "instagram", label: "رابط إنستجرام (لو فيه)", placeholder: "https://www.instagram.com/..." },
+  { key: "tiktok", label: "رابط تيك توك (لو فيه)", placeholder: "https://www.tiktok.com/@..." },
+];
+
 export function SettingsForm() {
   const [data, setData] = useState(initial);
+  // Saving stays off until the saved settings are loaded, so the empty form never overwrites them.
+  const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">(
     "idle",
   );
@@ -94,14 +108,15 @@ export function SettingsForm() {
       .then((response) => (response.ok ? response.json() : Promise.reject()))
       .then((responseBody) => {
         const saved = responseBody.settings ?? responseBody;
-        return setData((current) => ({
+        setData((current) => ({
           store: { ...current.store, ...saved.store },
           announcement: { ...current.announcement, ...saved.announcement },
           shipping: { ...current.shipping, ...saved.shipping },
           payment: { ...current.payment, ...saved.payment },
         }));
+        setLoaded(true);
       })
-      .catch(() => undefined);
+      .catch(() => setStatus("error"));
   }, [api]);
 
   const updateZone = (id: string, patch: Partial<Zone>) =>
@@ -115,7 +130,13 @@ export function SettingsForm() {
       },
     }));
 
+  // A number that is not an Egyptian mobile would make a WhatsApp button that opens nothing.
+  const badNumbers = CONTACT_FIELDS.filter(
+    (field) => field.phone && data.store[field.key]?.trim() && !normalizeEgyptianMobile(data.store[field.key]),
+  );
+
   async function save() {
+    if (!loaded || badNumbers.length) return;
     setStatus("saving");
     try {
       const response = await fetch(`${api}/v1/admin/settings`, {
@@ -137,59 +158,32 @@ export function SettingsForm() {
         <h2>
           <MessageCircle size={19} /> التواصل
         </h2>
+        <small className="table-sub">
+          اكتبي رقم الموبايل زي ما بتكتبيه عادي، مثلًا 01027106957 (من غير +20). أي رابط فاضي مش هيظهر في المتجر.
+        </small>
         <div className="settings-columns">
-          <label className="field">
-            <span>رقم واتساب الأساسي</span>
-            <input
-              dir="ltr"
-              value={data.store.whatsapp}
-              onChange={(e) =>
-                setData({
-                  ...data,
-                  store: { ...data.store, whatsapp: e.target.value },
-                })
-              }
-            />
-          </label>
-          <label className="field">
-            <span>رقم واتساب إضافي</span>
-            <input
-              dir="ltr"
-              value={data.store.whatsappSecondary}
-              onChange={(e) =>
-                setData({
-                  ...data,
-                  store: { ...data.store, whatsappSecondary: e.target.value },
-                })
-              }
-            />
-          </label>
-          <label className="field">
-            <span>رقم الاتصال</span>
-            <input
-              dir="ltr"
-              value={data.store.phone}
-              onChange={(e) =>
-                setData({
-                  ...data,
-                  store: { ...data.store, phone: e.target.value },
-                })
-              }
-            />
-          </label>
-          <label className="field">
-            <span>رابط صفحة فيسبوك</span>
-            <input
-              dir="ltr"
-              value={data.store.facebook}
-              onChange={(e) =>
-                setData({
-                  ...data,
-                  store: { ...data.store, facebook: e.target.value },
-                })
-              }
-            />
-          </label>
+          {CONTACT_FIELDS.map((field) => {
+            const invalid = badNumbers.includes(field);
+            return (
+              <label className="field" key={field.key}>
+                <span>{field.label}</span>
+                <input
+                  dir="ltr"
+                  inputMode={field.phone ? "tel" : "url"}
+                  placeholder={field.placeholder}
+                  aria-invalid={invalid}
+                  value={data.store[field.key] ?? ""}
+                  onChange={(e) =>
+                    setData({
+                      ...data,
+                      store: { ...data.store, [field.key]: e.target.value },
+                    })
+                  }
+                />
+                {invalid && <small className="form-error">الرقم ده مش رقم موبايل مصري، راجعيه (مثلًا 01027106957)</small>}
+              </label>
+            );
+          })}
         </div>
       </section>
 
@@ -419,7 +413,11 @@ export function SettingsForm() {
               <Check size={17} /> تم حفظ كل التغييرات
             </>
           ) : status === "error" ? (
-            "تعذر الحفظ — تأكدي من تسجيل الدخول وتشغيل الخادم"
+            loaded ? "تعذر الحفظ — تأكدي من تسجيل الدخول وتشغيل الخادم" : "الإعدادات ماتحمّلتش، حدّثي الصفحة وجرّبي تاني"
+          ) : badNumbers.length ? (
+            "راجعي رقم الواتساب الأول"
+          ) : !loaded ? (
+            "بتتحمّل الإعدادات…"
           ) : (
             "التغييرات تُطبّق على الطلبات الجديدة فور حفظها"
           )}
@@ -427,7 +425,7 @@ export function SettingsForm() {
         <button
           className="btn btn-primary"
           onClick={save}
-          disabled={status === "saving"}
+          disabled={!loaded || status === "saving" || badNumbers.length > 0}
         >
           <Save size={17} />{" "}
           {status === "saving" ? "جارٍ الحفظ..." : "حفظ الإعدادات"}

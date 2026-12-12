@@ -1,6 +1,5 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { stockState } from "@amira/commerce";
 import { OrderStatus, PaymentStatus, prisma, ReviewStatus, type Prisma } from "@amira/database";
 import { paginationSchema } from "@amira/validation";
 import { requireAdmin } from "../lib/session.js";
@@ -33,7 +32,6 @@ export async function registerAdminInsightRoutes(app: FastifyInstance) {
       pending,
       preparing,
       recent,
-      lowStock,
       pendingReviews,
       topProducts,
       visitorsToday,
@@ -71,12 +69,6 @@ export async function registerAdminInsightRoutes(app: FastifyInstance) {
           createdAt: true,
         },
       }),
-      prisma.productVariant.findMany({
-        where: { active: true },
-        include: { product: { select: { nameAr: true, slug: true } }, color: true },
-        orderBy: { stock: "asc" },
-        take: 40,
-      }),
       prisma.review.count({ where: { status: ReviewStatus.PENDING } }),
       prisma.orderItem.groupBy({
         by: ["productId", "nameSnapshot"],
@@ -112,20 +104,6 @@ export async function registerAdminInsightRoutes(app: FastifyInstance) {
       if (byDay.has(key)) byDay.set(key, (byDay.get(key) ?? 0) + order.total);
     }
 
-    const lowStockRows = lowStock
-      .map((variant) => ({
-        variantId: variant.id,
-        sku: variant.sku,
-        size: variant.size,
-        stock: variant.stock,
-        state: stockState(variant.stock, variant.lowStockThreshold),
-        product: variant.product,
-        color: variant.color
-          ? { nameAr: variant.color.nameAr, hex: variant.color.hex }
-          : null,
-      }))
-      .filter((row) => row.state !== "in-stock");
-
     return {
       revenueToday: todayAgg._sum?.total ?? 0,
       ordersToday: todayAgg._count,
@@ -142,8 +120,7 @@ export async function registerAdminInsightRoutes(app: FastifyInstance) {
         ...order,
         createdAt: order.createdAt.toISOString(),
       })),
-      lowStock: lowStockRows.slice(0, 8),
-      lowStockCount: lowStockRows.length,
+      // No stock counts (owner, 2026-12-11): she hides a sold-out colour or product herself.
       topProducts: topProducts.map((row) => ({
         productId: row.productId,
         name: row.nameSnapshot,

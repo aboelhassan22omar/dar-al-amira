@@ -42,7 +42,7 @@ export async function registerOrderRoutes(app: FastifyInstance) {
       if (order.paymentStatus === "PAID")
         return reply.status(400).send({ error: "الطلب ده اتأكد دفعه خلاص.", code: "ALREADY_PAID" });
       if (order.status === "CANCELLED" || order.status === "RETURNED")
-        return reply.status(400).send({ error: "الطلب ده اتلغى. كلّمينا على واتساب لو محتاجة حاجة.", code: "ORDER_CLOSED" });
+        return reply.status(400).send({ error: "الطلب ده اتلغى. ابعتيلنا على واتساب لو محتاجة حاجة.", code: "ORDER_CLOSED" });
       const body = request.body;
       const stored = Buffer.isBuffer(body)
         ? await saveProof(order.id, String(request.headers["content-type"] ?? "").split(";")[0] ?? "", body)
