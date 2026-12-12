@@ -16,6 +16,11 @@
 * {
   box-sizing: border-box;
 }
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
 body {
   margin: 0;
   background: var(--bg);
@@ -156,12 +161,17 @@ body {
   min-width: 8px;
 }
 .table-wrap {
-  overflow: auto;
+  /* Up and down only (owner, 2026-12-12): tables fit the page, no sideways scrollbar. */
+  overflow: visible;
 }
 .table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 680px;
+  min-width: 0;
+}
+.table th,
+.table td {
+  overflow-wrap: anywhere;
 }
 .table th,
 .table td {
@@ -551,7 +561,8 @@ body {
   }
   .steps {
     display: flex;
-    overflow: auto;
+    flex-wrap: wrap;
+    overflow: visible;
     position: static;
   }
   .settings-columns {
@@ -1153,7 +1164,7 @@ body {
   text-decoration: none;
 }
 .ov-orders {
-  min-width: 560px;
+  min-width: 0;
 }
 .ov-order-link {
   color: var(--accent);
