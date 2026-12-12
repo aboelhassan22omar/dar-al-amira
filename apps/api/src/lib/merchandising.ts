@@ -1,4 +1,5 @@
-/**
+/** Deployed with the product-rank migration (202612120001_product_rank).
+ *
  * The order customers see the pieces in, on every list (owner, 2026-12-12: "what can sell the most
  * comes first, not the plain veil"): the owner's rank (Product.position, set per product in
  * catalog/<slug>/product.json), and real sales once the store has enough orders
