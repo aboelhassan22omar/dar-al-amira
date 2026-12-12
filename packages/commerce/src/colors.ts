@@ -58,13 +58,29 @@ export const normalizeColorName = (name: string) =>
     .replace(/ة/g, "ه")
     .replace(/\s+/g, " ");
 
+/**
+ * Each piece opens on a different calm colour, so the shop doesn't look like one brown wall
+ * (owner, 2026-12-12). A piece not listed here opens on its first calm colour. The colour must be
+ * one the piece really comes in; if it isn't, the normal order applies.
+ */
+export const COVER_COLOR_BY_SLUG: Readonly<Record<string, string>> = {
+  "khimar-french-mudarraj": "كافيه",
+  "khimar-malaysian-set": "بني",
+  "khimar-triangular-set": "كحلي",
+  "ninja-pinless-set": "أخضر ملكي",
+  "royal-giant-cape": "رصاصي",
+};
+
+export const coverColorFor = (slug: string | null | undefined) => (slug ? COVER_COLOR_BY_SLUG[slug] : undefined);
+
 const calmRank = new Map<string, number>(CALM_COLOR_ORDER.map((name, index) => [normalizeColorName(name), index]));
 const loud = new Set<string>(LOUD_COLORS.map(normalizeColorName));
 
 /** Rank used for sorting only: calm colours by the owner's list, then unknown names, then loud ones. */
-export function colorPreferenceRank(nameAr: string | null | undefined): number {
+export function colorPreferenceRank(nameAr: string | null | undefined, cover?: string | null): number {
   if (!nameAr) return 1_000;
   const name = normalizeColorName(nameAr);
+  if (cover && name === normalizeColorName(cover)) return -1;
   const calm = calmRank.get(name);
   if (calm !== undefined) return calm;
   return loud.has(name) ? 2_000 : 1_000;
@@ -76,9 +92,13 @@ export const isLoudColor = (nameAr: string | null | undefined) => colorPreferenc
  * Sorts colours (or anything carrying one) into the owner's order. Stable: colours the list does not
  * know keep their relative order after the known calm ones, and loud colours come last, also in order.
  */
-export function sortByColorPreference<T>(items: readonly T[], nameOf: (item: T) => string | null | undefined): T[] {
+export function sortByColorPreference<T>(
+  items: readonly T[],
+  nameOf: (item: T) => string | null | undefined,
+  cover?: string | null,
+): T[] {
   return items
-    .map((item, index) => ({ item, index, rank: colorPreferenceRank(nameOf(item)) }))
+    .map((item, index) => ({ item, index, rank: colorPreferenceRank(nameOf(item), cover) }))
     .sort((a, b) => a.rank - b.rank || a.index - b.index)
     .map((entry) => entry.item);
 }
@@ -92,6 +112,7 @@ export function sortByColorPreference<T>(items: readonly T[], nameOf: (item: T) 
 export function sortPhotosByColorPreference<T>(
   photos: readonly T[],
   colorOf: (photo: T) => { key: string; nameAr: string | null | undefined } | null | undefined,
+  cover?: string | null,
 ): T[] {
   const firstSeen = new Map<string, number>();
   photos.forEach((photo, index) => {
@@ -105,7 +126,7 @@ export function sortPhotosByColorPreference<T>(
     )
     .sort(
       (a, b) =>
-        colorPreferenceRank(a.color.nameAr) - colorPreferenceRank(b.color.nameAr) ||
+        colorPreferenceRank(a.color.nameAr, cover) - colorPreferenceRank(b.color.nameAr, cover) ||
         firstSeen.get(a.color.key)! - firstSeen.get(b.color.key)! ||
         a.index - b.index,
     );

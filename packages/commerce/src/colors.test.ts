@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { colorPreferenceRank, isLoudColor, sortByColorPreference, sortPhotosByColorPreference } from "./colors";
+import { COVER_COLOR_BY_SLUG, colorPreferenceRank, coverColorFor, isLoudColor, sortByColorPreference, sortPhotosByColorPreference } from "./colors";
 
 describe("colour order (owner, 2026-12-12)", () => {
   it("puts calm colours first in the owner's order, unknown names next, loud colours last", () => {
@@ -48,5 +48,17 @@ describe("colour order (owner, 2026-12-12)", () => {
       "wine",
       "wine-back",
     ]);
+  });
+});
+
+describe("cover colour per product", () => {
+  it("opens each listed piece on its own calm colour, and ignores a colour the piece lacks", () => {
+    const colors = ["بني", "كافيه", "كحلي", "نبيتي"].map((nameAr) => ({ nameAr }));
+    expect(sortByColorPreference(colors, (c) => c.nameAr, coverColorFor("khimar-triangular-set"))[0]?.nameAr).toBe("كحلي");
+    expect(sortByColorPreference(colors, (c) => c.nameAr, coverColorFor("khimar-french-mudarraj"))[0]?.nameAr).toBe("كافيه");
+    expect(sortByColorPreference(colors, (c) => c.nameAr, coverColorFor("ninja-pinless-set"))[0]?.nameAr).toBe("بني");
+    expect(sortByColorPreference(colors, (c) => c.nameAr, coverColorFor("unknown"))[0]?.nameAr).toBe("بني");
+    const covers = Object.values(COVER_COLOR_BY_SLUG);
+    expect(new Set(covers).size).toBe(covers.length);
   });
 });

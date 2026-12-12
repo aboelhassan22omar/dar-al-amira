@@ -3,6 +3,7 @@ import {
   discountPercent,
   sortByColorPreference,
   sortPhotosByColorPreference,
+  coverColorFor,
   type BadgeKey,
 } from "@amira/commerce";
 import type { Prisma } from "@amira/database";
@@ -126,7 +127,8 @@ export function toProductDto(product: ProductRow): ProductDto {
     const color = product.variants.find((variant) => variant.id === image.variantId)?.color;
     return color ? { key: color.id, nameAr: color.nameAr } : null;
   };
-  const images = sortPhotosByColorPreference(product.images, colorOfImage);
+  const cover = coverColorFor(product.slug);
+  const images = sortPhotosByColorPreference(product.images, colorOfImage, cover);
   const photoRank = new Map<string, number>();
   for (const [index, image] of images.entries()) {
     const color = colorOfImage(image);
@@ -138,6 +140,7 @@ export function toProductDto(product: ProductRow): ProductDto {
     sortByColorPreference(
       [...productColors.values()].sort((a, b) => (photoRank.get(a.id) ?? 10_000) - (photoRank.get(b.id) ?? 10_000)),
       (color) => color.nameAr,
+      cover,
     ).map((color, index) => [color.id, index]),
   );
   const rank = (colorId: string | null) => (colorId ? (colorOrder.get(colorId) ?? 10_000) : 10_000);

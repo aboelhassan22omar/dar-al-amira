@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { PrismaClient, ProductStatus } from "@prisma/client";
 // Plain TypeScript with no imports, shared with the API: the owner's colour order (calm first).
-import { sortByColorPreference, sortPhotosByColorPreference } from "../../commerce/src/colors";
+import { coverColorFor, sortByColorPreference, sortPhotosByColorPreference } from "../../commerce/src/colors";
 
 type Spec = {
   slug: string;
@@ -56,8 +56,9 @@ if (foreign) throw new Error(`${foreign.url} carries another shop's watermark (p
 const colorName = new Map(spec.colors.map((color) => [color.internalName, color.nameAr]));
 const photos = sortPhotosByColorPreference(manifest, (photo) =>
   photo.color ? { key: photo.color, nameAr: colorName.get(photo.color) ?? null } : null,
+  coverColorFor(spec.slug),
 );
-const colors = sortByColorPreference(spec.colors, (color) => color.nameAr);
+const colors = sortByColorPreference(spec.colors, (color) => color.nameAr, coverColorFor(spec.slug));
 // Chroma-key sources (_CHROMA_SOURCE_*_DO_NOT_UPLOAD*) are working files, never store photos.
 const unshippable = photos.find((photo) => /_CHROMA_SOURCE_|DO_NOT_UPLOAD/.test(photo.url));
 if (unshippable) throw new Error(`${unshippable.url} is a chroma-key source and must not be in the store`);

@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { rankRecommendations, sortByColorPreference, sortPhotosByColorPreference } from "@amira/commerce";
+import { coverColorFor, rankRecommendations, sortByColorPreference, sortPhotosByColorPreference } from "@amira/commerce";
 import {
   prisma,
   ProductStatus,
@@ -90,6 +90,7 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
           where: { ...activeProducts, categoryId: category.id },
           orderBy: [{ featured: "desc" }, { position: "asc" }, { publishedAt: "asc" }],
           select: {
+            slug: true,
             images: {
               orderBy: { position: "asc" },
               take: 60,
@@ -105,6 +106,7 @@ export async function registerCatalogRoutes(app: FastifyInstance) {
         image.variant?.active && image.variant.color
           ? { key: image.variant.color.id, nameAr: image.variant.color.nameAr }
           : null,
+        coverColorFor(cover?.slug),
       ),
     );
 
