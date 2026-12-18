@@ -44,8 +44,8 @@ export default function CheckoutPage() {
   const methods = (
     [
       payment.cod && { id: "cod", fee: payment.cod.fee, Icon: Banknote, title: "الدفع عند الاستلام", hint: "تدفعي لمندوب الشحن لما الطلب يوصل." },
-      payment.vodafoneCash && { id: "vodafone_cash", fee: payment.vodafoneCash.fee, Icon: Smartphone, title: "فودافون كاش", hint: "تحوّلي المبلغ وترفعي صورة التحويل بعد الطلب." },
-      payment.instapay && { id: "instapay", fee: payment.instapay.fee, Icon: Zap, title: "إنستاباي", hint: "تحوّلي المبلغ وترفعي صورة التحويل بعد الطلب." },
+      payment.vodafoneCash && { id: "vodafone_cash", fee: payment.vodafoneCash.fee, Icon: Smartphone, title: "فودافون كاش أو محفظة", hint: "بعد الطلب هنفتحلك التحويل بالرقم والمبلغ جاهزين، تأكدي بالرقم السري وترفعي صورة التحويل." },
+      payment.instapay && { id: "instapay", fee: payment.instapay.fee, Icon: Zap, title: "إنستاباي", hint: "بعد الطلب هتلاقي الرقم والمبلغ جاهزين للنسخ، تحوّلي وترفعي صورة التحويل." },
     ] as const
   ).filter(Boolean) as Array<{ id: PaymentMethod; fee: number; Icon: typeof Banknote; title: string; hint: string }>;
   const [method, setMethod] = useState<PaymentMethod>("cod");
@@ -411,12 +411,10 @@ export default function CheckoutPage() {
               </span>
             )}
           </div>
-          {priced && quote.zoneName && quote.minDays && quote.maxDays && (
+          {/* The region only: no delivery days are promised (owner, 2026-12-18). */}
+          {priced && quote.zoneName && (
             <p className="shipping-hint">
-              <Truck size={15} /> {quote.zoneName} —{" "}
-              {ar
-                ? `${quote.minDays} إلى ${quote.maxDays} أيام عمل`
-                : `${quote.minDays}–${quote.maxDays} working days`}
+              <Truck size={15} /> {quote.zoneName}
             </p>
           )}
           {fee > 0 && (

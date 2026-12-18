@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { islamicContent } from "@amira/content";
 import { ProductReviews } from "./product-reviews";
 import { RelatedRail } from "./related-rail";
 import { useEffect, useMemo, useState } from "react";
@@ -24,6 +25,8 @@ const firstOpenSize = (product: ProductPayload["product"], colorId: string | nul
   const options = sizesForColor(product, colorId);
   return options.find((entry) => variantFor(product, colorId, entry)?.available) ?? options[0];
 };
+
+const jameel = islamicContent.find((item) => item.id === "allah-jameel");
 
 export function ProductPageShell({
   product,
@@ -177,6 +180,15 @@ export function ProductPageShell({
           />
         </div>
 
+        {/* A quiet line of the Sunnah between the piece and what follows (owner, 2026-12-18): apart
+            from the price, the buttons and the photos. */}
+        {jameel && (
+          <p className="hadith-band" dir="rtl" lang="ar">
+            <span className="glass-pill">
+              قال رسول الله ﷺ: «{jameel.arabic}»<small>رواه مسلم</small>
+            </span>
+          </p>
+        )}
         <ProductReviews slug={product.slug} reviews={reviews} rating={rating} />
         <RelatedRail products={related} />
       </div>

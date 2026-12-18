@@ -78,13 +78,6 @@ export function CheckoutSuccess({ order }: { order: string | undefined }) {
         </p>
       )}
 
-      <p className="field-hint">
-        {ar ? "تقدري تتابعي طلبكِ أو ترفعي صورة التحويل في أي وقت من " : "Follow your order or upload a transfer any time from "}
-        <Link className="text-link" href="/orders/track">
-          {ar ? "صفحة تتبّع الطلب" : "the tracking page"}
-        </Link>
-        .
-      </p>
 
       {askLink && (
         <a

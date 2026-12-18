@@ -27,13 +27,13 @@
     },
     "instapay": {
       "fee": 0,
-      "address": "",
-      "enabled": false
+      "address": "01024066401",
+      "enabled": true
     },
     "vodafoneCash": {
       "fee": 0,
-      "number": "",
-      "enabled": false
+      "number": "01032984950",
+      "enabled": true
     }
   },
   "seo": {
@@ -209,9 +209,9 @@
     "phone": "01027106957",
     "nameEn": "Dar Al-Amira",
     "currency": "EGP",
-    "facebook": "https://www.facebook.com/share/1CPtoaaukm/",
-    "instagram": "",
-    "tiktok": "",
+    "facebook": "https://www.facebook.com/share/1DnJU9GDdx/",
+    "instagram": "https://www.instagram.com/mohgabat511",
+    "tiktok": "https://www.tiktok.com/@_elmo7gabat_",
     "whatsapp": "01027106957",
     "whatsappSecondary": ""
   }

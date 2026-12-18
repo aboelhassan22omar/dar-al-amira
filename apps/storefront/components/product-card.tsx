@@ -43,15 +43,9 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
             <ProductVisual src={single.url} alt={name} tintable={single.tintable} loading={eager ? "eager" : "lazy"} />
           )}
         </Link>
-        <button
-          className="icon-btn heart"
-          aria-label={ar ? `${wished ? "إزالة" : "إضافة"} ${name} ${wished ? "من" : "إلى"} المفضلة` : `${wished ? "Remove" : "Save"} ${name}`}
-          aria-pressed={wished}
-          onClick={() => toggleWishlist(product.id, name)}
-        >
-          <Heart size={18} fill={wished ? "currentColor" : "none"} />
-        </button>
       </div>
+      {/* The heart sits beside the name, not on the photo, where the arch top hid it (owner, 2026-12-18). */}
+      <div className="product-foot">
       <Link href={href} className="product-info" tabIndex={-1}>
         <h3 className="product-name">{name}</h3>
         <div className="price">
@@ -75,6 +69,15 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
           </span>
         )}
       </Link>
+      <button
+        className="icon-btn heart"
+        aria-label={ar ? `${wished ? "إزالة" : "إضافة"} ${name} ${wished ? "من" : "إلى"} المفضلة` : `${wished ? "Remove" : "Save"} ${name}`}
+        aria-pressed={wished}
+        onClick={() => toggleWishlist(product.id, name)}
+      >
+        <Heart size={18} fill={wished ? "currentColor" : "none"} />
+      </button>
+      </div>
     </article>
   );
 }

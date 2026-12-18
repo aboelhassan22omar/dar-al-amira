@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Heart, Moon, Search, ShoppingBag, Sun } from "lucide-react";
+import { Heart, Search, ShoppingBag } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
 import { OfferBar } from "./offer-bar";
 import { useCart } from "./cart-context";
@@ -11,10 +11,13 @@ import { useStorefront } from "./storefront-provider";
 import { pick } from "@/lib/display";
 import type { Category } from "@/lib/types";
 
-/** A maison header: the name in the middle, the categories under it, the bag and saved pieces at the side. */
+/**
+ * The palace header (owner, 2026-12-18): one floating glass pill with the name and crown, the categories,
+ * and the search, saved pieces and bag. It frosts a little more once the page moves under it.
+ */
 export function Header({ categories }: { categories: Category[] }) {
   const { count, added } = useCart();
-  const { locale, setLocale, wishlist, settings, toggleTheme } = useStorefront();
+  const { locale, setLocale, wishlist, settings } = useStorefront();
   const path = usePathname();
   const ar = locale === "ar";
   const announcement = settings.announcement;
@@ -52,23 +55,48 @@ export function Header({ categories }: { categories: Category[] }) {
       {announcement.active && (announcement.textAr || announcement.textEn) && (
         <div className="announcement">{pick(locale, announcement.textAr, announcement.textEn)}</div>
       )}
-      <header className="site-header" ref={header}>
-        <div className="container header-top">
-          <div className="header-side">
+      <header className="site-header palace-header" ref={header}>
+        <div className="container header-pill">
+          <Link className="brand-logo" href="/" aria-label={`${settings.store.name}، الصفحة الرئيسية`}>
+            <BrandLogo />
+          </Link>
+          <nav className="desktop-nav" aria-label={ar ? "الأقسام" : "Categories"}>
+            <div className="nav-row">
+              <Link href="/" aria-current={path === "/" ? "page" : undefined}>
+                {ar ? "الرئيسية" : "Home"}
+              </Link>
+              {navCategories.slice(0, 6).map((category) => (
+                <Link
+                  key={category.id}
+                  href={`/products?category=${category.slug}`}
+                  onClick={() => setActiveCategory(category.slug)}
+                  aria-current={activeCategory === category.slug ? "page" : undefined}
+                >
+                  {pick(locale, category.nameAr, category.nameEn)}
+                </Link>
+              ))}
+              <Link href="/products" onClick={() => setActiveCategory("")} aria-current={activeCategory === "" ? "page" : undefined}>
+                {ar ? "كل المنتجات" : "All pieces"}
+              </Link>
+            </div>
+          </nav>
+          <div className="header-side header-end">
             <Link className="icon-btn" href="/search" aria-label={ar ? "البحث" : "Search"}>
-              <Search size={20} strokeWidth={1.6} />
+              <Search size={19} strokeWidth={1.7} />
             </Link>
-            {/* Both icons are rendered and CSS shows the one for the current mode: the mode is set before
-                paint by the script in layout.tsx, so the markup never depends on it (no hydration mismatch). */}
-            <button
-              className="icon-btn theme-btn"
-              onClick={toggleTheme}
-              aria-label={ar ? "الوضع الليلي والنهاري" : "Night and day mode"}
-              title={ar ? "الوضع الليلي والنهاري" : "Night and day mode"}
-            >
-              <Moon className="when-day" size={20} strokeWidth={1.6} aria-hidden="true" />
-              <Sun className="when-night" size={20} strokeWidth={1.6} aria-hidden="true" />
-            </button>
+            <Link className="icon-btn" href="/wishlist" aria-label={ar ? `المفضلة، ${wishlist.length}` : `Saved, ${wishlist.length}`}>
+              <Heart size={19} strokeWidth={1.7} />
+              {wishlist.length > 0 && <span className="wishlist-dot" />}
+            </Link>
+            <Link className="icon-btn" href="/cart" aria-label={ar ? `السلة، ${count} قطعة` : `Bag, ${count} items`}>
+              <ShoppingBag size={19} strokeWidth={1.7} />
+              {/* Keyed by each add, so the badge pops when something lands in the bag. */}
+              {count > 0 && (
+                <span key={added} className={`cart-count ${added ? "is-bumped" : ""}`}>
+                  {count}
+                </span>
+              )}
+            </Link>
             <button
               className="lang-btn"
               onClick={() => setLocale(ar ? "en" : "ar")}
@@ -77,42 +105,7 @@ export function Header({ categories }: { categories: Category[] }) {
               {ar ? "EN" : "ع"}
             </button>
           </div>
-          <Link className="brand-logo" href="/" aria-label={`${settings.store.name}، الصفحة الرئيسية`}>
-            <BrandLogo />
-          </Link>
-          <div className="header-side header-end">
-            <Link className="icon-btn" href="/wishlist" aria-label={ar ? `المفضلة، ${wishlist.length}` : `Saved, ${wishlist.length}`}>
-              <Heart size={20} strokeWidth={1.6} />
-              {wishlist.length > 0 && <span className="wishlist-dot" />}
-            </Link>
-            <Link className="icon-btn" href="/cart" aria-label={ar ? `السلة، ${count} قطعة` : `Bag, ${count} items`}>
-              <ShoppingBag size={20} strokeWidth={1.6} />
-              {/* Keyed by each add, so the badge pops when something lands in the bag. */}
-              {count > 0 && (
-                <span key={added} className={`cart-count ${added ? "is-bumped" : ""}`}>
-                  {count}
-                </span>
-              )}
-            </Link>
-          </div>
         </div>
-        <nav className="desktop-nav" aria-label={ar ? "الأقسام" : "Categories"}>
-          <div className="container nav-row">
-            <Link href="/products" onClick={() => setActiveCategory("")} aria-current={activeCategory === "" ? "page" : undefined}>
-              {ar ? "كل القطع" : "All"}
-            </Link>
-            {navCategories.slice(0, 6).map((category) => (
-              <Link
-                key={category.id}
-                href={`/products?category=${category.slug}`}
-                onClick={() => setActiveCategory(category.slug)}
-                aria-current={activeCategory === category.slug ? "page" : undefined}
-              >
-                {pick(locale, category.nameAr, category.nameEn)}
-              </Link>
-            ))}
-          </div>
-        </nav>
       </header>
     </>
   );

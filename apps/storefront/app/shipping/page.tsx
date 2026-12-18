@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { PackageCheck, RefreshCcw, Truck } from "lucide-react";
 import { useStorefront } from "@/components/storefront-provider";
-import { formatNumber } from "@/lib/display";
 
 export default function ShippingPage() {
   const { locale, settings } = useStorefront();
@@ -14,7 +13,7 @@ export default function ShippingPage() {
     ? [
         [
           "التوصيل",
-          "تكلفة الشحن ومدته بتظهر بوضوح في صفحة إتمام الطلب أول ما تختاري المحافظة. مفيش رسوم مخفية.",
+          "تكلفة الشحن بتظهر بوضوح في صفحة إتمام الطلب أول ما تختاري المحافظة. مفيش رسوم مخفية.",
         ],
         ["تأكيد الطلب", "بنأكد معاكِ التفاصيل على واتساب قبل تجهيز وشحن الطلب."],
         [
@@ -25,7 +24,7 @@ export default function ShippingPage() {
     : [
         [
           "Delivery",
-          "Cost and timing appear clearly after choosing your governorate. No hidden fees.",
+          "The shipping cost appears clearly after choosing your governorate. No hidden fees.",
         ],
         [
           "Order confirmation",
@@ -58,12 +57,12 @@ export default function ShippingPage() {
         })}
       </section>
 
-      {/* Where she can order from and how long it takes, from the same zones the checkout quotes. No
+      {/* Where she can order from (no delivery days and no tracking: owner, 2026-12-18), from the same zones the checkout quotes. No
           amounts here (owner, 2026-12-13): the price, with the shipping offer, shows at checkout once she
           picks her governorate. */}
       {shipping.zones.length > 0 && (
         <section className="panel">
-          <h2>{ar ? "مدة التوصيل حسب المنطقة" : "Delivery time by region"}</h2>
+          <h2>{ar ? "المحافظات اللي بنوصّلها" : "Where we deliver"}</h2>
           <p>
             {ar
               ? "الشحن لكل المحافظات. تكلفة الشحن بتظهرلكِ في صفحة إتمام الطلب أول ما تختاري محافظتكِ."
@@ -75,7 +74,6 @@ export default function ShippingPage() {
                 <tr>
                   <th>{ar ? "المنطقة" : "Region"}</th>
                   <th>{ar ? "المحافظات والمدن" : "Governorates & cities"}</th>
-                  <th>{ar ? "المدة" : "Time"}</th>
                 </tr>
               </thead>
               <tbody>
@@ -87,11 +85,6 @@ export default function ShippingPage() {
                         ? `${zone.areas.join("، ")} (${zone.governorates.join("، ")})`
                         : zone.governorates.join("، ")}
                     </td>
-                    <td>
-                      {ar
-                        ? `${formatNumber(zone.minDays, locale)}–${formatNumber(zone.maxDays, locale)} أيام عمل`
-                        : `${zone.minDays}–${zone.maxDays} working days`}
-                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -100,17 +93,6 @@ export default function ShippingPage() {
         </section>
       )}
 
-      <section className="panel">
-        <h2>{ar ? "تتبّع طلبك" : "Track your order"}</h2>
-        <p>
-          {ar
-            ? "أدخلي رقم الطلب ورقم هاتفك لرؤية حالة الطلب وخطواته."
-            : "Enter your order number and phone to see its status and steps."}
-        </p>
-        <Link className="btn btn-secondary" href="/orders/track">
-          {ar ? "صفحة التتبّع" : "Tracking page"}
-        </Link>
-      </section>
     </main>
   );
 }

@@ -92,17 +92,18 @@ export const brand = {
     },
     /** Night mode: the deep colour becomes the page, the soft accent becomes the action colour. */
     dark: {
-      paper: "#1c0418",
-      paper2: "#27061f",
+      // The palace look (owner, 2026-12-18): deep velvet page, glass surfaces, gold as the action colour.
+      paper: "#16030f",
+      paper2: "#22051b",
       surface: "#2a0723",
-      ink: "#fbf1e4",
+      ink: "#f8efe2",
       ink2: "#dcc7d4",
       ink3: "#b89cae",
       primary: "#e7c48a",
       primaryHover: "#f3d6a2",
       onPrimary: "#2a0623",
-      deep: "#12000f",
-      deep2: "#22041c",
+      deep: "#100009",
+      deep2: "#1c0418",
       accent: "#e7c48a",
       accentSoft: "#e7c48a",
       accentBright: "#fadd9e",
@@ -199,9 +200,9 @@ export const brand = {
      Used only while the matching admin setting is empty. WhatsApp is written the Egyptian way. */
   social: {
     whatsapp: "",
-    facebook: "",
-    instagram: "",
-    tiktok: "",
+    facebook: "https://www.facebook.com/share/1DnJU9GDdx/",
+    instagram: "https://www.instagram.com/mohgabat511",
+    tiktok: "https://www.tiktok.com/@_elmo7gabat_",
   },
   whatsappGreeting: "السلام عليكم، عايزة أسأل عن حاجة",
   whatsappGreetingEn: "Hello, I have a question",

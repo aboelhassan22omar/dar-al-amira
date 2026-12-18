@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./palace.css";
 import { brand } from "@/brand.config";
 import { fontVariables } from "./fonts";
 import { BottomNav } from "@/components/bottom-nav";
@@ -105,7 +106,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: brand.palette.light.paper },
+    // The palace look is always the velvet night (owner, 2026-12-18), so the browser bar matches it.
+    { media: "(prefers-color-scheme: light)", color: brand.palette.dark.paper },
     { media: "(prefers-color-scheme: dark)", color: brand.palette.dark.paper },
   ],
   // The software keyboard shrinks the layout on Android, so the bottom bars ride above it.
@@ -127,23 +129,35 @@ export default async function RootLayout({
     <html
       lang={brand.defaultLocale}
       dir={brand.defaultLocale === "ar" ? "rtl" : "ltr"}
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
       className={fontVariables}
     >
       <head>
         {/* The brand's colours, corners, shadows and motion (brand.config.ts), before the first paint. */}
         <style id="brand-tokens" dangerouslySetInnerHTML={{ __html: brandCss() }} />
-        {/* Night or day before the first paint, so a night visitor never sees a white flash. */}
+        {/* The palace look (owner, 2026-12-18) is one velvet night: the day mode is retired, so an old
+            saved choice of "light" no longer applies. */}
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "try{var t=JSON.parse(localStorage.getItem('amira-theme')||'null');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){}",
+            __html: "try{document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark'}catch(e){}",
           }}
         />
       </head>
       {/* Browser extensions (Grammarly and others) add attributes to <body> before React loads. */}
       <body suppressHydrationWarning>
+        {/* The velvet behind every page: a faint eight-pointed star lattice and two soft glows. */}
+        <div className="palace-backdrop" aria-hidden="true">
+          <i className="glow glow-1" />
+          <i className="glow glow-2" />
+          <i className="glow glow-3" />
+        </div>
+        {/* The mihrab arch every framed photo is cut to (clip-path: url(#mihrab)). */}
+        <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+          <clipPath id="mihrab" clipPathUnits="objectBoundingBox">
+            <path d="M0,1 L0,.30 C0,.14 .30,.07 .5,0 C.70,.07 1,.14 1,.30 L1,1 Z" />
+          </clipPath>
+        </svg>
         <a className="skip" href="#content">
           تخطي إلى المحتوى
         </a>

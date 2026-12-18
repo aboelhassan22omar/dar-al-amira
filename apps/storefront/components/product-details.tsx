@@ -348,8 +348,8 @@ export function ProductDetails({
           <summary>{ar ? "الشحن والاستبدال" : "Shipping & exchanges"}</summary>
           <p>
             {ar
-              ? "تُحسب تكلفة الشحن ومدته حسب المحافظة قبل تأكيد الطلب، وتختاري طريقة الدفع في صفحة الطلب. الاستبدال وأي سؤال بنتفق عليه على واتساب."
-              : "Shipping cost and timing are calculated by governorate before you confirm; you choose how to pay at checkout. Exchanges and questions are arranged on WhatsApp."}
+              ? "تُحسب تكلفة الشحن حسب المحافظة قبل تأكيد الطلب، وتختاري طريقة الدفع في صفحة الطلب. الاستبدال وأي سؤال بنتفق عليه على واتساب."
+              : "Shipping cost is calculated by governorate before you confirm; you choose how to pay at checkout. Exchanges and questions are arranged on WhatsApp."}
           </p>
           <Link className="text-link" href="/shipping">
             {ar ? "تفاصيل الشحن" : "Shipping details"}

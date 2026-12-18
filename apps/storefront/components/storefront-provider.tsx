@@ -79,7 +79,7 @@ export function StorefrontProvider({
 }) {
   const [locale, setLocaleState] = useState<Locale>("ar");
   // Day = the ivory maison, night = velvet. The inline script in layout.tsx applies it before paint.
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -89,11 +89,8 @@ export function StorefrontProvider({
 
   useEffect(() => {
     setLocaleState(readStorage<Locale>("amira-locale", "ar"));
-    // A stored choice wins; the first visit follows the phone's own night setting.
-    setTheme(
-      readStorage<Theme | null>("amira-theme", null) ??
-        (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
-    );
+    // The palace look (owner, 2026-12-18) is always the velvet night; the old day mode is retired.
+    setTheme("dark");
     setWishlist(readStorage<string[]>("amira-wishlist", []));
     setReady(true);
   }, []);
@@ -205,12 +202,8 @@ export function StorefrontProvider({
       notice,
       setLocale: setLocaleState,
       // Only her own choice is remembered; until she makes one, the site follows the phone's setting.
-      toggleTheme: () =>
-        setTheme((current) => {
-          const next = current === "light" ? "dark" : "light";
-          writeStorage("amira-theme", next);
-          return next;
-        }),
+      // Kept for the components that still call it: the look has one mode now.
+      toggleTheme: () => setTheme("dark"),
       toggleWishlist: (productId, productName) => {
         const exists = wishlist.includes(productId);
         setWishlist((current) =>
